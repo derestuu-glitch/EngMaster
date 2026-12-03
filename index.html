@@ -6002,7 +6002,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
             authModalTab = 'admin';
             renderAuthModal();
         } else {
-            showToast('Kata sandi Admin salah! (Default: admin123)', 'rose');
+            showToast('Kata sandi Admin salah!', 'rose');
         }
     }
 
@@ -6018,8 +6018,8 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                     <button onclick="closeAuthModal()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <form onsubmit="event.preventDefault(); verifyGateAdminAccess();" class="p-5 space-y-3">
-                    <p class="text-xs text-slate-600">Masukkan kata sandi Admin (<code>admin@engmaster.id</code>) untuk mengelola persetujuan pendaftar baru.</p>
-                    <input id="gate-admin-pass-inp" type="password" required placeholder="Kata sandi Admin (default: admin123)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    <p class="text-xs text-slate-600">Masukkan kata sandi Admin untuk mengelola persetujuan pendaftar baru.</p>
+                    <input id="gate-admin-pass-inp" type="password" required placeholder="Kata sandi Admin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
                     <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Buka Panel ACC Admin</button>
                 </form>
             `;
