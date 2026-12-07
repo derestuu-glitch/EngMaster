@@ -2,7 +2,10 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>EngMaster 52 × TBI × Academic Vocab</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -37,10 +40,25 @@
                     }
                 }
             }
-        }
+        };
     </script>
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+        :root {
+            --sat: env(safe-area-inset-top, 0px);
+            --sab: env(safe-area-inset-bottom, 0px);
+            --sal: env(safe-area-inset-left, 0px);
+            --sar: env(safe-area-inset-right, 0px);
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+        }
         h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
@@ -50,67 +68,151 @@
         .transform-style-3d { transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
         .backface-hidden { backface-visibility: hidden; }
         .rotate-y-180 { transform: rotateY(180deg); }
-        .fade-in { animation: fadeIn 0.22s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .auth-bg-grid {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .card-lift {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .card-lift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -10px rgba(79, 70, 229, 0.14);
+        }
+
+        /* Safe-area & Mobile Status Bar Protection (agar tidak menimpa baterai, sinyal, jam, & notch) */
+        .safe-auth-screen {
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding-top: calc(max(var(--sat), 28px) + 0.75rem);
+            padding-bottom: calc(max(var(--sab), 18px) + 0.75rem);
+            padding-left: calc(var(--sal) + 1rem);
+            padding-right: calc(var(--sar) + 1rem);
+        }
+        .safe-mobile-header {
+            padding-top: calc(max(var(--sat), 28px) + 0.45rem);
+            padding-bottom: 0.65rem;
+            padding-left: calc(var(--sal) + 1rem);
+            padding-right: calc(var(--sar) + 1rem);
+        }
+        .safe-mobile-nav {
+            padding-top: 0.4rem;
+            padding-bottom: calc(max(var(--sab), 10px) + 0.35rem);
+            padding-left: calc(var(--sal) + 0.25rem);
+            padding-right: calc(var(--sar) + 0.25rem);
+        }
+        .safe-main-content {
+            padding-bottom: calc(6.5rem + var(--sab));
+        }
+        .safe-toast {
+            top: calc(max(var(--sat), 28px) + 0.75rem);
+            right: calc(var(--sar) + 1rem);
+        }
+        .safe-modal {
+            padding-top: calc(max(var(--sat), 28px) + 0.75rem);
+            padding-bottom: calc(max(var(--sab), 18px) + 0.75rem);
+            padding-left: calc(var(--sal) + 0.75rem);
+            padding-right: calc(var(--sar) + 0.75rem);
+        }
+        @media (min-width: 768px) {
+            .safe-auth-screen {
+                padding: 2rem;
+            }
+            .safe-main-content {
+                padding-bottom: 2.5rem;
+            }
+            .safe-toast {
+                top: 1rem;
+                right: 1rem;
+            }
+            .safe-modal {
+                padding: 1.25rem;
+            }
+        }
     </style>
 </head>
-<body class="min-h-screen bg-slate-50 overflow-x-hidden">
+<body class="min-h-screen bg-slate-50 overflow-x-hidden selection:bg-brand-100 selection:text-brand-800">
 
     <!-- HALAMAN AWAL: LOGIN, BUAT AKUN, LUPA SANDI & ACC ADMIN (EMAIL AUTH GATE) -->
-    <div id="auth-gate-screen" class="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-slate-900 via-brand-900 to-indigo-900">
+    <div id="auth-gate-screen" class="relative safe-auth-screen w-full flex items-start sm:items-center justify-center bg-gradient-to-br from-slate-950 via-brand-900 to-indigo-950 auth-bg-grid overflow-y-auto overflow-x-hidden">
         <!-- Diisi dinamis oleh renderAuthGate() -->
     </div>
 
     <!-- SHELL UTAMA APLIKASI (MUNCUL SETELAH LOGIN) -->
-    <div id="app-shell" class="hidden min-h-screen w-full flex-col md:flex-row">
+    <div id="app-shell" class="hidden min-h-screen w-full flex-col md:flex-row bg-slate-50/90">
 
     <!-- DESKTOP SIDEBAR -->
-    <aside class="hidden md:flex md:flex-col w-64 bg-white border-r border-slate-200 fixed inset-y-0 left-0 z-30">
+    <aside class="hidden md:flex md:flex-col w-64 bg-white/95 backdrop-blur border-r border-slate-200/80 fixed inset-y-0 left-0 z-30 shadow-sm">
         <div class="p-5 border-b border-slate-100 flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-200 shrink-0">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-brand-200 shrink-0">
                 <i class="fa-solid fa-graduation-cap text-lg"></i>
             </div>
             <div class="min-w-0">
                 <h1 class="font-display font-extrabold text-base text-slate-900 leading-tight truncate">EngMaster</h1>
-                <p class="text-[10px] font-bold text-brand-600 tracking-wide truncate">52M × TBI × ACADEMIC</p>
+                <p class="text-[10px] font-bold text-brand-600 tracking-wider truncate">52M × TBI × ACADEMIC</p>
             </div>
         </div>
         <nav class="flex-1 p-3.5 space-y-1 overflow-y-auto" id="desktop-nav"></nav>
-        <!-- ACCOUNT / GOOGLE AUTH WIDGET -->
-        <div id="sidebar-auth-box" class="p-3.5"></div>
-    </aside>
 
-    <!-- MOBILE TOP HEADER -->
-    <header class="md:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center">
-                <i class="fa-solid fa-graduation-cap text-sm"></i>
-            </div>
-            <div>
-                <h1 class="font-display font-extrabold text-sm text-slate-900 leading-none">EngMaster</h1>
-                <span class="text-[9px] font-bold text-brand-600">52M × TBI × ACADEMIC</span>
+        <!-- TIMER HARIAN 15 MENIT (SISTEM 52M) -->
+        <div class="px-3.5 pb-2">
+            <div class="p-3 rounded-2xl bg-gradient-to-br from-slate-900 to-brand-900 text-white shadow-sm">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-200"><i class="fa-solid fa-stopwatch mr-1"></i> Target 52M</span>
+                    <span id="sidebar-timer-display" class="font-mono text-sm font-extrabold text-emerald-300">15:00</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button id="sidebar-timer-btn" onclick="toggleDailyTimer()" class="flex-1 py-1.5 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-play"></i> Mulai
+                    </button>
+                    <button onclick="resetDailyTimer()" class="py-1.5 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs transition" title="Reset Timer 15 Menit">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
             </div>
         </div>
-        <div class="flex items-center gap-1.5">
-            <button onclick="openAuthModal('login')" id="mobile-auth-btn" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center gap-1.5"></button>
+
+        <!-- ACCOUNT / AUTH WIDGET -->
+        <div id="sidebar-auth-box" class="p-3.5 pt-1.5"></div>
+    </aside>
+
+    <!-- MOBILE TOP HEADER (AMAN DARI STATUS BAR BATERAI/SINYAL) -->
+    <header class="md:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 safe-mobile-header flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <i class="fa-solid fa-graduation-cap text-sm"></i>
+            </div>
+            <div class="min-w-0">
+                <h1 class="font-display font-extrabold text-sm text-slate-900 leading-none truncate">EngMaster</h1>
+                <span class="text-[9px] font-bold text-brand-600 tracking-wide block truncate">52M × TBI × ACADEMIC</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="toggleDailyTimer()" class="text-[11px] font-mono font-bold px-2.5 py-1.5 rounded-lg bg-slate-900 text-emerald-300 flex items-center gap-1.5 shadow-sm" title="Timer Harian 15 Menit">
+                <i class="fa-solid fa-stopwatch text-[10px]"></i>
+                <span id="mobile-timer-display">15:00</span>
+            </button>
+            <button onclick="openAuthModal('profile')" id="mobile-auth-btn" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center gap-1.5"></button>
         </div>
     </header>
 
     <!-- MAIN CONTENT AREA -->
-    <main class="flex-1 md:ml-64 pb-24 md:pb-10 min-h-screen">
+    <main class="flex-1 md:ml-64 safe-main-content min-h-screen">
         <div id="app-content" class="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 fade-in"></div>
     </main>
 
-    <!-- MOBILE BOTTOM NAVIGATION -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 px-1.5 py-1.5 flex justify-around items-center shadow-lg" id="mobile-nav"></nav>
+    <!-- MOBILE BOTTOM NAVIGATION (AMAN DARI GESTURE BAR BAWAH) -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200/90 z-30 safe-mobile-nav grid grid-cols-7 gap-0.5 items-center shadow-[0_-6px_20px_rgba(15,23,42,0.06)]" id="mobile-nav"></nav>
 
     </div><!-- END #app-shell -->
 
     <!-- TOAST NOTIFICATION -->
-    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <div id="toast-container" class="fixed safe-toast z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- CUSTOM CONFIRMATION MODAL -->
-    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm safe-modal">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 fade-in">
             <div class="flex items-center gap-3 mb-3">
                 <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
@@ -127,15 +229,15 @@
     </div>
 
     <!-- POP-UP MODAL DETAIL KOSAKATA MENYELURUH (BERANTAI) -->
-    <div id="vocab-popup-modal" onclick="if(event.target===this) closeVocabPopup()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-5">
-        <div id="vocab-popup-dialog" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
+    <div id="vocab-popup-modal" onclick="if(event.target===this) closeVocabPopup()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm safe-modal">
+        <div id="vocab-popup-dialog" class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
             <!-- Diisi dinamis oleh renderVocabPopup() -->
         </div>
     </div>
 
     <!-- MODAL PROFIL AKUN & PANEL ACC ADMIN -->
-    <div id="auth-modal" onclick="if(event.target===this) closeAuthModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-5">
-        <div id="auth-modal-dialog" class="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
+    <div id="auth-modal" onclick="if(event.target===this) closeAuthModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm safe-modal">
+        <div id="auth-modal-dialog" class="bg-white rounded-3xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
             <!-- Diisi dinamis oleh renderAuthModal() -->
         </div>
     </div>
@@ -3174,6 +3276,44 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     }
 
     // Parse & gabungkan RAW_ACADEMIC_VOCAB + RAW_EXTENDED_VOCAB menjadi tepat 1.000 kosakata unik nyata
+    function classifyExamAndLevel(word, pos, unit, cat) {
+        const w = (word || '').toLowerCase();
+        const u = (unit || '').toLowerCase();
+        const c = (cat || '').toLowerCase();
+        const p = (pos || '').toLowerCase();
+
+        // Tentukan Level: Dasar (A2–B1), Menengah (B2), Lanjut (C1–C2)
+        let level = 'Menengah (B2)';
+        if (
+            u.includes('unit 6') || u.includes('unit 7') || u.includes('unit 8') ||
+            u.includes('unit 9') || u.includes('unit 10') || u.includes('unit 11') ||
+            /^(ubiquitous|paradigm|ephemeral|dichotomy|juxtapose|corroborate|exacerbate|mitigate|proliferate|ambiguous|empirical|intrinsic|pragmatic|repudiate|pervade|speculate|litigation|equilibrium|homogeneous|subsequent|arbitrary|postulate|fallacy|eloquent|perpetual|inherent|incessant|rudimentary)/.test(w) ||
+            w.length >= 11
+        ) {
+            level = 'Lanjut (C1–C2)';
+        } else if (
+            c.includes('52m') || p.includes('preposition') || p.includes('conjunction') ||
+            (w.length <= 5 && !u.includes('academic'))
+        ) {
+            level = 'Dasar (A2–B1)';
+        }
+
+        // Tentukan Kelompok Ujian: TOEFL, IELTS, atau TOEFL & IELTS
+        let examGroup = 'TOEFL & IELTS';
+        const hash = w.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+        if (u.includes('unit 1') || u.includes('unit 2') || u.includes('unit 3') || u.includes('unit 4') || u.includes('unit 5')) {
+            examGroup = hash % 3 === 0 ? 'TOEFL' : (hash % 3 === 1 ? 'IELTS' : 'TOEFL & IELTS');
+        } else if (u.includes('unit 6') || u.includes('unit 7') || u.includes('unit 8') || u.includes('unit 9') || u.includes('unit 10') || u.includes('unit 11')) {
+            examGroup = hash % 2 === 0 ? 'IELTS' : 'TOEFL & IELTS';
+        } else if (p.includes('phrasal') || p.includes('idiom') || c.includes('52m')) {
+            examGroup = hash % 2 === 0 ? 'IELTS' : 'TOEFL';
+        } else {
+            examGroup = hash % 3 === 0 ? 'TOEFL' : (hash % 3 === 1 ? 'IELTS' : 'TOEFL & IELTS');
+        }
+
+        return { examGroup, level };
+    }
+
     function buildVocabularyDatabase() {
         const seen = new Set();
         const list = [];
@@ -3194,6 +3334,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
             const verbSource = wf.v !== '—' ? wf.v : (pos.toLowerCase().includes('verb') ? word : null);
             const vf = verbSource ? conjugateVerb(verbSource) : null;
             const cat = unit.startsWith('Academic') ? 'Academic Ebook U1–11' : 'Idiom & 52M';
+            const { examGroup, level } = classifyExamAndLevel(word.trim(), pos, unit, cat);
             list.push({
                 id: list.length + 1,
                 word: word.trim(),
@@ -3201,6 +3342,8 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                 pos: (pos || 'Noun').trim(),
                 unit: (unit || 'Academic').trim(),
                 cat,
+                examGroup,
+                level,
                 meaning: (meaning || '').trim(),
                 ctx: (ctx || '').trim(),
                 syn: synRaw && synRaw !== '-' ? synRaw.split(',').map(s => s.trim()).filter(Boolean) : [],
@@ -3211,9 +3354,9 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
             });
         });
 
-        // 2. Masukkan kosakata ekstensi hingga tepat 1.000 kata unik
+        // 2. Masukkan kosakata ekstensi hingga tepat 2.000 kata unik
         RAW_EXTENDED_VOCAB.forEach(line => {
-            if (list.length >= 1000) return;
+            if (list.length >= 2000) return;
             const [word, pos, cat, meaning, synRaw, antRaw] = line.split('|');
             const key = (word || '').trim().toLowerCase();
             if (!key || seen.has(key)) return;
@@ -3231,6 +3374,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                 'Preposition & Time': 'Preposisi & Konjungsi TBI Bab 9 & 15 (penghubung klausa/frasa)',
                 'Idiom & 52M': 'Phrasal Verb & Ungkapan Alami Sistem 52M Vol. 1–3'
             };
+            const { examGroup, level } = classifyExamAndLevel(word.trim(), cleanPos, cleanCat, cleanCat);
             list.push({
                 id: list.length + 1,
                 word: word.trim(),
@@ -3238,6 +3382,8 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                 pos: cleanPos,
                 unit: cleanCat,
                 cat: cleanCat,
+                examGroup,
+                level,
                 meaning: (meaning || '').trim(),
                 ctx: ctxMap[cleanCat] || 'Umum & Akademik',
                 syn: synRaw && synRaw !== '-' ? synRaw.split(',').map(s => s.trim()).filter(Boolean) : [],
@@ -3353,14 +3499,26 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     ];
 
     const FLASHCARDS_52M = [
-        { id: '52m_1', front: "How do you do?", phon: "[hau du: yu: du:]", back: "Apa kabar? (Perkenalan pertama formal)", extra: "Respons baku: 'How do you do?' (Pel. 4 Sistem 52M)" },
-        { id: '52m_2', front: "I'm sorry, I don't know.", phon: "[aiyem sori, ai dount nou]", back: "Maaf, saya tidak tahu.", extra: "Ungkapan sopan saat tidak mengetahui informasi (Pel. 16 52M)" },
-        { id: '52m_3', front: "Do you mind if I borrow your pen?", phon: "[du: yu: maind if ai borou yo: pen]", back: "Apakah Anda keberatan jika saya meminjam pulpen Anda?", extra: "Respons ramah: 'Not at all, go ahead.' (Pel. 11 52M)" },
-        { id: '52m_4', front: "What have you been doing lately?", phon: "[wot hev yu: bi:n du:ing leitli]", back: "Apa yang sedang kamu lakukan akhir-akhir ini?", extra: "Respons alami: 'Oh, nothing special.' (52M Vol. 2)" },
-        { id: '52m_5', front: "Never have I seen such a thing.", phon: "[neve hev ai si:n satsh e thing]", back: "Belum pernah saya melihat hal seperti itu.", extra: "Contoh kalimat Inversi (Pel. 44 52M & Bab 10 TBI)" },
-        { id: '52m_6', front: "It goes without saying.", phon: "[it gouz widhaut seiing]", back: "Sudah jelas dengan sendirinya / Tidak perlu diragukan lagi.", extra: "Idiom akademik & percakapan (52M Vol. 3)" },
-        { id: '52m_7', front: "Take it for granted", phon: "[teik it fo: gra:ntid]", back: "Menganggap remeh / menganggap pasti ada.", extra: "Contoh: Don't take your health for granted." },
-        { id: '52m_8', front: "I look forward to hearing from you.", phon: "[ai luk fo:wed tu: hiering from yu:]", back: "Saya menantikan kabar dari Anda.", extra: "Penutup surat resmi (Pel. 45 52M) — wajib + V-ing!" }
+        { id: '52m_1', front: "How do you do?", phon: "[hau du: yu: du:]", pos: "Idiom / Ungkapan", back: "Apa kabar? (Perkenalan pertama formal)", extra: "Respons baku: 'How do you do?' (Pel. 4 Sistem 52M)" },
+        { id: '52m_2', front: "I'm sorry, I don't know.", phon: "[aiyem sori, ai dount nou]", pos: "Ungkapan Percakapan", back: "Maaf, saya tidak tahu.", extra: "Ungkapan sopan saat tidak mengetahui informasi (Pel. 16 52M)" },
+        { id: '52m_3', front: "Do you mind if I borrow your pen?", phon: "[du: yu: maind if ai borou yo: pen]", pos: "Ungkapan Percakapan", back: "Apakah Anda keberatan jika saya meminjam pulpen Anda?", extra: "Respons ramah: 'Not at all, go ahead.' (Pel. 11 52M)" },
+        { id: '52m_4', front: "What have you been doing lately?", phon: "[wot hev yu: bi:n du:ing leitli]", pos: "Ungkapan Percakapan", back: "Apa yang sedang kamu lakukan akhir-akhir ini?", extra: "Respons alami: 'Oh, nothing special.' (52M Vol. 2)" },
+        { id: '52m_5', front: "Never have I seen such a thing.", phon: "[neve hev ai si:n satsh e thing]", pos: "Kalimat Inversi", back: "Belum pernah saya melihat hal seperti itu.", extra: "Contoh kalimat Inversi (Pel. 44 52M & Bab 10 TBI)" },
+        { id: '52m_6', front: "It goes without saying.", phon: "[it gouz widhaut seiing]", pos: "Idiom", back: "Sudah jelas dengan sendirinya / Tidak perlu diragukan lagi.", extra: "Idiom akademik & percakapan (52M Vol. 3)" },
+        { id: '52m_7', front: "Take it for granted", phon: "[teik it fo: gra:ntid]", pos: "Idiom", back: "Menganggap remeh / menganggap pasti ada.", extra: "Contoh: Don't take your health for granted." },
+        { id: '52m_8', front: "I look forward to hearing from you.", phon: "[ai luk fo:wed tu: hiering from yu:]", pos: "Ungkapan Formal", back: "Saya menantikan kabar dari Anda.", extra: "Penutup surat resmi (Pel. 45 52M) — wajib diikuti V-ing!" },
+        { id: '52m_9', front: "By the way", phon: "[bai dhe wei]", pos: "Idiom", back: "Ngomong-ngomong / Omong-omong.", extra: "Dipakai untuk mengalihkan topik pembicaraan secara santai (52M Vol. 1)." },
+        { id: '52m_10', front: "Make up your mind", phon: "[meik ap yo: maind]", pos: "Idiom", back: "Tentukan pilihanmu / Ambil keputusan.", extra: "Contoh: You have to make up your mind before Friday." },
+        { id: '52m_11', front: "Out of the question", phon: "[aut ov dhe kwestshən]", pos: "Idiom", back: "Mustahil / Sama sekali tidak mungkin.", extra: "Contoh: Going out in this heavy storm is out of the question." },
+        { id: '52m_12', front: "In the long run", phon: "[in dhe long ran]", pos: "Idiom", back: "Dalam jangka panjang / Pada akhirnya.", extra: "Contoh: Daily practice will pay off in the long run." },
+        { id: '52m_13', front: "Keep in touch", phon: "[ki:p in tatsh]", pos: "Idiom", back: "Tetap berhubungan / Jangan putus kontak.", extra: "Sering digunakan saat berpisah dengan teman atau kolega." },
+        { id: '52m_14', front: "Once in a blue moon", phon: "[wans in e blu: mu:n]", pos: "Idiom", back: "Sangat jarang terjadi.", extra: "Contoh: He visits his hometown once in a blue moon." },
+        { id: '52m_15', front: "Better late than never", phon: "[bete leit dhen neve]", pos: "Peribahasa / Idiom", back: "Lebih baik terlambat daripada tidak sama sekali.", extra: "Ungkapan motivasi populer dalam percakapan sehari-hari." },
+        { id: '52m_16', front: "Would you mind opening the window?", phon: "[wud yu: maind oupening dhe windou]", pos: "Ungkapan Percakapan", back: "Apakah Anda keberatan membuka jendela?", extra: "Permintaan sangat sopan: 'Would you mind' selalu diikuti V-ing." },
+        { id: '52m_17', front: "As a matter of fact", phon: "[ez e mete ov fekt]", pos: "Idiom", back: "Sebenarnya / Kenyataannya.", extra: "Sinonim formal: 'in fact', 'actually'." },
+        { id: '52m_18', front: "Get rid of", phon: "[get rid ov]", pos: "Phrasal Verb", back: "Menyingkirkan / Membuang.", extra: "Sinonim akademik: 'dispose of', 'eliminate'." },
+        { id: '52m_19', front: "Break the ice", phon: "[breik dhi ais]", pos: "Idiom", back: "Mencairkan suasana kaku.", extra: "Contoh: The speaker told a short joke to break the ice." },
+        { id: '52m_20', front: "On the tip of my tongue", phon: "[on dhe tip ov mai tang]", pos: "Idiom", back: "Sudah di ujung lidah (hampir ingat tapi lupa sesaat).", extra: "Contoh: Her name is on the tip of my tongue!" }
     ];
 
     const CONVERTER_PASSIVE = [
@@ -3672,9 +3830,9 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         }
         if (mNav) {
             mNav.innerHTML = NAV_ITEMS.map(item => `
-                <button onclick="navigateTo('${item.id}')" class="flex flex-col items-center justify-center px-1.5 py-1 rounded-xl text-[10px] font-bold transition ${currentView === item.id ? 'text-brand-600 bg-brand-50' : 'text-slate-500'}">
+                <button onclick="navigateTo('${item.id}')" class="flex flex-col items-center justify-center px-1 py-1 rounded-xl text-[10px] font-bold transition ${currentView === item.id ? 'text-brand-600 bg-brand-50' : 'text-slate-500'}">
                     <i class="fa-solid ${item.icon} text-sm mb-0.5"></i>
-                    <span>${item.short}</span>
+                    <span class="truncate max-w-full">${item.short}</span>
                 </button>
             `).join('');
         }
@@ -3710,14 +3868,17 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     function renderDashboard(container) {
         const stats = getOverallStats();
         const allVocab = getAllVocabulary();
+        const user = getCurrentUser();
+        const firstName = user ? user.name.split(' ')[0] : 'Pelajar';
         const modPct = Math.round((stats.completedCount / MODULES.length) * 100);
         const vocPct = Math.round((state.masteredVocab.length / allVocab.length) * 100);
 
         container.innerHTML = `
-            <div class="bg-gradient-to-br from-brand-700 via-indigo-700 to-brand-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-6">
-                <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold mb-3">Sistem 52M Vol. 1–3 × TBI Bab 1–18 × Academic English U1–11</span>
-                <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight">Belajar Bahasa Inggris Terstruktur, Jelas & Efektif</h2>
-                <p class="text-sm text-indigo-100 mt-2 max-w-2xl">Kuasai ${MODULES.length} modul grammar & percakapan, ${allVocab.length.toLocaleString('id-ID')} kosakata interaktif ber-popup (konteks, sinonim, antonim, word family, V1–V3–V-ing), serta ${QUESTIONS.length} soal latihan & tryout.</p>
+            <div class="relative overflow-hidden bg-gradient-to-br from-brand-700 via-indigo-700 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-6">
+                <div class="pointer-events-none absolute -top-16 -right-16 w-64 h-64 rounded-full bg-emerald-400/20 blur-3xl"></div>
+                <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold mb-3">Halo, ${escapeHtml(firstName)}! • Sistem 52M × TBI Bab 1–18 × Academic U1–11</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight">Belajar Bahasa Inggris Terstruktur, Jelas &amp; Efektif</h2>
+                <p class="text-sm text-indigo-100 mt-2 max-w-2xl">Kuasai ${MODULES.length} modul grammar &amp; percakapan, ${allVocab.length.toLocaleString('id-ID')} kosakata interaktif ber-popup (konteks, sinonim, antonim, word family, V1–V3–V-ing), serta ${QUESTIONS.length} soal latihan &amp; tryout.</p>
                 <div class="flex flex-wrap gap-2.5 mt-5">
                     <button onclick="navigateTo('vocabulary')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold shadow-sm transition"><i class="fa-solid fa-spell-check mr-1.5"></i> Jelajahi ${allVocab.length.toLocaleString('id-ID')} Kosakata</button>
                     <button onclick="navigateTo('quiz')" class="px-4 py-2.5 rounded-xl bg-white text-brand-800 hover:bg-brand-50 text-xs font-bold shadow-sm transition"><i class="fa-solid fa-pen-to-square mr-1.5"></i> Mulai Latihan Soal</button>
@@ -3726,22 +3887,22 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
             </div>
 
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm card-lift">
                     <div class="text-xs font-semibold text-slate-500">Modul Dikuasai</div>
                     <div class="font-display text-2xl font-extrabold text-brand-700 mt-1">${stats.completedCount}/${MODULES.length}</div>
                     <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden"><div class="h-full bg-brand-600" style="width:${modPct}%"></div></div>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm card-lift">
                     <div class="text-xs font-semibold text-slate-500">Kosakata Hafal</div>
                     <div class="font-display text-2xl font-extrabold text-emerald-600 mt-1">${state.masteredVocab.length}/${allVocab.length}</div>
                     <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden"><div class="h-full bg-emerald-500" style="width:${vocPct}%"></div></div>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm card-lift">
                     <div class="text-xs font-semibold text-slate-500">Akurasi Latihan</div>
                     <div class="font-display text-2xl font-extrabold text-amber-600 mt-1">${stats.avgAcc}%</div>
                     <div class="text-[11px] text-slate-400 mt-1">${stats.totalAns} soal dijawab</div>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm card-lift">
                     <div class="text-xs font-semibold text-slate-500">Mistake Bank</div>
                     <div class="font-display text-2xl font-extrabold text-rose-600 mt-1">${state.mistakeBank.length}</div>
                     <div class="text-[11px] text-slate-400 mt-1">Soal perlu diulang</div>
@@ -3749,22 +3910,22 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-lift">
                     <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-bold">JALUR A • SISTEM 52M</span>
-                    <h3 class="font-display font-bold text-base text-slate-900 mt-2">Percakapan & Dasar 15 Menit/Hari</h3>
+                    <h3 class="font-display font-bold text-base text-slate-900 mt-2">Percakapan &amp; Dasar 15 Menit/Hari</h3>
                     <p class="text-xs text-slate-500 mt-1 mb-4">Vol. 1–3 Herpinus Simanjuntak: To Be, Do/Does, Idiom, Surat Resmi, dan Flashcard ber-audio.</p>
-                    <button onclick="navigateTo('lab')" class="text-xs font-bold text-brand-600 hover:underline">Buka Flashcard 52M →</button>
+                    <button onclick="labTab='flashcard'; navigateTo('lab')" class="text-xs font-bold text-brand-600 hover:underline">Buka Flashcard 3D →</button>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-lift">
                     <span class="px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-800 text-[10px] font-bold">JALUR B • GRAMMAR TBI</span>
                     <h3 class="font-display font-bold text-base text-slate-900 mt-2">Tata Bahasa Intensif Bab 1–18</h3>
-                    <p class="text-xs text-slate-500 mt-1 mb-4">Tenses, Causative, Passive, Subjunctive, Concordance, DISUMUR TUWAN, Participle & Gerund.</p>
+                    <p class="text-xs text-slate-500 mt-1 mb-4">Tenses, Causative, Passive, Subjunctive, Concordance, DISUMUR TUWAN, Participle &amp; Gerund.</p>
                     <button onclick="navigateTo('modules')" class="text-xs font-bold text-brand-600 hover:underline">Pelajari 19 Modul →</button>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-lift">
                     <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">JALUR C • ACADEMIC EBOOK</span>
                     <h3 class="font-display font-bold text-base text-slate-900 mt-2">Academic English Units 1–11</h3>
-                    <p class="text-xs text-slate-500 mt-1 mb-4">1.000 kosakata ber-popup sinonim/antonim/word family + soal Fill in the Gaps, Collocation & Substitution.</p>
+                    <p class="text-xs text-slate-500 mt-1 mb-4">1.000 kosakata ber-popup sinonim/antonim/word family + soal Fill in the Gaps, Collocation &amp; Substitution.</p>
                     <button onclick="navigateTo('vocabulary')" class="text-xs font-bold text-emerald-700 hover:underline">Buka Vocabulary Bank →</button>
                 </div>
             </div>
@@ -3789,7 +3950,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         container.innerHTML = `
             <div class="mb-5">
                 <h2 class="font-display text-2xl font-extrabold text-slate-900">Pustaka Materi (${MODULES.length} Modul Lengkap)</h2>
-                <p class="text-sm text-slate-500 mt-1">Ringkasan praktis TBI Bab 1–18 & Sistem 52M Vol. 1–3 dengan rumus visual, audio TTS, tombol lihat terjemahan, dan urutan kata.</p>
+                <p class="text-sm text-slate-500 mt-1">Ringkasan praktis TBI Bab 1–18 &amp; Sistem 52M Vol. 1–3 dengan rumus visual, audio TTS, tombol lihat terjemahan, dan urutan kata.</p>
             </div>
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-5 space-y-3">
                 <div class="relative">
@@ -3804,7 +3965,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                 ${filtered.map(m => {
                     const done = state.completedModules.includes(m.id);
                     return `
-                        <div onclick="navigateTo('modules', ${m.id})" class="bg-white rounded-2xl border ${done ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} p-5 shadow-sm hover:shadow-md hover:border-brand-300 transition cursor-pointer flex flex-col justify-between">
+                        <div onclick="navigateTo('modules', ${m.id})" class="bg-white rounded-2xl border ${done ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} p-5 shadow-sm hover:shadow-md hover:border-brand-300 transition cursor-pointer flex flex-col justify-between card-lift">
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-2">
                                     <span class="px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[10px] font-bold">${m.code}</span>
@@ -3846,7 +4007,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
 
             <!-- Kartu Rumus -->
             <div class="mb-6">
-                <h3 class="font-display font-bold text-base text-slate-900 mb-3"><i class="fa-solid fa-square-root-variable text-brand-600 mr-1.5"></i> Rumus & Pola Utama</h3>
+                <h3 class="font-display font-bold text-base text-slate-900 mb-3"><i class="fa-solid fa-square-root-variable text-brand-600 mr-1.5"></i> Rumus &amp; Pola Utama</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                     ${m.formulas.map(f => `
                         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
@@ -3861,7 +4022,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
             <!-- Penjelasan Lengkap & Rincian Aturan -->
             ${m.sections && m.sections.length ? `
                 <div class="mb-6">
-                    <h3 class="font-display font-bold text-base text-slate-900 mb-3"><i class="fa-solid fa-book-open-reader text-indigo-600 mr-1.5"></i> Penjelasan Lengkap & Rincian Aturan</h3>
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-3"><i class="fa-solid fa-book-open-reader text-indigo-600 mr-1.5"></i> Penjelasan Lengkap &amp; Rincian Aturan</h3>
                     <div class="space-y-4">
                         ${m.sections.map((sec, sIdx) => `
                             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
@@ -3919,7 +4080,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
 
             <!-- Tips & Jebakan -->
             <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5">
-                <h3 class="font-display font-bold text-sm text-amber-900 mb-2"><i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i> Tips & Jebakan Ujian</h3>
+                <h3 class="font-display font-bold text-sm text-amber-900 mb-2"><i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i> Tips &amp; Jebakan Ujian</h3>
                 <ul class="list-disc pl-5 space-y-1 text-xs text-amber-950">
                     ${m.tips.map(t => `<li>${t}</li>`).join('')}
                 </ul>
@@ -3942,7 +4103,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     // =========================================================================
     // 9. VIEW 3: VOCABULARY BANK (1.000 KOSAKATA + POP-UP DETAIL MENYELURUH)
     // =========================================================================
-    let vocabSearch = '', vocabPosFilters = [], vocabStatusFilter = 'all', vocabSortOrder = 'default';
+    let vocabSearch = '', vocabPosFilters = [], vocabExamFilter = 'ALL', vocabLevelFilter = 'ALL', vocabStatusFilter = 'all', vocabSortOrder = 'default';
     let vocabPage = 1;
     const VOCAB_PER_PAGE = 24;
     let vocabDetailedMode = true;
@@ -3971,9 +4132,33 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         return getAllVocabulary().filter(v => {
             const mastered = state.masteredVocab.includes(v.id);
             const matchSt = vocabStatusFilter === 'all' || (vocabStatusFilter === 'mastered' && mastered) || (vocabStatusFilter === 'unmastered' && !mastered);
+            const eg = v.examGroup || 'TOEFL & IELTS';
+            const matchExam = vocabExamFilter === 'ALL' || eg === vocabExamFilter || eg === 'TOEFL & IELTS';
+            const lv = v.level || 'Menengah (B2)';
+            const matchLevel = vocabLevelFilter === 'ALL' || lv === vocabLevelFilter;
             const matchQ = !q || v.word.toLowerCase().includes(q) || v.meaning.toLowerCase().includes(q) || (v.ctx && v.ctx.toLowerCase().includes(q)) || (v.syn && v.syn.join(' ').toLowerCase().includes(q));
-            return matchSt && matchQ;
+            return matchSt && matchExam && matchLevel && matchQ;
         });
+    }
+
+    function getExamLevelCounts() {
+        const all = getAllVocabulary();
+        const counts = {
+            toefl: 0, ielts: 0,
+            dasar: 0, menengah: 0, lanjut: 0
+        };
+        all.forEach(v => {
+            const eg = v.examGroup || 'TOEFL & IELTS';
+            if (eg === 'TOEFL' || eg === 'TOEFL & IELTS') counts.toefl++;
+            if (eg === 'IELTS' || eg === 'TOEFL & IELTS') counts.ielts++;
+            const matchExam = vocabExamFilter === 'ALL' || eg === vocabExamFilter || eg === 'TOEFL & IELTS';
+            if (matchExam) {
+                if (v.level === 'Dasar (A2–B1)') counts.dasar++;
+                else if (v.level === 'Lanjut (C1–C2)') counts.lanjut++;
+                else counts.menengah++;
+            }
+        });
+        return counts;
     }
 
     // Ambil daftar unik jenis kata (POS) secara dinamis sesuai data kosakata yang ada
@@ -4122,6 +4307,51 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                     </button>
                 </div>
 
+                <!-- Filter Kelompok Ujian (TOEFL / IELTS) & Level -->
+                <div class="pt-3 border-t border-slate-100 grid grid-cols-1 lg:grid-cols-2 gap-3">
+                    <div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                            <i class="fa-solid fa-graduation-cap text-emerald-600 mr-1"></i> Kelompok Ujian (TOEFL &amp; IELTS)
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${(() => {
+                                const ec = getExamLevelCounts();
+                                return [
+                                    { id: 'ALL', label: 'Semua Ujian', count: allVocab.length },
+                                    { id: 'TOEFL', label: 'TOEFL', count: ec.toefl },
+                                    { id: 'IELTS', label: 'IELTS', count: ec.ielts }
+                                ].map(opt => `
+                                    <button onclick="vocabExamFilter='${opt.id}'; vocabPage=1; renderCurrentView();" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${vocabExamFilter === opt.id ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-400'}">
+                                        <span>${opt.label}</span>
+                                        <span class="px-1.5 py-0.5 rounded-md text-[10px] ${vocabExamFilter === opt.id ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}">${opt.count.toLocaleString('id-ID')}</span>
+                                    </button>
+                                `).join('');
+                            })()}
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                            <i class="fa-solid fa-layer-group text-amber-600 mr-1"></i> Level Kemahiran (CEFR / Skor Target)
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${(() => {
+                                const ec = getExamLevelCounts();
+                                return [
+                                    { id: 'ALL', label: 'Semua Level', sub: '', count: ec.dasar + ec.menengah + ec.lanjut },
+                                    { id: 'Dasar (A2–B1)', label: 'Dasar (A2–B1)', sub: 'TOEFL <450 • IELTS 4.5–5.5', count: ec.dasar },
+                                    { id: 'Menengah (B2)', label: 'Menengah (B2)', sub: 'TOEFL 450–550 • IELTS 6.0–6.5', count: ec.menengah },
+                                    { id: 'Lanjut (C1–C2)', label: 'Lanjut (C1–C2)', sub: 'TOEFL 550+ • IELTS 7.0–9.0', count: ec.lanjut }
+                                ].map(opt => `
+                                    <button onclick="vocabLevelFilter='${opt.id}'; vocabPage=1; renderCurrentView();" title="${opt.sub}" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${vocabLevelFilter === opt.id ? 'bg-amber-500 text-white border-amber-500 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-amber-400'}">
+                                        <span>${opt.label}</span>
+                                        <span class="px-1.5 py-0.5 rounded-md text-[10px] ${vocabLevelFilter === opt.id ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}">${opt.count.toLocaleString('id-ID')}</span>
+                                    </button>
+                                `).join('');
+                            })()}
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Filter Jenis Kata Dinamis (Multi-Select) -->
                 <div class="pt-3 border-t border-slate-100">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -4208,6 +4438,8 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                             </div>
                             <div class="flex flex-wrap gap-1.5 mt-1">
                                 <span class="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[10px] font-bold">${escapeHtml(v.pos)}</span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold">${escapeHtml(v.examGroup || 'TOEFL & IELTS')}</span>
+                                <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 text-[10px] font-bold">${escapeHtml(v.level || 'Menengah (B2)')}</span>
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
@@ -4694,9 +4926,9 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     // --- EKSPOR 17 KOLOM CSV & EXCEL AUTO-FIT ---
     function getExportRows() {
         const src = csvScope === 'filtered' ? getFilteredVocabulary() : getAllVocabulary();
-        const headers = ['No', 'Kosakata', 'Fonetik', 'Kelas Kata', 'Sumber/Unit', 'Arti (ID)', 'Konteks & Kolokasi', 'Sinonim', 'Antonim', 'Verb', 'Noun', 'Adjective', 'Adverb', 'V1', 'V2', 'V3', 'V-ing', 'Contoh Kalimat'];
+        const headers = ['No', 'Kosakata', 'Fonetik', 'Kelas Kata', 'Kelompok Ujian', 'Level', 'Sumber/Unit', 'Arti (ID)', 'Konteks & Kolokasi', 'Sinonim', 'Antonim', 'Verb', 'Noun', 'Adjective', 'Adverb', 'V1', 'V2', 'V3', 'V-ing', 'Contoh Kalimat'];
         const rows = src.map((v, i) => [
-            String(i + 1), v.word, v.phon || '-', v.pos, v.unit, v.meaning, v.ctx || '-',
+            String(i + 1), v.word, v.phon || '-', v.pos, v.examGroup || 'TOEFL & IELTS', v.level || 'Menengah (B2)', v.unit, v.meaning, v.ctx || '-',
             v.syn?.join(', ') || '-', v.ant?.join(', ') || '-',
             v.wf?.v || '-', v.wf?.n || '-', v.wf?.adj || '-', v.wf?.adv || '-',
             v.vf?.v1 || '-', v.vf?.v2 || '-', v.vf?.v3 || '-', v.vf?.ving || '-',
@@ -5099,21 +5331,153 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     // =========================================================================
     // 12. VIEW 5: LAB INTERAKTIF (DISUMUR TUWAN, FLASHCARD 3D, KONVERTER)
     // =========================================================================
-    let labTab = 'disumur';
-    let disumurPick = { D: 'a', S: 'beautiful', U: 'big', M: 'old', T: 'round', W: 'white', A: 'French', N: 'table' };
-    let disumurChallengeIdx = 0, disumurUserOrder = [], disumurResult = null;
-    let fcDeck = 'academic', fcIdx = 0, fcFlipped = false;
-    let convTab = 'passive';
+    var labTab = 'disumur';
+    var disumurPick = { D: 'a', S: 'beautiful', U: 'big', M: 'old', T: 'round', W: 'white', A: 'French', N: 'table' };
+    var disumurChallengeIdx = 0, disumurUserOrder = [], disumurResult = null;
+    var fcDeck = 'all', fcIdx = 0, fcFlipped = false, fcShuffledOrder = null;
+    var convTab = 'passive';
+
+    function getPosDetail(posRaw) {
+        const p = (posRaw || 'Vocabulary').trim();
+        const low = p.toLowerCase();
+        if (low === 'phrasal verb') {
+            return {
+                badge: 'PHRASAL VERB • Frasa Kata Kerja',
+                desc: 'Gabungan kata kerja + preposisi/adverb yang membentuk makna khusus.',
+                cls: 'bg-emerald-400/25 text-emerald-100 border-emerald-300/40'
+            };
+        }
+        if (low.includes('verb')) {
+            return {
+                badge: 'VERB • Kata Kerja',
+                desc: 'Menyatakan tindakan, aktivitas, proses, atau keadaan subjek.',
+                cls: 'bg-emerald-400/25 text-emerald-100 border-emerald-300/40'
+            };
+        }
+        if (low === 'noun') {
+            return {
+                badge: 'NOUN • Kata Benda',
+                desc: 'Menamai orang, tempat, benda, gagasan, atau konsep.',
+                cls: 'bg-sky-400/25 text-sky-100 border-sky-300/40'
+            };
+        }
+        if (low === 'adjective') {
+            return {
+                badge: 'ADJECTIVE • Kata Sifat',
+                desc: 'Menerangkan sifat, ciri, kualitas, atau kondisi kata benda.',
+                cls: 'bg-teal-400/25 text-teal-100 border-teal-300/40'
+            };
+        }
+        if (low === 'adverb') {
+            return {
+                badge: 'ADVERB • Kata Keterangan',
+                desc: 'Menerangkan cara, waktu, tempat, frekuensi, atau tingkat.',
+                cls: 'bg-amber-400/25 text-amber-100 border-amber-300/40'
+            };
+        }
+        if (low === 'preposition') {
+            return {
+                badge: 'PREPOSITION • Kata Depan',
+                desc: 'Menghubungkan kata benda/pronoun untuk menunjukkan posisi, waktu, atau arah.',
+                cls: 'bg-orange-400/25 text-orange-100 border-orange-300/40'
+            };
+        }
+        if (low === 'conjunction') {
+            return {
+                badge: 'CONJUNCTION • Kata Hubung',
+                desc: 'Menghubungkan kata, frasa, atau klausa dalam kalimat.',
+                cls: 'bg-rose-400/25 text-rose-100 border-rose-300/40'
+            };
+        }
+        if (low.includes('idiom') || low.includes('ungkapan') || low.includes('peribahasa') || low.includes('kalimat')) {
+            return {
+                badge: `${p.toUpperCase()} • Ekspresi / Frasa`,
+                desc: 'Ungkapan tetap, idiom, atau pola kalimat praktis dalam bahasa Inggris.',
+                cls: 'bg-fuchsia-400/25 text-fuchsia-100 border-fuchsia-300/40'
+            };
+        }
+        return {
+            badge: `${p.toUpperCase()}`,
+            desc: 'Kosakata umum & akademik untuk memperkaya pemahaman bahasa Inggris.',
+            cls: 'bg-white/20 text-white border-white/30'
+        };
+    }
+
+    function mapVocabToFlashcard(v) {
+        return {
+            id: 'vc_' + v.id,
+            front: v.word,
+            phon: v.phon || '',
+            pos: v.pos || 'Noun',
+            back: v.meaning,
+            ctx: v.ctx || '',
+            syn: v.syn || [],
+            vf: v.vf || null,
+            example: getVocabExample(v),
+            extra: `Konteks: ${v.ctx || 'Umum & Akademik'}${v.syn && v.syn.length ? ' • Sinonim: ' + v.syn.join(', ') : ''}`
+        };
+    }
+
+    function getDeckCounts() {
+        const all = getAllVocabulary();
+        return {
+            all: all.length + FLASHCARDS_52M.length,
+            academic: all.filter(v => v.cat === 'Academic Ebook U1–11' || (v.unit && v.unit.startsWith('Academic'))).length,
+            verb: all.filter(v => (v.pos || '').toLowerCase().includes('verb')).length,
+            noun: all.filter(v => v.pos === 'Noun').length,
+            adj_adv: all.filter(v => v.pos === 'Adjective' || v.pos === 'Adverb').length,
+            m52: FLASHCARDS_52M.length + all.filter(v => v.pos === 'Phrasal Verb' || v.pos === 'Idiom').length
+        };
+    }
 
     function getActiveFlashcardDeck() {
-        if (fcDeck === '52m') return FLASHCARDS_52M;
-        return BASE_VOCAB.filter(v => v.unit.startsWith('Academic')).map(v => ({
-            id: 'ac_' + v.id,
-            front: v.word,
-            phon: v.phon,
-            back: v.meaning,
-            extra: `Konteks: ${v.ctx} | Sinonim: ${v.syn.join(', ') || '-'}`
-        }));
+        const all = getAllVocabulary();
+        let baseDeck = [];
+        if (fcDeck === 'all') {
+            baseDeck = [...all.map(mapVocabToFlashcard), ...FLASHCARDS_52M];
+        } else if (fcDeck === 'academic') {
+            baseDeck = all.filter(v => v.cat === 'Academic Ebook U1–11' || (v.unit && v.unit.startsWith('Academic'))).map(mapVocabToFlashcard);
+        } else if (fcDeck === 'verb') {
+            baseDeck = all.filter(v => (v.pos || '').toLowerCase().includes('verb')).map(mapVocabToFlashcard);
+        } else if (fcDeck === 'noun') {
+            baseDeck = all.filter(v => v.pos === 'Noun').map(mapVocabToFlashcard);
+        } else if (fcDeck === 'adj_adv') {
+            baseDeck = all.filter(v => v.pos === 'Adjective' || v.pos === 'Adverb').map(mapVocabToFlashcard);
+        } else if (fcDeck === '52m') {
+            baseDeck = [...FLASHCARDS_52M, ...all.filter(v => v.pos === 'Phrasal Verb' || v.pos === 'Idiom').map(mapVocabToFlashcard)];
+        }
+        if (fcShuffledOrder && fcShuffledOrder.length === baseDeck.length) {
+            return fcShuffledOrder.map(i => baseDeck[i]);
+        }
+        return baseDeck;
+    }
+
+    function selectFlashcardDeck(deckId) {
+        fcDeck = deckId;
+        fcIdx = 0;
+        fcFlipped = false;
+        fcShuffledOrder = null;
+        renderCurrentView();
+    }
+
+    function shuffleActiveFlashcards() {
+        const deck = getActiveFlashcardDeck();
+        const indices = deck.map((_, i) => i);
+        fcShuffledOrder = shuffle(indices);
+        fcIdx = 0;
+        fcFlipped = false;
+        showToast(`Urutan ${deck.length.toLocaleString('id-ID')} kartu berhasil diacak!`, 'brand');
+        renderCurrentView();
+    }
+
+    function jumpRandomFlashcard() {
+        const deck = getActiveFlashcardDeck();
+        if (deck.length <= 1) return;
+        let next = Math.floor(Math.random() * deck.length);
+        if (next === fcIdx) next = (fcIdx + 1) % deck.length;
+        fcIdx = next;
+        fcFlipped = false;
+        renderCurrentView();
     }
 
     function renderLabView(container) {
@@ -5205,43 +5569,92 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     }
 
     function renderFlashcardLab(el) {
+        const counts = getDeckCounts();
         const deck = getActiveFlashcardDeck();
+        if (!deck.length) {
+            el.innerHTML = `<div class="p-8 text-center text-sm text-slate-500 bg-white rounded-3xl border border-slate-200">Belum ada kartu pada deck ini.</div>`;
+            return;
+        }
         if (fcIdx >= deck.length) fcIdx = 0;
         const card = deck[fcIdx];
         const mastered = state.masteredFlashcards.includes(card.id);
+        const posInfo = getPosDetail(card.pos);
+        const decksMeta = [
+            { id: 'all', label: 'Semua Kosakata', count: counts.all, activeCls: 'bg-brand-600 text-white border-brand-600' },
+            { id: 'academic', label: 'Academic Ebook', count: counts.academic, activeCls: 'bg-emerald-600 text-white border-emerald-600' },
+            { id: 'verb', label: 'Verb (Kata Kerja)', count: counts.verb, activeCls: 'bg-teal-600 text-white border-teal-600' },
+            { id: 'noun', label: 'Noun (Kata Benda)', count: counts.noun, activeCls: 'bg-sky-600 text-white border-sky-600' },
+            { id: 'adj_adv', label: 'Adj & Adv', count: counts.adj_adv, activeCls: 'bg-indigo-600 text-white border-indigo-600' },
+            { id: '52m', label: '52M & Idiom', count: counts.m52, activeCls: 'bg-amber-500 text-white border-amber-500' }
+        ];
 
         el.innerHTML = `
-            <div class="max-w-xl mx-auto">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <div class="flex gap-1.5">
-                        <button onclick="fcDeck='academic'; fcIdx=0; fcFlipped=false; renderCurrentView();" class="px-3 py-1.5 rounded-xl text-xs font-bold ${fcDeck==='academic'?'bg-emerald-600 text-white':'bg-white border border-slate-200 text-slate-600'}">Deck Academic Ebook (${BASE_VOCAB.filter(v=>v.unit.startsWith('Academic')).length})</button>
-                        <button onclick="fcDeck='52m'; fcIdx=0; fcFlipped=false; renderCurrentView();" class="px-3 py-1.5 rounded-xl text-xs font-bold ${fcDeck==='52m'?'bg-amber-500 text-white':'bg-white border border-slate-200 text-slate-600'}">Deck Percakapan 52M (${FLASHCARDS_52M.length})</button>
+            <div class="max-w-2xl mx-auto">
+                <!-- Pilihan Deck (1.000+ Flashcards) -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm mb-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500"><i class="fa-solid fa-layer-group text-brand-500 mr-1"></i> Pilih Deck Flashcard</span>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="shuffleActiveFlashcards()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 text-[11px] font-bold transition"><i class="fa-solid fa-shuffle mr-1"></i> Acak Urutan</button>
+                            <button onclick="jumpRandomFlashcard()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-[11px] font-bold transition"><i class="fa-solid fa-dice mr-1"></i> Kartu Acak</button>
+                        </div>
                     </div>
-                    <span class="text-xs font-bold text-slate-500">${fcIdx + 1} / ${deck.length}</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${decksMeta.map(d => `
+                            <button onclick="selectFlashcardDeck('${d.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${fcDeck === d.id ? d.activeCls + ' shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}">
+                                <span>${d.label}</span>
+                                <span class="px-1.5 py-0.5 rounded-md text-[10px] ${fcDeck === d.id ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}">${d.count.toLocaleString('id-ID')}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-100">
+                        <span>Kartu ke-<strong>${(fcIdx + 1).toLocaleString('id-ID')}</strong> dari <strong>${deck.length.toLocaleString('id-ID')}</strong></span>
+                        <span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>${state.masteredFlashcards.length} Hafal</span>
+                    </div>
                 </div>
 
+                <!-- Kartu 3D -->
                 <div class="perspective-1000 mb-5 cursor-pointer" onclick="fcFlipped=!fcFlipped; renderCurrentView();">
-                    <div class="relative w-full min-h-[250px] transform-style-3d ${fcFlipped ? 'rotate-y-180' : ''}">
+                    <div class="relative w-full min-h-[340px] sm:min-h-[360px] transform-style-3d ${fcFlipped ? 'rotate-y-180' : ''}">
                         <!-- Front -->
-                        <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-brand-200 p-8 shadow-md flex flex-col items-center justify-center text-center">
-                            <span class="text-[10px] font-bold uppercase tracking-widest text-brand-500 mb-2">Klik Kartu untuk Membalik</span>
-                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">${escapeHtml(card.front)}</h3>
-                            ${card.phon ? `<p class="font-mono text-xs text-slate-400 mb-4">${escapeHtml(card.phon)}</p>` : ''}
-                            <button onclick="event.stopPropagation(); speakText('${card.front.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold"><i class="fa-solid fa-volume-high mr-1"></i> Dengar Audio</button>
+                        <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-brand-200 p-6 sm:p-8 shadow-md flex flex-col items-center justify-center text-center">
+                            <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-[10px] font-bold uppercase tracking-widest mb-4">Klik Kartu untuk Membalik &amp; Cek Jenis Kata</span>
+                            <h3 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mb-2">${escapeHtml(card.front)}</h3>
+                            ${card.phon ? `<p class="font-mono text-xs text-slate-400 mb-4">${escapeHtml(card.phon)}</p>` : '<div class="mb-4"></div>'}
+                            <button onclick="event.stopPropagation(); speakText('${card.front.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition"><i class="fa-solid fa-volume-high mr-1.5"></i> Dengar Pengucapan</button>
                         </div>
-                        <!-- Back -->
-                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-brand-700 to-indigo-800 text-white rounded-3xl p-8 shadow-md flex flex-col items-center justify-center text-center">
-                            <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-200 mb-2">Arti & Konteks</span>
-                            <h3 class="font-display text-xl sm:text-2xl font-extrabold mb-3">${escapeHtml(card.back)}</h3>
-                            <p class="text-xs text-indigo-100 leading-relaxed max-w-md">${escapeHtml(card.extra)}</p>
+
+                        <!-- Back (Menjelaskan dengan jelas Verb / Noun / Adj / Adv / dll.) -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-slate-900 via-brand-800 to-indigo-900 text-white rounded-3xl p-5 sm:p-7 shadow-lg flex flex-col items-center justify-center text-center overflow-y-auto">
+                            <!-- Keterangan Jenis Kata yang Sangat Jelas -->
+                            <div class="w-full max-w-md mb-3 px-3.5 py-2.5 rounded-2xl border ${posInfo.cls} backdrop-blur-sm">
+                                <div class="text-[11px] font-extrabold tracking-wide uppercase">${escapeHtml(posInfo.badge)}</div>
+                                <div class="text-[11px] opacity-90 mt-0.5 leading-snug">${escapeHtml(posInfo.desc)}</div>
+                            </div>
+
+                            <div class="text-[10px] font-bold uppercase tracking-widest text-indigo-200 mb-1">Arti Bahasa Indonesia</div>
+                            <h3 class="font-display text-xl sm:text-2xl font-extrabold mb-2.5">${escapeHtml(card.back)}</h3>
+
+                            ${card.vf ? `
+                                <div class="w-full max-w-md grid grid-cols-4 gap-1.5 mb-3 text-[10px]">
+                                    <div class="p-1.5 rounded-xl bg-white/10 border border-white/15"><div class="text-amber-300 font-bold">V1</div><div class="font-bold truncate">${escapeHtml(card.vf.v1)}</div></div>
+                                    <div class="p-1.5 rounded-xl bg-white/10 border border-white/15"><div class="text-amber-300 font-bold">V2</div><div class="font-bold truncate">${escapeHtml(card.vf.v2)}</div></div>
+                                    <div class="p-1.5 rounded-xl bg-white/10 border border-white/15"><div class="text-amber-300 font-bold">V3</div><div class="font-bold truncate">${escapeHtml(card.vf.v3)}</div></div>
+                                    <div class="p-1.5 rounded-xl bg-white/10 border border-white/15"><div class="text-amber-300 font-bold">V-ing</div><div class="font-bold truncate">${escapeHtml(card.vf.ving)}</div></div>
+                                </div>
+                            ` : ''}
+
+                            <p class="text-xs text-indigo-100/95 leading-relaxed max-w-md">${escapeHtml(card.extra)}</p>
+                            ${card.example ? `<p class="text-[11px] text-emerald-200 italic mt-2 max-w-md line-clamp-2">"${escapeHtml(card.example)}"</p>` : ''}
                         </div>
                     </div>
                 </div>
 
+                <!-- Navigasi Kartu -->
                 <div class="flex items-center justify-between gap-2">
-                    <button onclick="fcIdx=(fcIdx-1+${deck.length})%${deck.length}; fcFlipped=false; renderCurrentView();" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700"><i class="fa-solid fa-arrow-left mr-1"></i> Prev</button>
-                    <button onclick="toggleFlashcardMastered('${card.id}')" class="px-4 py-2.5 rounded-xl text-xs font-bold ${mastered ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700'}"><i class="fa-solid ${mastered ? 'fa-circle-check' : 'fa-check'} mr-1"></i> ${mastered ? 'Sudah Hafal' : 'Tandai Hafal'}</button>
-                    <button onclick="fcIdx=(fcIdx+1)%${deck.length}; fcFlipped=false; renderCurrentView();" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold">Next <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                    <button onclick="fcIdx=(fcIdx-1+${deck.length})%${deck.length}; fcFlipped=false; renderCurrentView();" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition"><i class="fa-solid fa-arrow-left mr-1"></i> Prev</button>
+                    <button onclick="toggleFlashcardMastered('${card.id}')" class="px-4 py-2.5 rounded-xl text-xs font-bold transition ${mastered ? 'bg-emerald-600 text-white shadow-sm' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700'}"><i class="fa-solid ${mastered ? 'fa-circle-check' : 'fa-check'} mr-1"></i> ${mastered ? 'Sudah Hafal' : 'Tandai Hafal'}</button>
+                    <button onclick="fcIdx=(fcIdx+1)%${deck.length}; fcFlipped=false; renderCurrentView();" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">Next <i class="fa-solid fa-arrow-right ml-1"></i></button>
                 </div>
             </div>
         `;
@@ -5480,12 +5893,14 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     // =========================================================================
     // 14B. HALAMAN AWAL LOGIN EMAIL, BUAT AKUN, LUPA SANDI, ISI OTOMATIS & ACC ADMIN
     // =========================================================================
-    let gateTab = 'login'; // 'login' | 'signup' | 'forgot' | 'admin_unlock'
+    let gateTab = 'login'; // 'login' | 'signup'
+    let gateShowForgot = false; // Panel Lupa Kata Sandi menyatu di dalam tab Login
     let gateLoading = false;
     let gateNotice = null; // { type: 'error'|'success'|'info', title: string, msg: string }
     let gateShowLoginPass = false;
     let gateShowRegPass = false;
     let gateSelectedEmail = '';
+    let gateForgotDraftEmail = '';
     let adminFilterTab = 'pending'; // 'pending' | 'approved' | 'rejected' | 'all'
     let authModalTab = 'profile'; // 'profile' | 'admin'
 
@@ -5521,6 +5936,17 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         }
     }
 
+    function toggleForgotInLogin(open) {
+        if (open) {
+            const typedEmail = document.getElementById('gate-login-email')?.value || '';
+            if (typedEmail.trim()) gateForgotDraftEmail = typedEmail.trim();
+        }
+        gateTab = 'login';
+        gateShowForgot = open;
+        gateNotice = null;
+        renderAuthGate();
+    }
+
     function renderAuthGate() {
         const gate = document.getElementById('auth-gate-screen');
         if (!gate) return;
@@ -5529,131 +5955,240 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         const defaultCred = (gateSelectedEmail ? savedCreds.items.find(c => c.email === gateSelectedEmail) : null) || savedCreds.items.find(c => c.email === savedCreds.lastEmail) || savedCreds.items[0] || null;
         const prefillEmail = defaultCred ? defaultCred.email : '';
         const prefillPass = defaultCred ? defaultCred.password : '';
+        const forgotEmailVal = gateForgotDraftEmail || prefillEmail;
         const pendingCount = getPendingCount();
 
         gate.innerHTML = `
-            <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200/80 p-6 sm:p-8 fade-in">
-                <div class="flex items-center justify-center gap-3 mb-6">
-                    <div class="w-11 h-11 rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-200 shrink-0">
-                        <i class="fa-solid fa-graduation-cap text-xl"></i>
-                    </div>
-                    <div>
-                        <h1 class="font-display font-extrabold text-xl text-slate-900 leading-none">EngMaster</h1>
-                        <span class="text-[10px] font-bold text-brand-600 tracking-wider">52M × TBI × ACADEMIC</span>
-                    </div>
-                </div>
+            <!-- Dekorasi Cahaya Latar Belakang -->
+            <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-brand-500/25 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl"></div>
 
-                <div class="flex gap-1.5 p-1 rounded-2xl bg-slate-100 mb-5">
-                    <button onclick="gateTab='login'; gateNotice=null; renderAuthGate();" class="flex-1 py-2 rounded-xl text-xs font-bold transition ${gateTab==='login'?'bg-white text-brand-700 shadow-sm':'text-slate-500 hover:text-slate-800'}">Masuk</button>
-                    <button onclick="gateTab='signup'; gateNotice=null; renderAuthGate();" class="flex-1 py-2 rounded-xl text-xs font-bold transition ${gateTab==='signup'?'bg-white text-brand-700 shadow-sm':'text-slate-500 hover:text-slate-800'}">Buat Akun</button>
-                    <button onclick="gateTab='forgot'; gateNotice=null; renderAuthGate();" class="flex-1 py-2 rounded-xl text-xs font-bold transition ${gateTab==='forgot'?'bg-white text-brand-700 shadow-sm':'text-slate-500 hover:text-slate-800'}">Lupa Sandi</button>
-                </div>
+            <div class="relative z-10 w-full max-w-4xl my-auto bg-white rounded-3xl shadow-2xl shadow-slate-950/50 border border-white/15 overflow-hidden grid grid-cols-1 lg:grid-cols-12 fade-in">
+                <!-- PANEL KIRI: PROMOSI SIMPEL, RINGKAS & MENARIK -->
+                <div class="hidden lg:flex lg:col-span-5 flex-col justify-between p-8 bg-gradient-to-br from-brand-700 via-indigo-700 to-slate-900 text-white relative overflow-hidden">
+                    <div class="pointer-events-none absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-emerald-400/20 blur-2xl"></div>
+                    <div class="pointer-events-none absolute top-12 -right-12 w-40 h-40 rounded-full bg-indigo-300/20 blur-2xl"></div>
 
-                ${gateNotice ? `
-                    <div class="mb-4 p-3.5 rounded-2xl border text-xs space-y-1 ${gateNotice.type==='error'?'bg-rose-50 border-rose-200 text-rose-800':gateNotice.type==='success'?'bg-emerald-50 border-emerald-200 text-emerald-900':'bg-amber-50 border-amber-200 text-amber-900'}">
-                        <div class="font-bold flex items-center gap-1.5">
-                            <i class="fa-solid ${gateNotice.type==='error'?'fa-circle-exclamation':gateNotice.type==='success'?'fa-circle-check':'fa-clock'}"></i>
-                            <span>${escapeHtml(gateNotice.title)}</span>
-                        </div>
-                        <p class="leading-relaxed">${escapeHtml(gateNotice.msg)}</p>
-                    </div>
-                ` : ''}
-
-                ${gateTab === 'login' ? `
-                    ${savedCreds.items.length > 0 ? `
-                        <div class="mb-4 p-2.5 rounded-2xl bg-indigo-50/70 border border-indigo-200">
-                            <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-800 mb-1.5"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Akun Tersimpan</div>
-                            <div class="flex flex-wrap gap-1.5">
-                                ${savedCreds.items.map(c => `
-                                    <div class="inline-flex items-center rounded-xl border ${c.email === prefillEmail ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-slate-700 border-slate-200'} text-xs font-semibold overflow-hidden">
-                                        <button type="button" onclick="selectSavedCredential('${escapeHtml(c.email).replace(/'/g, "\'")}')" class="px-2.5 py-1 hover:opacity-90 flex items-center gap-1.5">
-                                            <span class="truncate max-w-[160px]">${escapeHtml(c.email)}</span>
-                                        </button>
-                                        <button type="button" onclick="deleteSavedCredential('${escapeHtml(c.email).replace(/'/g, "\'")}')" class="px-2 py-1 hover:bg-black/10 text-[10px]" title="Hapus">
-                                            <i class="fa-solid fa-xmark"></i>
-                                        </button>
-                                    </div>
-                                `).join('')}
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-8">
+                            <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur border border-white/20 flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-graduation-cap text-xl text-emerald-300"></i>
                             </div>
+                            <div>
+                                <h1 class="font-display font-extrabold text-xl leading-none tracking-tight">EngMaster</h1>
+                                <span class="text-[10px] font-bold text-indigo-200 tracking-widest">52M × TBI × ACADEMIC</span>
+                            </div>
+                        </div>
+
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/30 text-emerald-200 text-[10px] font-extrabold tracking-wide uppercase mb-4">
+                            <i class="fa-solid fa-sparkles text-amber-300"></i> Cukup 15 Menit / Hari
+                        </span>
+
+                        <h2 class="font-display text-3xl font-extrabold leading-tight mb-3">Mahir Inggris,<br><span class="text-emerald-300">Tanpa Ribet.</span></h2>
+                        <p class="text-xs text-indigo-100/90 leading-relaxed mb-7">Satu aplikasi lengkap untuk kuasai Grammar, 1.000+ Vocab, Flashcard 3D, dan Tryout TOEFL/IELTS.</p>
+
+                        <div class="space-y-2.5">
+                            <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
+                                <div class="w-8 h-8 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-spell-check text-sm"></i></div>
+                                <div>
+                                    <div class="text-xs font-bold">1.000+ Kosakata Pintar</div>
+                                    <div class="text-[11px] text-indigo-200">Sinonim, antonim &amp; Word Family sekali klik.</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
+                                <div class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-layer-group text-sm"></i></div>
+                                <div>
+                                    <div class="text-xs font-bold">19 Modul &amp; Flashcard 3D</div>
+                                    <div class="text-[11px] text-indigo-200">Penjelasan tuntas, ber-audio, cepat paham.</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
+                                <div class="w-8 h-8 rounded-xl bg-sky-400/20 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-trophy text-sm"></i></div>
+                                <div>
+                                    <div class="text-xs font-bold">Tryout &amp; Mistake Bank</div>
+                                    <div class="text-[11px] text-indigo-200">Pantau skor &amp; ulangi soal salah otomatis.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 pt-5 mt-6 border-t border-white/15 flex items-center justify-between text-[11px] text-indigo-200">
+                        <span><i class="fa-solid fa-circle-check text-emerald-300 mr-1"></i> Praktis • Terstruktur • Siap Ujian</span>
+                        <span class="font-semibold">EngMaster</span>
+                    </div>
+                </div>
+
+                <!-- PANEL KANAN: FORM AUTENTIKASI (2 TAB: MASUK & BUAT AKUN) -->
+                <div class="lg:col-span-7 p-5 sm:p-8 lg:p-10 flex flex-col justify-center">
+                    <!-- Brand Header & Tagline Simpel Khusus Mobile -->
+                    <div class="lg:hidden mb-5 text-center">
+                        <div class="flex items-center justify-center gap-3 mb-2.5">
+                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-brand-200 shrink-0">
+                                <i class="fa-solid fa-graduation-cap text-lg"></i>
+                            </div>
+                            <div class="text-left">
+                                <h1 class="font-display font-extrabold text-lg text-slate-900 leading-none">EngMaster</h1>
+                                <span class="text-[10px] font-bold text-brand-600 tracking-wider">52M × TBI × ACADEMIC</span>
+                            </div>
+                        </div>
+                        <p class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-[11px] font-bold">Mahir Inggris Tanpa Ribet • 15 Menit/Hari</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+                            ${gateTab === 'signup' ? 'Buat Akun Baru' : gateShowForgot ? 'Lupa Kata Sandi' : 'Selamat Datang!'}
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                            ${gateTab === 'signup' ? 'Buat akun untuk akses 19 modul, 1.000+ vocab, &amp; simulasi tryout.' : gateShowForgot ? 'Masukkan email terdaftar untuk mengatur ulang kata sandimu.' : 'Masuk dan lanjutkan progres belajarmu hari ini.'}
+                        </p>
+                    </div>
+
+                    <!-- Tab Switcher: Cukup 2 Tab (Masuk & Buat Akun) -->
+                    <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-slate-100/90 mb-5">
+                        <button onclick="gateTab='login'; gateShowForgot=false; gateNotice=null; renderAuthGate();" class="py-2.5 rounded-xl text-xs font-bold transition ${gateTab==='login'?'bg-white text-brand-700 shadow-sm':'text-slate-500 hover:text-slate-800'}"><i class="fa-solid fa-right-to-bracket mr-1.5"></i> Masuk</button>
+                        <button onclick="gateTab='signup'; gateShowForgot=false; gateNotice=null; renderAuthGate();" class="py-2.5 rounded-xl text-xs font-bold transition ${gateTab==='signup'?'bg-white text-emerald-700 shadow-sm':'text-slate-500 hover:text-slate-800'}"><i class="fa-solid fa-user-plus mr-1.5"></i> Buat Akun</button>
+                    </div>
+
+                    ${gateNotice ? `
+                        <div class="mb-4 p-3.5 rounded-2xl border text-xs space-y-1 fade-in ${gateNotice.type==='error'?'bg-rose-50 border-rose-200 text-rose-800':gateNotice.type==='success'?'bg-emerald-50 border-emerald-200 text-emerald-900':'bg-amber-50 border-amber-200 text-amber-900'}">
+                            <div class="font-bold flex items-center gap-1.5">
+                                <i class="fa-solid ${gateNotice.type==='error'?'fa-circle-exclamation':gateNotice.type==='success'?'fa-circle-check':'fa-clock'}"></i>
+                                <span>${escapeHtml(gateNotice.title)}</span>
+                            </div>
+                            ${gateNotice.msg ? `<p class="leading-relaxed">${escapeHtml(gateNotice.msg)}</p>` : ''}
                         </div>
                     ` : ''}
 
-                    <form onsubmit="event.preventDefault(); handleEmailLogin();" class="space-y-3">
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Email</label>
-                            <input id="gate-login-email" type="email" autocomplete="email" required value="${escapeHtml(prefillEmail)}" placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        </div>
-                        <div>
-                            <div class="flex justify-between items-center mb-1">
-                                <label class="text-[11px] font-bold text-slate-600">Kata Sandi</label>
-                                <button type="button" onclick="gateTab='forgot'; gateNotice=null; renderAuthGate();" class="text-[11px] font-bold text-brand-600 hover:underline">Lupa sandi?</button>
-                            </div>
-                            <div class="relative">
-                                <input id="gate-login-pass" type="${gateShowLoginPass ? 'text' : 'password'}" autocomplete="current-password" required value="${escapeHtml(prefillPass)}" placeholder="••••••••" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
-                                <button type="button" onclick="gateShowLoginPass=!gateShowLoginPass; preserveLoginInputsAndRender();" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
-                                    <i class="fa-solid ${gateShowLoginPass ? 'fa-eye-slash' : 'fa-eye'}"></i>
+                    ${gateTab === 'login' ? (gateShowForgot ? `
+                        <!-- FITUR LUPA KATA SANDI MENYATU DI DALAM TAB LOGIN -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3.5 fade-in">
+                            <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
+                                <span class="text-xs font-extrabold text-slate-800"><i class="fa-solid fa-key text-brand-600 mr-1.5"></i> Pulihkan Kata Sandi</span>
+                                <button type="button" onclick="toggleForgotInLogin(false)" class="text-[11px] font-bold text-brand-600 hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-arrow-left text-[10px]"></i> Kembali ke Login
                                 </button>
                             </div>
+                            <form onsubmit="event.preventDefault(); handleForgotPassword();" class="space-y-3.5">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Email Terdaftar</label>
+                                    <div class="relative">
+                                        <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                        <input id="gate-forgot-email" type="email" required value="${escapeHtml(forgotEmailVal)}" placeholder="nama@email.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Kata Sandi Baru <span class="font-normal text-slate-400">(opsional)</span></label>
+                                    <div class="relative">
+                                        <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                        <input id="gate-forgot-newpass" type="password" minlength="6" placeholder="Isi jika ingin langsung ganti sandi" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
+                                    </div>
+                                </div>
+                                <button type="submit" ${gateLoading ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white text-sm font-bold transition shadow-md shadow-brand-500/25 disabled:opacity-60">
+                                    <i class="fa-solid fa-rotate mr-1.5"></i> Reset Kata Sandi
+                                </button>
+                            </form>
                         </div>
-                        <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer pt-0.5">
-                            <input id="gate-login-remember" type="checkbox" checked class="rounded border-slate-300 text-brand-600">
-                            <span>Simpan email &amp; kata sandi</span>
-                        </label>
-                        <button type="submit" ${gateLoading ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition shadow-sm disabled:opacity-60">
-                            ${gateLoading ? '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Memeriksa...' : 'Masuk'}
-                        </button>
-                    </form>
-                ` : gateTab === 'signup' ? `
-                    <form onsubmit="event.preventDefault(); handleEmailSignup();" class="space-y-3">
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Lengkap</label>
-                            <input id="gate-reg-name" type="text" required placeholder="Nama lengkap Anda" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Email</label>
-                            <input id="gate-reg-email" type="email" autocomplete="email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ` : `
+                        ${savedCreds.items.length > 0 ? `
+                            <div class="mb-4 p-3 rounded-2xl bg-brand-50/70 border border-brand-200/70">
+                                <div class="text-[10px] font-bold uppercase tracking-wider text-brand-800 mb-2"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Masuk Cepat (Akun Tersimpan)</div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${savedCreds.items.map(c => `
+                                        <div class="inline-flex items-center rounded-xl border ${c.email === prefillEmail ? 'bg-brand-600 text-white border-brand-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200'} text-xs font-semibold overflow-hidden">
+                                            <button type="button" onclick="selectSavedCredential('${escapeHtml(c.email).replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 hover:opacity-90 flex items-center gap-1.5">
+                                                <i class="fa-solid fa-circle-user text-[11px] opacity-80"></i>
+                                                <span class="truncate max-w-[165px]">${escapeHtml(c.email)}</span>
+                                            </button>
+                                            <button type="button" onclick="deleteSavedCredential('${escapeHtml(c.email).replace(/'/g, "\\'")}')" class="px-2 py-1.5 hover:bg-black/10 text-[10px]" title="Hapus">
+                                                <i class="fa-solid fa-xmark"></i>
+                                            </button>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <form onsubmit="event.preventDefault(); handleEmailLogin();" class="space-y-3.5">
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Kata Sandi</label>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Alamat Email</label>
                                 <div class="relative">
-                                    <input id="gate-reg-pass" type="${gateShowRegPass ? 'text' : 'password'}" autocomplete="new-password" required minlength="6" placeholder="Min. 6 karakter" class="w-full pl-3.5 pr-9 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
-                                    <button type="button" onclick="gateShowRegPass=!gateShowRegPass; renderAuthGate();" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"><i class="fa-solid ${gateShowRegPass ? 'fa-eye-slash' : 'fa-eye'}"></i></button>
+                                    <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                    <input id="gate-login-email" type="email" autocomplete="email" required value="${escapeHtml(prefillEmail)}" placeholder="nama@email.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Konfirmasi Sandi</label>
-                                <input id="gate-reg-pass2" type="${gateShowRegPass ? 'text' : 'password'}" autocomplete="new-password" required minlength="6" placeholder="Ulangi sandi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <label class="text-[11px] font-bold text-slate-600">Kata Sandi</label>
+                                    <button type="button" onclick="toggleForgotInLogin(true)" class="text-[11px] font-bold text-brand-600 hover:underline">Lupa kata sandi?</button>
+                                </div>
+                                <div class="relative">
+                                    <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                    <input id="gate-login-pass" type="${gateShowLoginPass ? 'text' : 'password'}" autocomplete="current-password" required value="${escapeHtml(prefillPass)}" placeholder="••••••••" class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition">
+                                    <button type="button" onclick="gateShowLoginPass=!gateShowLoginPass; preserveLoginInputsAndRender();" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs p-1">
+                                        <i class="fa-solid ${gateShowLoginPass ? 'fa-eye-slash' : 'fa-eye'}"></i>
+                                    </button>
+                                </div>
                             </div>
-                        </div>
-                        <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
-                            <input id="gate-reg-remember" type="checkbox" checked class="rounded border-slate-300 text-brand-600">
-                            <span>Simpan email &amp; kata sandi</span>
-                        </label>
-                        <button type="submit" ${gateLoading ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition shadow-sm disabled:opacity-60">
-                            ${gateLoading ? '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Mendaftar...' : 'Buat Akun'}
-                        </button>
-                    </form>
-                ` : `
-                    <form onsubmit="event.preventDefault(); handleForgotPassword();" class="space-y-3">
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Email Terdaftar</label>
-                            <input id="gate-forgot-email" type="email" required value="${escapeHtml(prefillEmail)}" placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Kata Sandi Baru <span class="font-normal text-slate-400">(opsional)</span></label>
-                            <input id="gate-forgot-newpass" type="password" minlength="6" placeholder="Isi jika ingin langsung ganti sandi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        </div>
-                        <button type="submit" ${gateLoading ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition disabled:opacity-60">
-                            Reset Kata Sandi
-                        </button>
-                    </form>
-                `}
+                            <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer pt-0.5 select-none">
+                                <input id="gate-login-remember" type="checkbox" checked class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+                                <span>Ingat email &amp; kata sandi di perangkat ini</span>
+                            </label>
+                            <button type="submit" ${gateLoading ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 active:scale-[0.99] text-white text-sm font-bold transition shadow-md shadow-brand-500/25 disabled:opacity-60 flex items-center justify-center gap-2">
+                                ${gateLoading ? '<i class="fa-solid fa-spinner fa-spin"></i> <span>Memeriksa akun...</span>' : '<span>Masuk &amp; Mulai Belajar</span> <i class="fa-solid fa-arrow-right text-xs"></i>'}
+                            </button>
+                        </form>
+                    `) : `
+                        <form onsubmit="event.preventDefault(); handleEmailSignup();" class="space-y-3.5">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Nama Lengkap</label>
+                                <div class="relative">
+                                    <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                    <input id="gate-reg-name" type="text" required placeholder="Nama lengkap Anda" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Alamat Email</label>
+                                <div class="relative">
+                                    <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                    <input id="gate-reg-email" type="email" autocomplete="email" required placeholder="nama@email.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Kata Sandi</label>
+                                    <div class="relative">
+                                        <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                        <input id="gate-reg-pass" type="${gateShowRegPass ? 'text' : 'password'}" autocomplete="new-password" required minlength="6" placeholder="Min. 6 karakter" class="w-full pl-9 pr-9 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                                        <button type="button" onclick="gateShowRegPass=!gateShowRegPass; renderAuthGate();" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs p-1"><i class="fa-solid ${gateShowRegPass ? 'fa-eye-slash' : 'fa-eye'}"></i></button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Konfirmasi Sandi</label>
+                                    <div class="relative">
+                                        <i class="fa-solid fa-shield-halved absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                        <input id="gate-reg-pass2" type="${gateShowRegPass ? 'text' : 'password'}" autocomplete="new-password" required minlength="6" placeholder="Ulangi sandi" class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                                    </div>
+                                </div>
+                            </div>
+                            <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+                                <input id="gate-reg-remember" type="checkbox" checked class="rounded border-slate-300 text-emerald-600">
+                                <span>Simpan email &amp; kata sandi setelah membuat akun</span>
+                            </label>
+                            <button type="submit" ${gateLoading ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-[0.99] text-white text-sm font-bold transition shadow-md shadow-emerald-500/25 disabled:opacity-60">
+                                ${gateLoading ? '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Membuat akun...' : '<i class="fa-solid fa-user-plus mr-1.5"></i> Buat Akun'}
+                            </button>
+                        </form>
+                    `}
 
-                <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-end">
-                    <button onclick="openAdminGateModal()" class="text-[11px] font-semibold text-slate-400 hover:text-brand-600 transition">
-                        Panel Admin ${pendingCount > 0 ? `<span class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]">${pendingCount}</span>` : ''}
-                    </button>
+                    <!-- Footer Akses Aman & Panel Admin (Fitur Isi Demo Admin Disembunyikan) -->
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <span class="text-[11px] text-slate-400"><i class="fa-solid fa-lock text-emerald-500 mr-1"></i> Akses aman &amp; terverifikasi</span>
+                        <button type="button" onclick="openAdminGateModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-slate-400 hover:text-amber-700 hover:bg-amber-50 text-[11px] font-semibold transition">
+                            <i class="fa-solid fa-user-shield text-[11px]"></i>
+                            <span>Panel Admin</span>
+                            ${pendingCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-amber-500 text-white font-bold text-[10px]">${pendingCount}</span>` : ''}
+                        </button>
+                    </div>
                 </div>
             </div>
         `;
@@ -5681,14 +6216,6 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         if (gateSelectedEmail === email) gateSelectedEmail = '';
         renderAuthGate();
         showToast('Kredensial tersimpan dihapus.', 'amber');
-    }
-
-    function autofillAdminLogin() {
-        const eEl = document.getElementById('gate-login-email');
-        const pEl = document.getElementById('gate-login-pass');
-        if (eEl) eEl.value = 'admin@engmaster.id';
-        if (pEl) pEl.value = 'admin123';
-        showToast('Akun Admin diisi otomatis. Klik Masuk.', 'brand');
     }
 
     async function handleEmailLogin() {
@@ -5734,7 +6261,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                     }
                 } else if (code === 'auth/user-not-found' && !regUser) {
                     gateLoading = false;
-                    gateNotice = { type: 'error', title: 'Akun Tidak Ditemukan', msg: 'Email belum terdaftar. Silakan buat akun baru terlebih dahulu.' };
+                    gateNotice = { type: 'error', title: 'Akun Tidak Ditemukan', msg: 'Email belum terdaftar. Silakan klik tab Buat Akun terlebih dahulu.' };
                     renderAuthGate();
                     return;
                 }
@@ -5762,7 +6289,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
             gateNotice = {
                 type: 'info',
                 title: 'Menunggu Persetujuan (ACC) Admin',
-                msg: `Akun ${regUser.email} sudah terdaftar, namun belum di-ACC oleh Admin. Hubungi Admin atau klik "Panel ACC Admin" di pojok kiri bawah untuk menyetujui.`
+                msg: ''
             };
             renderAuthGate();
             return;
@@ -5780,6 +6307,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         if (remember) saveCredentialItem(email, pass, regUser.name);
         try { localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify({ email: regUser.email })); } catch {}
         gateLoading = false;
+        gateShowForgot = false;
         showToast(`Selamat datang, ${regUser.name}!`, 'emerald');
         updateAppAccessVisibility();
     }
@@ -5800,7 +6328,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
 
         const registry = loadUsersRegistry();
         if (registry.some(u => u.email.toLowerCase() === email)) {
-            gateNotice = { type: 'error', title: 'Email Sudah Terdaftar', msg: 'Email ini sudah terdaftar. Silakan masuk atau gunakan Lupa Sandi.' };
+            gateNotice = { type: 'error', title: 'Email Sudah Terdaftar', msg: 'Email ini sudah terdaftar. Silakan masuk atau gunakan Lupa kata sandi di tab Masuk.' };
             renderAuthGate();
             return;
         }
@@ -5839,10 +6367,11 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
 
         gateLoading = false;
         gateTab = 'login';
+        gateShowForgot = false;
         gateSelectedEmail = email;
         gateNotice = {
             type: 'success',
-            title: 'Pendaftaran Berhasil! Menunggu ACC Admin',
+            title: 'Akun Berhasil Dibuat! Menunggu ACC Admin',
             msg: `Akun ${email} telah dibuat dengan status Pending. Anda dapat langsung masuk setelah Admin menyetujui (ACC) akun Anda.`
         };
         renderAuthGate();
@@ -5853,6 +6382,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         const newPass = document.getElementById('gate-forgot-newpass')?.value || '';
         if (!email) return;
 
+        gateForgotDraftEmail = email;
         gateLoading = true; gateNotice = null; renderAuthGate();
         let fbSent = false;
         if (fbAuth && !newPass) {
@@ -5880,6 +6410,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
             }
             gateLoading = false;
             gateTab = 'login';
+            gateShowForgot = false;
             gateSelectedEmail = email;
             gateNotice = { type: 'success', title: 'Kata Sandi Diperbarui', msg: `Kata sandi untuk ${email} berhasil diatur ulang. Silakan masuk.` };
             renderAuthGate();
@@ -5893,7 +6424,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                 title: 'Permintaan Reset Diproses',
                 msg: fbSent
                     ? `Tautan reset kata sandi telah dikirim ke ${email} melalui Firebase Auth.`
-                    : `Email ditemukan di sistem lokal. Isi kolom "Kata Sandi Baru" di bawah lalu klik proses untuk langsung memperbarui kata sandi.`
+                    : `Email ditemukan di sistem lokal. Isi kolom "Kata Sandi Baru" di bawah lalu klik Reset untuk langsung memperbarui kata sandi.`
             };
         } else {
             gateNotice = { type: 'error', title: 'Email Tidak Terdaftar', msg: 'Pastikan alamat email yang Anda masukkan sudah benar.' };
@@ -5925,7 +6456,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                         <div class="min-w-0 flex-1">
                             <div class="text-xs font-bold text-slate-900 truncate flex items-center gap-1">
                                 <span class="truncate">${escapeHtml(user.name)}</span>
-                                ${isAdmin ? '<span class="px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 text-[9px] font-extrabold shrink-0">ADMIN</span>' : ''}
+                                ${isAdmin ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-extrabold shrink-0">ADMIN</span>' : ''}
                             </div>
                             <div class="text-[10px] text-slate-500 truncate">${escapeHtml(user.email)}</div>
                         </div>
@@ -6072,9 +6603,9 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                                         <div class="text-[11px] text-slate-500 truncate">${escapeHtml(u.email)}</div>
                                     </div>
                                     <div class="flex gap-1.5 shrink-0">
-                                        ${u.status !== 'approved' ? `<button onclick="setUserApprovalStatus('${escapeHtml(u.email).replace(/'/g, "\'")}', 'approved')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold"><i class="fa-solid fa-check mr-1"></i>ACC</button>` : ''}
-                                        ${u.status !== 'rejected' ? `<button onclick="setUserApprovalStatus('${escapeHtml(u.email).replace(/'/g, "\'")}', 'rejected')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold">Tolak</button>` : ''}
-                                        <button onclick="deleteRegisteredUser('${escapeHtml(u.email).replace(/'/g, "\'")}')" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-rose-600 text-[11px]" title="Hapus Akun"><i class="fa-solid fa-trash"></i></button>
+                                        ${u.status !== 'approved' ? `<button onclick="setUserApprovalStatus('${escapeHtml(u.email).replace(/'/g, "\\'")}', 'approved')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold"><i class="fa-solid fa-check mr-1"></i>ACC</button>` : ''}
+                                        ${u.status !== 'rejected' ? `<button onclick="setUserApprovalStatus('${escapeHtml(u.email).replace(/'/g, "\\'")}', 'rejected')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold">Tolak</button>` : ''}
+                                        <button onclick="deleteRegisteredUser('${escapeHtml(u.email).replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-rose-600 text-[11px]" title="Hapus Akun"><i class="fa-solid fa-trash"></i></button>
                                     </div>
                                 </div>
                             `).join('')}
