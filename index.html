@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#0f172a">
+    <meta id="meta-theme-color" name="theme-color" content="#f8fafc">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>EngMaster 52 × TBI × Academic Vocab</title>
@@ -97,6 +97,139 @@
         .card-lift:hover {
             transform: translateY(-2px);
             box-shadow: 0 12px 24px -10px rgba(79, 70, 229, 0.14);
+        }
+
+        /* =========================================================
+           MODE GELAP (DARK THEME) MENYELURUH & NYAMAN DI MATA
+           ========================================================= */
+        html.dark-theme body,
+        html.dark-theme #app-shell {
+            background-color: #0b1120 !important;
+            color: #f1f5f9 !important;
+        }
+        html.dark-theme ::-webkit-scrollbar-track { background: #0f172a; }
+        html.dark-theme ::-webkit-scrollbar-thumb { background: #334155; }
+        html.dark-theme ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        html.dark-theme .bg-white,
+        html.dark-theme .bg-white\/95,
+        html.dark-theme .bg-white\/90 {
+            background-color: #111827 !important;
+        }
+        html.dark-theme .bg-white\/60 {
+            background-color: rgba(17, 24, 39, 0.6) !important;
+        }
+        html.dark-theme .bg-slate-50,
+        html.dark-theme .bg-slate-50\/90,
+        html.dark-theme .bg-slate-50\/50,
+        html.dark-theme .bg-slate-100,
+        html.dark-theme .bg-slate-100\/90 {
+            background-color: #1e293b !important;
+        }
+        html.dark-theme .border-slate-100,
+        html.dark-theme .border-slate-200,
+        html.dark-theme .border-slate-200\/80,
+        html.dark-theme .border-slate-200\/90,
+        html.dark-theme .border-slate-300 {
+            border-color: #334155 !important;
+        }
+        html.dark-theme .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+            border-color: #1e293b !important;
+        }
+        html.dark-theme .text-slate-900,
+        html.dark-theme .text-slate-800 { color: #f8fafc !important; }
+        html.dark-theme .text-slate-700 { color: #e2e8f0 !important; }
+        html.dark-theme .text-slate-600 { color: #cbd5e1 !important; }
+        html.dark-theme .text-slate-500,
+        html.dark-theme .text-slate-400 { color: #94a3b8 !important; }
+
+        html.dark-theme input,
+        html.dark-theme textarea,
+        html.dark-theme select {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+            border-color: #334155 !important;
+        }
+        html.dark-theme input::placeholder,
+        html.dark-theme textarea::placeholder {
+            color: #64748b !important;
+        }
+        html.dark-theme .hover\:bg-slate-50:hover,
+        html.dark-theme .hover\:bg-slate-100:hover,
+        html.dark-theme .hover\:bg-slate-200:hover {
+            background-color: #334155 !important;
+        }
+
+        /* Aksen warna halus di Mode Gelap */
+        html.dark-theme .bg-brand-50,
+        html.dark-theme .bg-brand-50\/70,
+        html.dark-theme .bg-brand-100,
+        html.dark-theme .bg-indigo-50,
+        html.dark-theme .bg-indigo-50\/60,
+        html.dark-theme .bg-indigo-100 {
+            background-color: rgba(79, 70, 229, 0.18) !important;
+            border-color: rgba(99, 102, 241, 0.35) !important;
+        }
+        html.dark-theme .bg-emerald-50,
+        html.dark-theme .bg-emerald-50\/50,
+        html.dark-theme .bg-emerald-50\/20,
+        html.dark-theme .bg-emerald-50\/15,
+        html.dark-theme .bg-emerald-100 {
+            background-color: rgba(16, 185, 129, 0.16) !important;
+            border-color: rgba(16, 185, 129, 0.35) !important;
+        }
+        html.dark-theme .bg-amber-50,
+        html.dark-theme .bg-amber-50\/60,
+        html.dark-theme .bg-amber-50\/70,
+        html.dark-theme .bg-amber-100 {
+            background-color: rgba(245, 158, 11, 0.16) !important;
+            border-color: rgba(245, 158, 11, 0.35) !important;
+        }
+        html.dark-theme .bg-rose-50,
+        html.dark-theme .bg-rose-50\/50,
+        html.dark-theme .bg-rose-100 {
+            background-color: rgba(244, 63, 94, 0.16) !important;
+            border-color: rgba(244, 63, 94, 0.35) !important;
+        }
+        html.dark-theme .bg-sky-50,
+        html.dark-theme .bg-teal-50,
+        html.dark-theme .bg-purple-50,
+        html.dark-theme .bg-orange-50 {
+            background-color: rgba(56, 189, 248, 0.14) !important;
+            border-color: rgba(56, 189, 248, 0.3) !important;
+        }
+        html.dark-theme .text-brand-600,
+        html.dark-theme .text-brand-700,
+        html.dark-theme .text-brand-800,
+        html.dark-theme .text-indigo-700 { color: #a5b4fc !important; }
+        html.dark-theme .text-brand-900,
+        html.dark-theme .text-brand-950,
+        html.dark-theme .text-indigo-900 { color: #e0e7ff !important; }
+        html.dark-theme .text-emerald-600,
+        html.dark-theme .text-emerald-700,
+        html.dark-theme .text-emerald-800 { color: #6ee7b7 !important; }
+        html.dark-theme .text-emerald-900,
+        html.dark-theme .text-emerald-950 { color: #d1fae5 !important; }
+        html.dark-theme .text-amber-600,
+        html.dark-theme .text-amber-700,
+        html.dark-theme .text-amber-800,
+        html.dark-theme .text-amber-900,
+        html.dark-theme .text-amber-950 { color: #fde68a !important; }
+        html.dark-theme .text-rose-600,
+        html.dark-theme .text-rose-700,
+        html.dark-theme .text-rose-800,
+        html.dark-theme .text-rose-900 { color: #fda4af !important; }
+        html.dark-theme .text-sky-800,
+        html.dark-theme .text-teal-800,
+        html.dark-theme .text-purple-800,
+        html.dark-theme .text-orange-800 { color: #e2e8f0 !important; }
+        html.dark-theme .card-lift:hover {
+            box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.55);
+        }
+        /* Pastikan tombol putih di atas kartu gradien tetap terbaca jelas di Mode Gelap */
+        html.dark-theme .bg-white.text-brand-800,
+        html.dark-theme .bg-white.text-emerald-800 {
+            background-color: #f8fafc !important;
+            color: #1e1b4b !important;
         }
 
         /* Safe-area & Mobile Status Bar Protection (agar tidak menimpa baterai, sinyal, jam, & notch) */
@@ -217,6 +350,19 @@
 
     <!-- MAIN CONTENT AREA -->
     <main class="flex-1 md:ml-64 safe-main-content min-h-screen">
+        <!-- DESKTOP TOP BAR: LOGO AKUN & TEMA DI POJOK KANAN ATAS -->
+        <div class="hidden md:flex sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-6 lg:px-8 py-3 items-center justify-between">
+            <div class="text-xs font-bold text-slate-500 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span id="desktop-page-label">Dashboard</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleAppTheme()" id="desktop-theme-btn" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 flex items-center justify-center transition" title="Ubah Tampilan Gelap/Terang">
+                    <i class="fa-solid fa-moon text-xs"></i>
+                </button>
+                <button onclick="openAuthModal('profile')" id="desktop-auth-btn" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 transition" title="Akun & Pengaturan"></button>
+            </div>
+        </div>
         <div id="app-content" class="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 fade-in"></div>
     </main>
 
@@ -3563,6 +3709,50 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     const USERS_REGISTRY_KEY = 'engmaster_users_registry_v1';
     const SAVED_CREDS_KEY = 'engmaster_saved_creds_v1';
     const ACTIVE_SESSION_KEY = 'engmaster_active_email_session_v1';
+    const THEME_KEY = 'engmaster_theme_v1';
+
+    function getStoredTheme() {
+        try {
+            const saved = localStorage.getItem(THEME_KEY);
+            if (saved === 'dark' || saved === 'light') return saved;
+        } catch {}
+        return 'light';
+    }
+
+    function getSavedTheme() {
+        return getStoredTheme();
+    }
+
+    function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.classList.toggle('dark-theme', isDark);
+        const metaTheme = document.getElementById('meta-theme-color');
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0b1120' : '#f8fafc');
+        const desktopThemeBtn = document.getElementById('desktop-theme-btn');
+        if (desktopThemeBtn) {
+            desktopThemeBtn.innerHTML = isDark
+                ? '<i class="fa-solid fa-sun text-amber-400 text-sm"></i>'
+                : '<i class="fa-solid fa-moon text-slate-600 text-xs"></i>';
+            desktopThemeBtn.title = isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap';
+        }
+    }
+
+    function setAppTheme(theme) {
+        const next = theme === 'dark' ? 'dark' : 'light';
+        try { localStorage.setItem(THEME_KEY, next); } catch {}
+        applyTheme(next);
+        if (!getCurrentUser()) renderAuthGate();
+        const m = document.getElementById('auth-modal');
+        if (m && !m.classList.contains('hidden')) renderAuthModal();
+        showToast(next === 'dark' ? 'Mode Gelap diaktifkan.' : 'Mode Terang diaktifkan.', 'brand');
+    }
+
+    function toggleAppTheme() {
+        setAppTheme(getStoredTheme() === 'dark' ? 'light' : 'dark');
+    }
+
+    // Terapkan tema tersimpan sedini mungkin
+    applyTheme(getStoredTheme());
 
     // Konfigurasi Firebase Console
     const firebaseConfig = {
@@ -3837,6 +4027,9 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     function renderNav() {
         const dNav = document.getElementById('desktop-nav');
         const mNav = document.getElementById('mobile-nav');
+        const dLabel = document.getElementById('desktop-page-label');
+        const activeNav = NAV_ITEMS.find(x => x.id === currentView);
+        if (dLabel && activeNav) dLabel.textContent = activeNav.label;
         if (dNav) {
             dNav.innerHTML = NAV_ITEMS.map(item => `
                 <button onclick="navigateTo('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${currentView === item.id ? 'bg-brand-600 text-white shadow-sm shadow-brand-200' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}">
@@ -5497,6 +5690,12 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         renderCurrentView();
     }
 
+    function speakActiveFlashcard() {
+        const deck = getActiveFlashcardDeck();
+        const card = deck[fcIdx];
+        if (card && card.front) speakText(card.front, 'en-US');
+    }
+
     function renderLabView(container) {
         const tabs = [
             { id: 'disumur', label: 'DISUMUR TUWAN', icon: 'fa-layer-group' },
@@ -5638,7 +5837,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                             <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-[10px] font-bold uppercase tracking-widest mb-4">Klik Kartu untuk Membalik &amp; Cek Jenis Kata</span>
                             <h3 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mb-2">${escapeHtml(card.front)}</h3>
                             ${card.phon ? `<p class="font-mono text-xs text-slate-400 mb-4">${escapeHtml(card.phon)}</p>` : '<div class="mb-4"></div>'}
-                            <button onclick="event.stopPropagation(); speakText('${card.front.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition"><i class="fa-solid fa-volume-high mr-1.5"></i> Dengar Pengucapan</button>
+                            <button onclick="event.stopPropagation(); speakActiveFlashcard()" class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition"><i class="fa-solid fa-volume-high mr-1.5"></i> Dengar Pengucapan</button>
                         </div>
 
                         <!-- Back (Menjelaskan dengan jelas Verb / Noun / Adj / Adv / dll.) -->
@@ -5920,6 +6119,9 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     let gateForgotDraftEmail = '';
     let adminFilterTab = 'pending'; // 'pending' | 'approved' | 'rejected' | 'all'
     let authModalTab = 'profile'; // 'profile' | 'admin'
+    let showChangePassBox = false;
+    let showChangePassVisible = false;
+    let changePassNotice = null;
 
     function getUserInitials(name) {
         const parts = (name || 'U').trim().split(/\s+/);
@@ -6051,19 +6253,24 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                         <p class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-[11px] font-bold">Mahir Inggris Tanpa Ribet • 15 Menit/Hari</p>
                     </div>
 
-                    <div class="mb-4">
-                        <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
-                            ${gateTab === 'signup' ? 'Buat Akun Baru' : gateShowForgot ? 'Lupa Kata Sandi' : 'Selamat Datang!'}
-                        </h2>
-                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                            ${gateTab === 'signup' ? 'Buat akun untuk akses 19 modul, 1.000+ vocab, &amp; simulasi tryout.' : gateShowForgot ? 'Masukkan email terdaftar untuk mengatur ulang kata sandimu.' : 'Masuk dan lanjutkan progres belajarmu hari ini.'}
-                        </p>
+                    <div class="mb-4 flex items-start justify-between gap-2">
+                        <div>
+                            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+                                ${gateTab === 'signup' ? 'Buat Akun Baru' : gateShowForgot ? 'Lupa Kata Sandi' : 'Selamat Datang!'}
+                            </h2>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                ${gateTab === 'signup' ? 'Buat akun untuk akses 19 modul, 1.000+ vocab, &amp; simulasi tryout.' : gateShowForgot ? 'Masukkan email terdaftar untuk mengatur ulang kata sandimu.' : 'Masuk dan lanjutkan progres belajarmu hari ini.'}
+                            </p>
+                        </div>
+                        <button type="button" onclick="toggleAppTheme()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition" title="${getStoredTheme()==='dark'?'Ubah ke Mode Terang':'Ubah ke Mode Gelap'}">
+                            <i class="fa-solid ${getStoredTheme()==='dark'?'fa-sun text-amber-400':'fa-moon text-indigo-600'} text-sm"></i>
+                        </button>
                     </div>
 
-                    <!-- Tab Switcher: Cukup 2 Tab (Masuk & Buat Akun) -->
+                    <!-- Tab Switcher (2 Tab Utama: Masuk & Buat Akun) -->
                     <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-slate-100/90 mb-5">
-                        <button onclick="gateTab='login'; gateShowForgot=false; gateNotice=null; renderAuthGate();" class="py-2.5 rounded-xl text-xs font-bold transition ${gateTab==='login'?'bg-white text-brand-700 shadow-sm':'text-slate-500 hover:text-slate-800'}"><i class="fa-solid fa-right-to-bracket mr-1.5"></i> Masuk</button>
-                        <button onclick="gateTab='signup'; gateShowForgot=false; gateNotice=null; renderAuthGate();" class="py-2.5 rounded-xl text-xs font-bold transition ${gateTab==='signup'?'bg-white text-emerald-700 shadow-sm':'text-slate-500 hover:text-slate-800'}"><i class="fa-solid fa-user-plus mr-1.5"></i> Buat Akun</button>
+                        <button type="button" onclick="gateTab='login'; gateShowForgot=false; gateNotice=null; renderAuthGate();" class="py-2 rounded-xl text-xs font-bold transition ${gateTab==='login'?'bg-white text-brand-700 shadow-sm':'text-slate-500 hover:text-slate-800'}"><i class="fa-solid fa-right-to-bracket mr-1"></i> Masuk</button>
+                        <button type="button" onclick="gateTab='signup'; gateShowForgot=false; gateNotice=null; renderAuthGate();" class="py-2 rounded-xl text-xs font-bold transition ${gateTab==='signup'?'bg-white text-emerald-700 shadow-sm':'text-slate-500 hover:text-slate-800'}"><i class="fa-solid fa-user-plus mr-1"></i> Buat Akun</button>
                     </div>
 
                     ${gateNotice ? `
@@ -6076,86 +6283,85 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                         </div>
                     ` : ''}
 
-                    ${gateTab === 'login' ? (gateShowForgot ? `
-                        <!-- FITUR LUPA KATA SANDI MENYATU DI DALAM TAB LOGIN -->
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3.5 fade-in">
-                            <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
-                                <span class="text-xs font-extrabold text-slate-800"><i class="fa-solid fa-key text-brand-600 mr-1.5"></i> Pulihkan Kata Sandi</span>
-                                <button type="button" onclick="toggleForgotInLogin(false)" class="text-[11px] font-bold text-brand-600 hover:underline flex items-center gap-1">
-                                    <i class="fa-solid fa-arrow-left text-[10px]"></i> Kembali ke Login
+                    ${gateTab === 'login' ? (
+                        gateShowForgot ? `
+                            <!-- Panel Lupa Kata Sandi Menyatu di Dalam Tab Masuk -->
+                            <div class="mb-3">
+                                <button type="button" onclick="toggleForgotInLogin(false)" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:underline">
+                                    <i class="fa-solid fa-arrow-left text-[11px]"></i> Kembali ke Login
                                 </button>
                             </div>
-                            <form onsubmit="event.preventDefault(); handleForgotPassword();" class="space-y-3.5">
+                            <form onsubmit="event.preventDefault(); handleForgotPassword();" class="space-y-3.5 fade-in">
                                 <div>
                                     <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Email Terdaftar</label>
                                     <div class="relative">
                                         <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                                        <input id="gate-forgot-email" type="email" required value="${escapeHtml(forgotEmailVal)}" placeholder="nama@email.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
+                                        <input id="gate-forgot-email" type="email" autocomplete="email" required value="${escapeHtml(forgotEmailVal)}" placeholder="nama@email.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
                                     </div>
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Kata Sandi Baru <span class="font-normal text-slate-400">(opsional)</span></label>
                                     <div class="relative">
-                                        <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                                        <input id="gate-forgot-newpass" type="password" minlength="6" placeholder="Isi jika ingin langsung ganti sandi" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
+                                        <i class="fa-solid fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                        <input id="gate-forgot-newpass" type="password" minlength="6" placeholder="Isi jika ingin langsung ganti sandi" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
                                     </div>
                                 </div>
                                 <button type="submit" ${gateLoading ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white text-sm font-bold transition shadow-md shadow-brand-500/25 disabled:opacity-60">
-                                    <i class="fa-solid fa-rotate mr-1.5"></i> Reset Kata Sandi
+                                    ${gateLoading ? '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Memproses...' : '<i class="fa-solid fa-rotate mr-1.5"></i> Reset Kata Sandi'}
                                 </button>
                             </form>
-                        </div>
-                    ` : `
-                        ${savedCreds.items.length > 0 ? `
-                            <div class="mb-4 p-3 rounded-2xl bg-brand-50/70 border border-brand-200/70">
-                                <div class="text-[10px] font-bold uppercase tracking-wider text-brand-800 mb-2"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Masuk Cepat (Akun Tersimpan)</div>
-                                <div class="flex flex-wrap gap-1.5">
-                                    ${savedCreds.items.map(c => `
-                                        <div class="inline-flex items-center rounded-xl border ${c.email === prefillEmail ? 'bg-brand-600 text-white border-brand-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200'} text-xs font-semibold overflow-hidden">
-                                            <button type="button" onclick="selectSavedCredential('${escapeHtml(c.email).replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 hover:opacity-90 flex items-center gap-1.5">
-                                                <i class="fa-solid fa-circle-user text-[11px] opacity-80"></i>
-                                                <span class="truncate max-w-[165px]">${escapeHtml(c.email)}</span>
-                                            </button>
-                                            <button type="button" onclick="deleteSavedCredential('${escapeHtml(c.email).replace(/'/g, "\\'")}')" class="px-2 py-1.5 hover:bg-black/10 text-[10px]" title="Hapus">
-                                                <i class="fa-solid fa-xmark"></i>
-                                            </button>
-                                        </div>
-                                    `).join('')}
+                        ` : `
+                            ${savedCreds.items.length > 0 ? `
+                                <div class="mb-4 p-3 rounded-2xl bg-brand-50/70 border border-brand-200/70">
+                                    <div class="text-[10px] font-bold uppercase tracking-wider text-brand-800 mb-2"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Masuk Cepat (Akun Tersimpan)</div>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${savedCreds.items.map(c => `
+                                            <div class="inline-flex items-center rounded-xl border ${c.email === prefillEmail ? 'bg-brand-600 text-white border-brand-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200'} text-xs font-semibold overflow-hidden">
+                                                <button type="button" onclick="selectSavedCredential('${escapeHtml(c.email).replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 hover:opacity-90 flex items-center gap-1.5">
+                                                    <i class="fa-solid fa-circle-user text-[11px] opacity-80"></i>
+                                                    <span class="truncate max-w-[165px]">${escapeHtml(c.email)}</span>
+                                                </button>
+                                                <button type="button" onclick="deleteSavedCredential('${escapeHtml(c.email).replace(/'/g, "\\'")}')" class="px-2 py-1.5 hover:bg-black/10 text-[10px]" title="Hapus">
+                                                    <i class="fa-solid fa-xmark"></i>
+                                                </button>
+                                            </div>
+                                        `).join('')}
+                                    </div>
                                 </div>
-                            </div>
-                        ` : ''}
+                            ` : ''}
 
-                        <form onsubmit="event.preventDefault(); handleEmailLogin();" class="space-y-3.5">
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Alamat Email</label>
-                                <div class="relative">
-                                    <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                                    <input id="gate-login-email" type="email" autocomplete="email" required value="${escapeHtml(prefillEmail)}" placeholder="nama@email.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition">
+                            <form onsubmit="event.preventDefault(); handleEmailLogin();" class="space-y-3.5">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Alamat Email</label>
+                                    <div class="relative">
+                                        <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                        <input id="gate-login-email" type="email" autocomplete="email" required value="${escapeHtml(prefillEmail)}" placeholder="nama@email.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition">
+                                    </div>
                                 </div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between items-center mb-1.5">
-                                    <label class="text-[11px] font-bold text-slate-600">Kata Sandi</label>
-                                    <button type="button" onclick="toggleForgotInLogin(true)" class="text-[11px] font-bold text-brand-600 hover:underline">Lupa kata sandi?</button>
+                                <div>
+                                    <div class="flex justify-between items-center mb-1.5">
+                                        <label class="text-[11px] font-bold text-slate-600">Kata Sandi</label>
+                                        <button type="button" onclick="toggleForgotInLogin(true)" class="text-[11px] font-bold text-brand-600 hover:underline">Lupa kata sandi?</button>
+                                    </div>
+                                    <div class="relative">
+                                        <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                        <input id="gate-login-pass" type="${gateShowLoginPass ? 'text' : 'password'}" autocomplete="current-password" required value="${escapeHtml(prefillPass)}" placeholder="••••••••" class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition">
+                                        <button type="button" onclick="gateShowLoginPass=!gateShowLoginPass; preserveLoginInputsAndRender();" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs p-1">
+                                            <i class="fa-solid ${gateShowLoginPass ? 'fa-eye-slash' : 'fa-eye'}"></i>
+                                        </button>
+                                    </div>
                                 </div>
-                                <div class="relative">
-                                    <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                                    <input id="gate-login-pass" type="${gateShowLoginPass ? 'text' : 'password'}" autocomplete="current-password" required value="${escapeHtml(prefillPass)}" placeholder="••••••••" class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition">
-                                    <button type="button" onclick="gateShowLoginPass=!gateShowLoginPass; preserveLoginInputsAndRender();" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs p-1">
-                                        <i class="fa-solid ${gateShowLoginPass ? 'fa-eye-slash' : 'fa-eye'}"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer pt-0.5 select-none">
-                                <input id="gate-login-remember" type="checkbox" checked class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
-                                <span>Ingat email &amp; kata sandi di perangkat ini</span>
-                            </label>
-                            <button type="submit" ${gateLoading ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 active:scale-[0.99] text-white text-sm font-bold transition shadow-md shadow-brand-500/25 disabled:opacity-60 flex items-center justify-center gap-2">
-                                ${gateLoading ? '<i class="fa-solid fa-spinner fa-spin"></i> <span>Memeriksa akun...</span>' : '<span>Masuk &amp; Mulai Belajar</span> <i class="fa-solid fa-arrow-right text-xs"></i>'}
-                            </button>
-                        </form>
-                    `) : `
-                        <form onsubmit="event.preventDefault(); handleEmailSignup();" class="space-y-3.5">
+                                <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer pt-0.5 select-none">
+                                    <input id="gate-login-remember" type="checkbox" checked class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+                                    <span>Ingat email &amp; kata sandi di perangkat ini</span>
+                                </label>
+                                <button type="submit" ${gateLoading ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 active:scale-[0.99] text-white text-sm font-bold transition shadow-md shadow-brand-500/25 disabled:opacity-60 flex items-center justify-center gap-2">
+                                    ${gateLoading ? '<i class="fa-solid fa-spinner fa-spin"></i> <span>Memeriksa akun...</span>' : '<span>Masuk &amp; Mulai Belajar</span> <i class="fa-solid fa-arrow-right text-xs"></i>'}
+                                </button>
+                            </form>
+                        `
+                    ) : `
+                        <form onsubmit="event.preventDefault(); handleEmailSignup();" class="space-y-3.5 fade-in">
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Nama Lengkap</label>
                                 <div class="relative">
@@ -6192,15 +6398,15 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                                 <span>Simpan email &amp; kata sandi setelah membuat akun</span>
                             </label>
                             <button type="submit" ${gateLoading ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-[0.99] text-white text-sm font-bold transition shadow-md shadow-emerald-500/25 disabled:opacity-60">
-                                ${gateLoading ? '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Membuat akun...' : '<i class="fa-solid fa-user-plus mr-1.5"></i> Buat Akun'}
+                                ${gateLoading ? '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Membuat akun...' : '<i class="fa-solid fa-user-check mr-1.5"></i> Buat Akun'}
                             </button>
                         </form>
                     `}
 
-                    <!-- Footer Akses Aman & Panel Admin (Fitur Isi Demo Admin Disembunyikan) -->
+                    <!-- Footer Akses Panel Admin -->
                     <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
                         <span class="text-[11px] text-slate-400"><i class="fa-solid fa-lock text-emerald-500 mr-1"></i> Akses aman &amp; terverifikasi</span>
-                        <button type="button" onclick="openAdminGateModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-slate-400 hover:text-amber-700 hover:bg-amber-50 text-[11px] font-semibold transition">
+                        <button type="button" onclick="openAdminGateModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-50 text-slate-500 hover:text-amber-800 text-[11px] font-semibold transition">
                             <i class="fa-solid fa-user-shield text-[11px]"></i>
                             <span>Panel Admin</span>
                             ${pendingCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-amber-500 text-white font-bold text-[10px]">${pendingCount}</span>` : ''}
@@ -6362,7 +6568,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
             } catch (err) {
                 if (err?.code === 'auth/email-already-in-use') {
                     gateLoading = false;
-                    gateNotice = { type: 'error', title: 'Email Sudah Terdaftar di Firebase', msg: 'Gunakan email lain atau masuk melalui tab Masuk.' };
+                    gateNotice = { type: 'error', title: 'Email Sudah Terdaftar', msg: 'Gunakan email lain atau masuk melalui tab Masuk.' };
                     renderAuthGate();
                     return;
                 }
@@ -6440,13 +6646,66 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                 type: 'success',
                 title: 'Permintaan Reset Diproses',
                 msg: fbSent
-                    ? `Tautan reset kata sandi telah dikirim ke ${email} melalui Firebase Auth.`
-                    : `Email ditemukan di sistem lokal. Isi kolom "Kata Sandi Baru" di bawah lalu klik Reset untuk langsung memperbarui kata sandi.`
+                    ? `Tautan reset kata sandi telah dikirim ke ${email}.`
+                    : `Email ditemukan. Isi kolom "Kata Sandi Baru" di bawah lalu klik Reset untuk langsung memperbarui kata sandi.`
             };
         } else {
             gateNotice = { type: 'error', title: 'Email Tidak Terdaftar', msg: 'Pastikan alamat email yang Anda masukkan sudah benar.' };
         }
         renderAuthGate();
+    }
+
+    async function handleChangePassword() {
+        const user = getCurrentUser();
+        if (!user) return;
+        const oldPass = document.getElementById('change-pass-old')?.value || '';
+        const newPass = document.getElementById('change-pass-new')?.value || '';
+        const confirmPass = document.getElementById('change-pass-confirm')?.value || '';
+
+        if (!oldPass || !newPass || !confirmPass) {
+            changePassNotice = { type: 'error', msg: 'Lengkapi seluruh kolom kata sandi.' };
+            renderAuthModal();
+            return;
+        }
+        if (oldPass !== user.password) {
+            changePassNotice = { type: 'error', msg: 'Kata sandi saat ini tidak sesuai.' };
+            renderAuthModal();
+            return;
+        }
+        if (newPass.length < 6) {
+            changePassNotice = { type: 'error', msg: 'Kata sandi baru minimal 6 karakter.' };
+            renderAuthModal();
+            return;
+        }
+        if (newPass !== confirmPass) {
+            changePassNotice = { type: 'error', msg: 'Konfirmasi kata sandi baru tidak cocok.' };
+            renderAuthModal();
+            return;
+        }
+
+        const registry = loadUsersRegistry();
+        const idx = registry.findIndex(u => u.email.toLowerCase() === user.email.toLowerCase());
+        if (idx === -1) return;
+
+        registry[idx].password = newPass;
+        saveUsersRegistry(registry);
+
+        // Perbarui kredensial tersimpan otomatis jika email tersimpan
+        const creds = loadSavedCredentials();
+        if (creds.items.some(c => c.email.toLowerCase() === user.email.toLowerCase())) {
+            saveCredentialItem(user.email, newPass, user.name);
+        }
+
+        // Sinkronkan ke autentikasi online bila sedang aktif
+        try {
+            if (fbAuth && fbAuth.currentUser) {
+                await fbAuth.currentUser.updatePassword(newPass);
+            }
+        } catch {}
+
+        changePassNotice = { type: 'success', msg: 'Kata sandi berhasil diperbarui!' };
+        showToast('Kata sandi berhasil diubah!', 'emerald');
+        renderAuthModal();
     }
 
     async function logoutUser() {
@@ -6461,9 +6720,12 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         const user = getCurrentUser();
         const sideBox = document.getElementById('sidebar-auth-box');
         const mobBtn = document.getElementById('mobile-auth-btn');
+        const deskBtn = document.getElementById('desktop-auth-btn');
         if (!user) return;
         const isAdmin = user.role === 'admin';
         const pendingCount = isAdmin ? getPendingCount() : 0;
+
+        applyTheme(getStoredTheme());
 
         if (sideBox) {
             sideBox.innerHTML = `
@@ -6479,7 +6741,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                         </div>
                     </div>
                     <div class="flex gap-1.5">
-                        <button onclick="openAuthModal('profile')" class="flex-1 py-1.5 px-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700">Profil</button>
+                        <button onclick="openAuthModal('profile')" class="flex-1 py-1.5 px-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700"><i class="fa-solid fa-sliders mr-1"></i>Akun</button>
                         ${isAdmin ? `
                             <button onclick="openAuthModal('admin')" class="flex-1 py-1.5 px-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold flex items-center justify-center gap-1">
                                 <span>ACC</span>
@@ -6492,10 +6754,19 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
             `;
         }
 
+        if (deskBtn) {
+            deskBtn.setAttribute('onclick', `openAuthModal('profile')`);
+            deskBtn.innerHTML = `
+                <span class="w-7 h-7 rounded-lg ${isAdmin ? 'bg-amber-500' : 'bg-brand-600'} text-white text-[11px] font-display font-bold flex items-center justify-center shrink-0">${escapeHtml(getUserInitials(user.name))}</span>
+                <span class="text-xs font-bold text-slate-800 max-w-[130px] truncate">${escapeHtml(user.name.split(' ')[0])}</span>
+                ${pendingCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-bold">${pendingCount}</span>` : '<i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>'}
+            `;
+        }
+
         if (mobBtn) {
-            mobBtn.className = "text-xs font-semibold px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1.5 max-w-[135px]";
-            mobBtn.setAttribute('onclick', `openAuthModal('${isAdmin && pendingCount > 0 ? 'admin' : 'profile'}')`);
-            mobBtn.innerHTML = `<span class="w-5 h-5 rounded-full ${isAdmin ? 'bg-amber-500' : 'bg-brand-600'} text-white text-[9px] font-bold flex items-center justify-center shrink-0">${escapeHtml(getUserInitials(user.name))}</span><span class="truncate">${escapeHtml(user.name.split(' ')[0])}</span>${pendingCount > 0 ? `<span class="px-1 rounded-full bg-rose-600 text-white text-[9px]">${pendingCount}</span>` : ''}`;
+            mobBtn.className = "text-xs font-semibold px-2 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 flex items-center gap-1.5 max-w-[140px]";
+            mobBtn.setAttribute('onclick', `openAuthModal('profile')`);
+            mobBtn.innerHTML = `<span class="w-6 h-6 rounded-full ${isAdmin ? 'bg-amber-500' : 'bg-brand-600'} text-white text-[10px] font-bold flex items-center justify-center shrink-0">${escapeHtml(getUserInitials(user.name))}</span><span class="truncate text-[11px] font-bold">${escapeHtml(user.name.split(' ')[0])}</span>${pendingCount > 0 ? `<span class="px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[9px]">${pendingCount}</span>` : ''}`;
         }
     }
 
@@ -6509,6 +6780,8 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
 
     function openAuthModal(tab = 'profile') {
         authModalTab = tab;
+        showChangePassBox = false;
+        changePassNotice = null;
         const m = document.getElementById('auth-modal');
         m.classList.remove('hidden');
         m.classList.add('flex');
@@ -6558,6 +6831,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         const dialog = document.getElementById('auth-modal-dialog');
         if (!dialog) return;
         const user = getCurrentUser();
+        const currentTheme = getStoredTheme();
 
         if (authModalTab === 'admin_gate_login') {
             dialog.innerHTML = `
@@ -6582,10 +6856,9 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         dialog.innerHTML = `
             <div class="px-5 py-4 bg-gradient-to-r from-brand-700 to-indigo-700 text-white flex items-center justify-between gap-2 shrink-0">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center"><i class="fa-solid ${authModalTab==='admin'?'fa-user-shield':'fa-user-check'}"></i></div>
+                    <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center"><i class="fa-solid ${authModalTab==='admin'?'fa-user-shield':'fa-user-gear'}"></i></div>
                     <div>
-                        <h3 class="font-display font-bold text-sm">${authModalTab==='admin' ? 'Panel Persetujuan (ACC) Admin' : 'Profil Akun Saya'}</h3>
-                        <p class="text-[10px] text-indigo-200">Firebase Email Auth • engmaster-pro</p>
+                        <h3 class="font-display font-bold text-sm">${authModalTab==='admin' ? 'Panel Persetujuan Admin' : 'Akun & Pengaturan'}</h3>
                     </div>
                 </div>
                 <button onclick="closeAuthModal()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
@@ -6593,7 +6866,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
 
             ${user && user.role === 'admin' ? `
                 <div class="px-5 pt-3 border-b border-slate-100 flex gap-2 bg-slate-50 shrink-0">
-                    <button onclick="authModalTab='profile'; renderAuthModal();" class="px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 ${authModalTab==='profile'?'border-brand-600 text-brand-700 bg-white':'border-transparent text-slate-500'}">Profil Saya</button>
+                    <button onclick="authModalTab='profile'; renderAuthModal();" class="px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 ${authModalTab==='profile'?'border-brand-600 text-brand-700 bg-white':'border-transparent text-slate-500'}">Akun &amp; Pengaturan</button>
                     <button onclick="authModalTab='admin'; renderAuthModal();" class="px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 ${authModalTab==='admin'?'border-amber-500 text-amber-700 bg-white':'border-transparent text-slate-500'}">Panel ACC Admin ${pendingCnt > 0 ? `(${pendingCnt})` : ''}</button>
                 </div>
             ` : ''}
@@ -6629,14 +6902,73 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                         </div>
                     ` : `<p class="text-xs text-slate-400 italic text-center py-6">Tidak ada pendaftar pada kategori ini.</p>`}
                 ` : user ? `
+                    <!-- Info Profil -->
                     <div class="flex items-center gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                        <div class="w-12 h-12 rounded-full bg-brand-600 text-white font-display font-bold text-base flex items-center justify-center">${escapeHtml(getUserInitials(user.name))}</div>
+                        <div class="w-12 h-12 rounded-full ${user.role==='admin'?'bg-amber-500':'bg-brand-600'} text-white font-display font-bold text-base flex items-center justify-center shrink-0">${escapeHtml(getUserInitials(user.name))}</div>
                         <div class="min-w-0">
                             <div class="font-display font-bold text-base text-slate-900 truncate">${escapeHtml(user.name)}</div>
                             <div class="text-xs text-slate-500 truncate">${escapeHtml(user.email)}</div>
-                            <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">Status: Di-ACC &amp; Aktif</span>
+                            <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">Akun Aktif</span>
                         </div>
                     </div>
+
+                    <!-- Pengaturan Tampilan Gelap / Terang -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-xs font-bold text-slate-900"><i class="fa-solid fa-circle-half-stroke text-brand-600 mr-1.5"></i> Tampilan Aplikasi</div>
+                                <div class="text-[11px] text-slate-500">Pilih tema terang atau gelap sesuai kenyamanan mata</div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="setAppTheme('light')" class="py-2.5 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-2 ${currentTheme==='light'?'bg-brand-600 text-white border-brand-600 shadow-sm':'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                                <i class="fa-solid fa-sun ${currentTheme==='light'?'text-amber-300':'text-amber-500'}"></i> Mode Terang
+                            </button>
+                            <button type="button" onclick="setAppTheme('dark')" class="py-2.5 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-2 ${currentTheme==='dark'?'bg-brand-600 text-white border-brand-600 shadow-sm':'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                                <i class="fa-solid fa-moon ${currentTheme==='dark'?'text-indigo-200':'text-indigo-500'}"></i> Mode Gelap
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Fitur Ganti Kata Sandi -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                        <button type="button" onclick="showChangePassBox=!showChangePassBox; changePassNotice=null; renderAuthModal();" class="w-full flex items-center justify-between text-left">
+                            <div>
+                                <div class="text-xs font-bold text-slate-900"><i class="fa-solid fa-key text-emerald-600 mr-1.5"></i> Ganti Kata Sandi</div>
+                                <div class="text-[11px] text-slate-500">Perbarui kata sandi akun Anda secara berkala</div>
+                            </div>
+                            <i class="fa-solid ${showChangePassBox ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs text-slate-400"></i>
+                        </button>
+                        ${showChangePassBox ? `
+                            <form onsubmit="event.preventDefault(); handleChangePassword();" class="pt-3 border-t border-slate-200 space-y-2.5 fade-in">
+                                ${changePassNotice ? `
+                                    <div class="p-2.5 rounded-xl text-xs font-semibold ${changePassNotice.type==='error'?'bg-rose-50 text-rose-700 border border-rose-200':'bg-emerald-50 text-emerald-800 border border-emerald-200'}">
+                                        ${escapeHtml(changePassNotice.msg)}
+                                    </div>
+                                ` : ''}
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Kata Sandi Saat Ini</label>
+                                    <input id="change-pass-old" type="${showChangePassVisible?'text':'password'}" required placeholder="Masukkan kata sandi lama" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Kata Sandi Baru</label>
+                                    <input id="change-pass-new" type="${showChangePassVisible?'text':'password'}" required minlength="6" placeholder="Minimal 6 karakter" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Konfirmasi Kata Sandi Baru</label>
+                                    <input id="change-pass-confirm" type="${showChangePassVisible?'text':'password'}" required minlength="6" placeholder="Ulangi kata sandi baru" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </div>
+                                <div class="flex items-center justify-between pt-1">
+                                    <label class="flex items-center gap-1.5 text-[11px] text-slate-600 cursor-pointer select-none">
+                                        <input type="checkbox" ${showChangePassVisible?'checked':''} onchange="showChangePassVisible=this.checked; ['change-pass-old','change-pass-new','change-pass-confirm'].forEach(id=>{const el=document.getElementById(id); if(el) el.type=this.checked?'text':'password';});" class="rounded border-slate-300 text-brand-600">
+                                        <span>Tampilkan sandi</span>
+                                    </label>
+                                    <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Simpan Sandi Baru</button>
+                                </div>
+                            </form>
+                        ` : ''}
+                    </div>
+
                     <button onclick="logoutUser()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
                         <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Keluar (Sign Out)
                     </button>
@@ -6645,8 +6977,6 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         `;
     }
 
-    // =========================================================================
-    // 15. INISIALISASI APLIKASI & AUTH GATE LISTENER
     // =========================================================================
     // 15. INISIALISASI APLIKASI, AUTH GATE & PROTEKSI ANTI-ZOOM MOBILE
     // =========================================================================
@@ -6674,6 +7004,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     })();
 
     document.addEventListener('DOMContentLoaded', () => {
+        applyTheme(getStoredTheme());
         loadUsersRegistry();
         updateAppAccessVisibility();
     });
