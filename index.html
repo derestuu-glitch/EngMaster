@@ -3,12 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta id="meta-theme-color" name="theme-color" content="#f8fafc">
+    <meta id="meta-color-scheme" name="color-scheme" content="light">
+    <meta id="meta-theme-color" name="theme-color" content="#ffffff">
+    <meta id="meta-ms-nav" name="msapplication-navbutton-color" content="#ffffff">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta id="meta-apple-status-bar" name="apple-mobile-web-app-status-bar-style" content="default">
     <title>EngMaster 52 × TBI × Academic Vocab</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind CSS dengan pengaman agar tidak memicu ReferenceError saat CDN dimuat -->
+    <script>
+        function applyTailwindConfig() {
+            if (typeof tailwind !== 'undefined') {
+                tailwind.config = {
+                    darkMode: 'class',
+                    theme: {
+                        extend: {
+                            fontFamily: {
+                                sans: ['Inter', 'sans-serif'],
+                                display: ['Plus Jakarta Sans', 'sans-serif'],
+                            },
+                            colors: {
+                                brand: {
+                                    50: '#eef2ff',
+                                    100: '#e0e7ff',
+                                    200: '#c7d2fe',
+                                    500: '#6366f1',
+                                    600: '#4f46e5',
+                                    700: '#4338ca',
+                                    800: '#3730a3',
+                                    900: '#312e81',
+                                }
+                            }
+                        }
+                    }
+                };
+            }
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com" onload="applyTailwindConfig()"></script>
+    <script>applyTailwindConfig();</script>
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,39 +50,22 @@
     <!-- Firebase SDK (App & Auth Compat) -->
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            200: '#c7d2fe',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            800: '#3730a3',
-                            900: '#312e81',
-                        }
-                    }
-                }
-            }
-        };
-    </script>
     <style>
         :root {
+            color-scheme: light;
             --sat: env(safe-area-inset-top, 0px);
             --sab: env(safe-area-inset-bottom, 0px);
             --sal: env(safe-area-inset-left, 0px);
             --sar: env(safe-area-inset-right, 0px);
+            --status-bar-bg: #ffffff;
         }
         * {
             -webkit-tap-highlight-color: transparent;
+        }
+        html {
+            background-color: #ffffff;
+            color: #0f172a;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
         html, body {
             width: 100%;
@@ -60,6 +75,18 @@
             -webkit-text-size-adjust: 100%;
             text-size-adjust: 100%;
             overscroll-behavior-y: none;
+        }
+        /* Lapisan warna bilah status (area belakang baterai, sinyal, dan jam di HP/PWA) */
+        #status-bar-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: env(safe-area-inset-top, 0px);
+            background-color: var(--status-bar-bg);
+            z-index: 60;
+            pointer-events: none;
+            transition: background-color 0.2s ease;
         }
         button, a, input, textarea, select {
             touch-action: manipulation;
@@ -75,6 +102,7 @@
             background-color: #f8fafc;
             color: #0f172a;
             -webkit-font-smoothing: antialiased;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
         h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -87,9 +115,23 @@
         .rotate-y-180 { transform: rotateY(180deg); }
         .fade-in { animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .slide-in-right { animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+        .slide-in-left { animation: slideInLeft 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideInRight { from { opacity: 0.2; transform: translateX(38px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes slideInLeft { from { opacity: 0.2; transform: translateX(-38px); } to { opacity: 1; transform: translateX(0); } }
+        .mouse-slide-ready { cursor: grab; }
+        body.is-mouse-sliding,
+        body.is-mouse-sliding * {
+            cursor: grabbing !important;
+            user-select: none !important;
+            -webkit-user-select: none !important;
+        }
         .auth-bg-grid {
-            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
             background-size: 24px 24px;
+        }
+        html.dark-theme .auth-bg-grid {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
         }
         .card-lift {
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -102,39 +144,96 @@
         /* =========================================================
            MODE GELAP (DARK THEME) MENYELURUH & NYAMAN DI MATA
            ========================================================= */
+        html.dark-theme {
+            color-scheme: dark;
+            --status-bar-bg: #0b1120;
+            background-color: #0b1120 !important;
+            color: #f1f5f9 !important;
+        }
         html.dark-theme body,
         html.dark-theme #app-shell {
             background-color: #0b1120 !important;
             color: #f1f5f9 !important;
         }
-        html.dark-theme ::-webkit-scrollbar-track { background: #0f172a; }
+        html.dark-theme ::-webkit-scrollbar-track { background: #0b1120; }
         html.dark-theme ::-webkit-scrollbar-thumb { background: #334155; }
         html.dark-theme ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* Latar halaman login & bar navigasi saat Mode Gelap */
+        html.dark-theme #auth-gate-screen {
+            background-image: linear-gradient(to bottom right, #020617, #1e1b4b, #0f172a) !important;
+            background-color: #0b1120 !important;
+        }
+        html.dark-theme header.safe-mobile-header {
+            background-color: #0f172a !important;
+            border-color: #1e293b !important;
+        }
+
+        /* Permukaan kartu, sidebar, modal, dan panel bertingkat di Mode Gelap */
         html.dark-theme .bg-white,
         html.dark-theme .bg-white\/95,
         html.dark-theme .bg-white\/90 {
-            background-color: #111827 !important;
+            background-color: #151e32 !important;
         }
         html.dark-theme .bg-white\/60 {
-            background-color: rgba(17, 24, 39, 0.6) !important;
+            background-color: #111827 !important;
         }
         html.dark-theme .bg-slate-50,
         html.dark-theme .bg-slate-50\/90,
-        html.dark-theme .bg-slate-50\/50,
+        html.dark-theme .bg-slate-50\/50 {
+            background-color: #0f172a !important;
+        }
         html.dark-theme .bg-slate-100,
         html.dark-theme .bg-slate-100\/90 {
             background-color: #1e293b !important;
         }
+        html.dark-theme .bg-slate-200 {
+            background-color: #334155 !important;
+        }
+        /* Kontras tab aktif di dalam track slate-100 */
+        html.dark-theme .bg-slate-100\/90 .bg-white,
+        html.dark-theme .bg-slate-100 .bg-white {
+            background-color: #27354d !important;
+        }
+
+        /* Garis batas (border) & pemisah di Mode Gelap */
         html.dark-theme .border-slate-100,
         html.dark-theme .border-slate-200,
         html.dark-theme .border-slate-200\/80,
         html.dark-theme .border-slate-200\/90,
+        html.dark-theme .border-slate-200\/60,
+        html.dark-theme .border-white\/15 {
+            border-color: #243247 !important;
+        }
         html.dark-theme .border-slate-300 {
-            border-color: #334155 !important;
+            border-color: #3b4b63 !important;
         }
         html.dark-theme .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
-            border-color: #1e293b !important;
+            border-color: #243247 !important;
         }
+        html.dark-theme .border-brand-100,
+        html.dark-theme .border-brand-200,
+        html.dark-theme .border-brand-200\/70,
+        html.dark-theme .border-indigo-100,
+        html.dark-theme .border-indigo-200 {
+            border-color: rgba(99, 102, 241, 0.35) !important;
+        }
+        html.dark-theme .border-emerald-100,
+        html.dark-theme .border-emerald-200,
+        html.dark-theme .border-emerald-300 {
+            border-color: rgba(16, 185, 129, 0.35) !important;
+        }
+        html.dark-theme .border-amber-200,
+        html.dark-theme .border-amber-200\/80,
+        html.dark-theme .border-amber-300 {
+            border-color: rgba(245, 158, 11, 0.35) !important;
+        }
+        html.dark-theme .border-rose-100,
+        html.dark-theme .border-rose-200 {
+            border-color: rgba(244, 63, 94, 0.35) !important;
+        }
+
+        /* Hierarki warna teks yang jelas di Mode Gelap */
         html.dark-theme .text-slate-900,
         html.dark-theme .text-slate-800 { color: #f8fafc !important; }
         html.dark-theme .text-slate-700 { color: #e2e8f0 !important; }
@@ -142,32 +241,61 @@
         html.dark-theme .text-slate-500,
         html.dark-theme .text-slate-400 { color: #94a3b8 !important; }
 
+        /* Input, textarea, select & state fokus agar tidak berubah putih */
         html.dark-theme input,
         html.dark-theme textarea,
-        html.dark-theme select {
-            background-color: #0f172a !important;
+        html.dark-theme select,
+        html.dark-theme input:focus,
+        html.dark-theme textarea:focus,
+        html.dark-theme select:focus {
+            background-color: #0b1222 !important;
             color: #f8fafc !important;
             border-color: #334155 !important;
+        }
+        html.dark-theme input:focus,
+        html.dark-theme textarea:focus,
+        html.dark-theme select:focus {
+            border-color: #6366f1 !important;
         }
         html.dark-theme input::placeholder,
         html.dark-theme textarea::placeholder {
             color: #64748b !important;
         }
+
+        /* State hover di Mode Gelap agar tidak silau putih */
         html.dark-theme .hover\:bg-slate-50:hover,
         html.dark-theme .hover\:bg-slate-100:hover,
         html.dark-theme .hover\:bg-slate-200:hover {
-            background-color: #334155 !important;
+            background-color: #27354d !important;
+        }
+        html.dark-theme .hover\:bg-brand-50:hover,
+        html.dark-theme .hover\:bg-brand-50\/40:hover,
+        html.dark-theme .hover\:bg-brand-100:hover {
+            background-color: rgba(99, 102, 241, 0.28) !important;
+        }
+        html.dark-theme .hover\:bg-emerald-50:hover,
+        html.dark-theme .hover\:bg-emerald-100:hover {
+            background-color: rgba(16, 185, 129, 0.26) !important;
+        }
+        html.dark-theme .hover\:bg-amber-50:hover {
+            background-color: rgba(245, 158, 11, 0.24) !important;
+        }
+        html.dark-theme .hover\:bg-rose-100:hover {
+            background-color: rgba(244, 63, 94, 0.26) !important;
+        }
+        html.dark-theme .hover\:text-slate-900:hover,
+        html.dark-theme .hover\:text-slate-800:hover {
+            color: #ffffff !important;
         }
 
-        /* Aksen warna halus di Mode Gelap */
+        /* Aksen warna lembut & seimbang di Mode Gelap */
         html.dark-theme .bg-brand-50,
         html.dark-theme .bg-brand-50\/70,
         html.dark-theme .bg-brand-100,
         html.dark-theme .bg-indigo-50,
         html.dark-theme .bg-indigo-50\/60,
         html.dark-theme .bg-indigo-100 {
-            background-color: rgba(79, 70, 229, 0.18) !important;
-            border-color: rgba(99, 102, 241, 0.35) !important;
+            background-color: rgba(79, 70, 229, 0.2) !important;
         }
         html.dark-theme .bg-emerald-50,
         html.dark-theme .bg-emerald-50\/50,
@@ -175,20 +303,17 @@
         html.dark-theme .bg-emerald-50\/15,
         html.dark-theme .bg-emerald-100 {
             background-color: rgba(16, 185, 129, 0.16) !important;
-            border-color: rgba(16, 185, 129, 0.35) !important;
         }
         html.dark-theme .bg-amber-50,
         html.dark-theme .bg-amber-50\/60,
         html.dark-theme .bg-amber-50\/70,
         html.dark-theme .bg-amber-100 {
             background-color: rgba(245, 158, 11, 0.16) !important;
-            border-color: rgba(245, 158, 11, 0.35) !important;
         }
         html.dark-theme .bg-rose-50,
         html.dark-theme .bg-rose-50\/50,
         html.dark-theme .bg-rose-100 {
             background-color: rgba(244, 63, 94, 0.16) !important;
-            border-color: rgba(244, 63, 94, 0.35) !important;
         }
         html.dark-theme .bg-sky-50,
         html.dark-theme .bg-teal-50,
@@ -197,9 +322,12 @@
             background-color: rgba(56, 189, 248, 0.14) !important;
             border-color: rgba(56, 189, 248, 0.3) !important;
         }
+
+        /* Warna teks aksen agar terang dan mudah dibaca di Mode Gelap */
         html.dark-theme .text-brand-600,
         html.dark-theme .text-brand-700,
         html.dark-theme .text-brand-800,
+        html.dark-theme .text-indigo-600,
         html.dark-theme .text-indigo-700 { color: #a5b4fc !important; }
         html.dark-theme .text-brand-900,
         html.dark-theme .text-brand-950,
@@ -218,28 +346,53 @@
         html.dark-theme .text-rose-700,
         html.dark-theme .text-rose-800,
         html.dark-theme .text-rose-900 { color: #fda4af !important; }
+        html.dark-theme .text-sky-600 { color: #7dd3fc !important; }
+        html.dark-theme .text-teal-600 { color: #5eead4 !important; }
         html.dark-theme .text-sky-800,
         html.dark-theme .text-teal-800,
         html.dark-theme .text-purple-800,
         html.dark-theme .text-orange-800 { color: #e2e8f0 !important; }
+
         html.dark-theme .card-lift:hover {
-            box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.6);
         }
-        /* Pastikan tombol putih di atas kartu gradien tetap terbaca jelas di Mode Gelap */
-        html.dark-theme .bg-white.text-brand-800,
+
+        /* Pengecualian kontras tinggi pada tombol/badge berwarna terang di atas banner gradien */
+        html.dark-theme .bg-white.text-brand-800 {
+            background-color: #f8fafc !important;
+            color: #3730a3 !important;
+        }
         html.dark-theme .bg-white.text-emerald-800 {
             background-color: #f8fafc !important;
-            color: #1e1b4b !important;
+            color: #065f46 !important;
+        }
+        html.dark-theme .bg-white.text-amber-700 {
+            background-color: #ffffff !important;
+            color: #b45309 !important;
+        }
+        html.dark-theme .bg-amber-400.text-slate-900 {
+            background-color: #fbbf24 !important;
+            color: #0f172a !important;
+        }
+        html.dark-theme .bg-slate-900 {
+            background-color: #090e1a !important;
+            border-color: #334155 !important;
         }
 
         /* Safe-area & Mobile Status Bar Protection (agar tidak menimpa baterai, sinyal, jam, & notch) */
+        html.auth-locked,
+        body.auth-locked {
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden !important;
+        }
         .safe-auth-screen {
-            min-height: 100vh;
-            min-height: 100dvh;
-            padding-top: calc(max(var(--sat), 28px) + 0.75rem);
-            padding-bottom: calc(max(var(--sab), 18px) + 0.75rem);
-            padding-left: calc(var(--sal) + 1rem);
-            padding-right: calc(var(--sar) + 1rem);
+            height: 100vh;
+            height: 100dvh;
+            padding-top: calc(max(var(--sat), 24px) + 0.5rem);
+            padding-bottom: calc(max(var(--sab), 12px) + 0.5rem);
+            padding-left: calc(var(--sal) + 0.85rem);
+            padding-right: calc(var(--sar) + 0.85rem);
         }
         .safe-mobile-header {
             padding-top: calc(max(var(--sat), 28px) + 0.45rem);
@@ -268,7 +421,7 @@
         }
         @media (min-width: 768px) {
             .safe-auth-screen {
-                padding: 2rem;
+                padding: 1.25rem 2rem;
             }
             .safe-main-content {
                 padding-bottom: 2.5rem;
@@ -285,8 +438,11 @@
 </head>
 <body class="min-h-screen bg-slate-50 overflow-x-hidden selection:bg-brand-100 selection:text-brand-800">
 
-    <!-- HALAMAN AWAL: LOGIN, BUAT AKUN, LUPA SANDI & ACC ADMIN (EMAIL AUTH GATE) -->
-    <div id="auth-gate-screen" class="relative safe-auth-screen w-full flex items-start sm:items-center justify-center bg-gradient-to-br from-slate-950 via-brand-900 to-indigo-950 auth-bg-grid overflow-y-auto overflow-x-hidden">
+    <!-- LAPISAN STATUS BAR ATAS (SINKRON DENGAN AREA BATERAI, SINYAL & JAM DI HP) -->
+    <div id="status-bar-backdrop" aria-hidden="true"></div>
+
+    <!-- HALAMAN AWAL: LOGIN, BUAT AKUN, LUPA SANDI & ACC ADMIN (PAS 1 LAYAR TANPA SLIDE) -->
+    <div id="auth-gate-screen" class="fixed inset-0 safe-auth-screen w-full flex items-center justify-center bg-gradient-to-br from-indigo-900 via-purple-800 to-brand-900 auth-bg-grid overflow-hidden transition-colors duration-200">
         <!-- Diisi dinamis oleh renderAuthGate() -->
     </div>
 
@@ -329,7 +485,7 @@
     </aside>
 
     <!-- MOBILE TOP HEADER (AMAN DARI STATUS BAR BATERAI/SINYAL) -->
-    <header class="md:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 safe-mobile-header flex items-center justify-between shadow-sm">
+    <header class="md:hidden sticky top-0 z-30 bg-white backdrop-blur-md border-b border-slate-200/80 safe-mobile-header flex items-center justify-between shadow-sm transition-colors duration-200">
         <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
                 <i class="fa-solid fa-graduation-cap text-sm"></i>
@@ -349,7 +505,7 @@
     </header>
 
     <!-- MAIN CONTENT AREA -->
-    <main class="flex-1 md:ml-64 safe-main-content min-h-screen">
+    <main id="main-scroll-area" class="flex-1 md:ml-64 safe-main-content min-h-screen mouse-slide-ready">
         <!-- DESKTOP TOP BAR: LOGO AKUN & TEMA DI POJOK KANAN ATAS -->
         <div class="hidden md:flex sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-6 lg:px-8 py-3 items-center justify-between">
             <div class="text-xs font-bold text-slate-500 flex items-center gap-2">
@@ -365,6 +521,9 @@
         </div>
         <div id="app-content" class="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 fade-in"></div>
     </main>
+
+    <!-- INDIKATOR SLIDE HALAMAN SAAT DIGESER KIRI/KANAN DENGAN MOUSE -->
+    <div id="slide-nav-indicator" class="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-40 hidden pointer-events-none px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow-xl backdrop-blur border border-white/15 items-center gap-2 transition-all duration-150"></div>
 
     <!-- MOBILE BOTTOM NAVIGATION (AMAN DARI GESTURE BAR BAWAH) -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200/90 z-30 safe-mobile-nav grid grid-cols-7 gap-0.5 items-center shadow-[0_-6px_20px_rgba(15,23,42,0.06)]" id="mobile-nav"></nav>
@@ -3723,11 +3882,51 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         return getStoredTheme();
     }
 
+    function updateMetaTag(id, name, content, recreate = false) {
+        let el = document.getElementById(id) || document.querySelector(`meta[name="${name}"]`);
+        if (recreate && el && el.parentNode) {
+            // Membuat ulang meta theme-color agar Safari iOS & Chrome Android langsung memperbarui warna bilah status (baterai & sinyal)
+            const fresh = document.createElement('meta');
+            fresh.id = id;
+            fresh.name = name;
+            fresh.content = content;
+            el.parentNode.replaceChild(fresh, el);
+            return;
+        }
+        if (!el) {
+            el = document.createElement('meta');
+            el.id = id;
+            el.name = name;
+            document.head.appendChild(el);
+        }
+        el.setAttribute('content', content);
+    }
+
     function applyTheme(theme) {
         const isDark = theme === 'dark';
+        const statusColor = isDark ? '#0b1120' : '#ffffff';
+        const pageBgColor = isDark ? '#0b1120' : '#f8fafc';
+
         document.documentElement.classList.toggle('dark-theme', isDark);
-        const metaTheme = document.getElementById('meta-theme-color');
-        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0b1120' : '#f8fafc');
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        document.documentElement.style.backgroundColor = statusColor;
+        document.documentElement.style.setProperty('--status-bar-bg', statusColor);
+
+        if (document.body) {
+            document.body.classList.toggle('dark', isDark);
+            document.body.style.backgroundColor = pageBgColor;
+        }
+
+        const statusBackdrop = document.getElementById('status-bar-backdrop');
+        if (statusBackdrop) statusBackdrop.style.backgroundColor = statusColor;
+
+        // Sinkronisasi warna tab browser & bilah status HP (baterai, sinyal, jam)
+        updateMetaTag('meta-theme-color', 'theme-color', statusColor, true);
+        updateMetaTag('meta-color-scheme', 'color-scheme', isDark ? 'dark' : 'light', false);
+        updateMetaTag('meta-ms-nav', 'msapplication-navbutton-color', statusColor, false);
+        updateMetaTag('meta-apple-status-bar', 'apple-mobile-web-app-status-bar-style', isDark ? 'black-translucent' : 'default', false);
+
         const desktopThemeBtn = document.getElementById('desktop-theme-btn');
         if (desktopThemeBtn) {
             desktopThemeBtn.innerHTML = isDark
@@ -4048,7 +4247,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         }
     }
 
-    function navigateTo(view, modId = null) {
+    function navigateTo(view, modId = null, slideDir = null) {
         if (quizState && quizState.timerInterval && view !== 'quiz') {
             clearInterval(quizState.timerInterval);
             quizState.timerInterval = null;
@@ -4057,6 +4256,12 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         activeModuleId = modId;
         renderNav();
         renderCurrentView();
+        const contentEl = document.getElementById('app-content');
+        if (contentEl && slideDir) {
+            contentEl.classList.remove('fade-in', 'slide-in-left', 'slide-in-right');
+            void contentEl.offsetWidth;
+            contentEl.classList.add(slideDir === 'next' ? 'slide-in-right' : 'slide-in-left');
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -4819,7 +5024,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
             const [w, ...rest] = line.split('=');
             const [m, ex] = rest.join('=').split('|');
             if (w.trim() && m.trim()) {
-                state.customVocab.push({ id: nextId++, word: w.trim(), phon: '', pos: 'Custom', unit: 'Tambahan Saya', meaning: m.trim(), ctx: 'Kosakata Tambahan Pengguna', syn: [], ant: [], wf: { v: '—', n: '—', adj: '—', adv: '—' }, vf: null, example: (ex || '').trim() });
+                state.customVocab.push({ id: nextId++, word: w.trim(), phon: '', pos: 'Custom', unit: 'Tambahan Saya', cat: 'Tambahan Saya', examGroup: 'TOEFL & IELTS', level: 'Menengah (B2)', meaning: m.trim(), ctx: 'Kosakata Tambahan Pengguna', syn: [], ant: [], wf: { v: '—', n: '—', adj: '—', adv: '—' }, vf: null, example: (ex || '').trim() });
                 added++;
             }
         });
@@ -4962,6 +5167,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         const nextId = Math.max(1000, ...getAllVocabulary().map(v => v.id)) + 1;
         const newItem = {
             id: nextId, word: p.word, phon: p.phon || '', pos: p.pos, unit: 'Tambahan Saya', cat: 'Tambahan Saya',
+            examGroup: 'TOEFL & IELTS', level: 'Menengah (B2)',
             meaning: p.meaning, ctx: p.ctx, syn: p.syn, ant: p.ant, wf: p.wf, vf: p.vf, example: p.example
         };
         state.customVocab.push(newItem);
@@ -4971,6 +5177,16 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         showToast(`"${p.word}" ditambahkan ke Vocabulary Bank!`, "emerald");
         renderVocabPopup();
         if (currentView === 'vocabulary') renderCurrentView();
+    }
+
+    function speakCurrentPopupWord() {
+        const p = vocabPopupStack[vocabPopupStack.length - 1];
+        if (p && p.word) speakText(p.word, 'en-US');
+    }
+
+    function speakCurrentPopupExample() {
+        const p = vocabPopupStack[vocabPopupStack.length - 1];
+        if (p && p.example) speakText(p.example, 'en-US');
     }
 
     async function togglePopupExampleTranslate() {
@@ -5021,7 +5237,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button onclick="speakText('${p.word.replace(/'/g, "\\'")}')" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold"><i class="fa-solid fa-volume-high mr-1"></i> Audio</button>
+                        <button onclick="speakCurrentPopupWord()" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold"><i class="fa-solid fa-volume-high mr-1"></i> Audio</button>
                         ${p.inBank ? `
                             <button onclick="toggleVocabMastered(${p.id}); renderVocabPopup();" class="px-3 py-2 rounded-xl text-xs font-bold ${mastered ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50'}">
                                 <i class="fa-solid ${mastered ? 'fa-circle-check' : 'fa-check'} mr-1"></i> ${mastered ? 'Sudah Hafal' : 'Tandai Hafal'}
@@ -5110,7 +5326,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                     <div class="flex flex-wrap gap-1.5">
                         <button onclick="togglePopupExampleTranslate()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${popupShowExTrans ? 'bg-brand-600 text-white' : 'bg-white border border-slate-200 text-brand-700'}">${popupShowExTrans ? 'Tutup Terjemahan' : 'Terjemahkan'}</button>
                         <button onclick="popupShowExOrder=!popupShowExOrder; renderVocabPopup();" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${popupShowExOrder ? 'bg-amber-500 text-white' : 'bg-white border border-slate-200 text-amber-800'}">Urutan Kata</button>
-                        <button onclick="speakText('${p.example.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-emerald-700 text-[11px]"><i class="fa-solid fa-volume-high mr-1"></i> Dengar</button>
+                        <button onclick="speakCurrentPopupExample()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-emerald-700 text-[11px]"><i class="fa-solid fa-volume-high mr-1"></i> Dengar</button>
                     </div>
                     ${popupShowExTrans ? `<div class="p-2.5 rounded-xl bg-brand-50 text-xs text-slate-800">${popupExTransLoading ? 'Menerjemahkan...' : escapeHtml(popupExTransText)}</div>` : ''}
                     ${popupShowExOrder ? `<div>${renderWordOrderHTML(p.example)}</div>` : ''}
@@ -6139,6 +6355,8 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         if (!gate || !shell) return;
 
         if (user) {
+            document.documentElement.classList.remove('auth-locked');
+            document.body.classList.remove('auth-locked');
             gate.classList.add('hidden');
             shell.classList.remove('hidden');
             shell.classList.add('flex');
@@ -6148,6 +6366,9 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
             updateTimerUI();
             renderCurrentView();
         } else {
+            document.documentElement.classList.add('auth-locked');
+            document.body.classList.add('auth-locked');
+            window.scrollTo(0, 0);
             shell.classList.add('hidden');
             shell.classList.remove('flex');
             gate.classList.remove('hidden');
@@ -6179,50 +6400,50 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
 
         gate.innerHTML = `
             <!-- Dekorasi Cahaya Latar Belakang -->
-            <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-brand-500/25 blur-3xl"></div>
-            <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl"></div>
+            <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-fuchsia-500/25 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-indigo-400/25 blur-3xl"></div>
 
-            <div class="relative z-10 w-full max-w-4xl my-auto bg-white rounded-3xl shadow-2xl shadow-slate-950/50 border border-white/15 overflow-hidden grid grid-cols-1 lg:grid-cols-12 fade-in">
-                <!-- PANEL KIRI: PROMOSI SIMPEL, RINGKAS & MENARIK -->
-                <div class="hidden lg:flex lg:col-span-5 flex-col justify-between p-8 bg-gradient-to-br from-brand-700 via-indigo-700 to-slate-900 text-white relative overflow-hidden">
+            <div class="relative z-10 w-full max-w-4xl max-h-full bg-white rounded-3xl shadow-2xl shadow-purple-950/40 border border-white/20 overflow-hidden flex flex-col lg:grid lg:grid-cols-12 fade-in">
+                <!-- PANEL KIRI: PROMOSI SIMPEL, RINGKAS & PAS 1 LAYAR -->
+                <div class="hidden lg:flex lg:col-span-5 flex-col justify-between p-6 xl:p-7 bg-gradient-to-br from-brand-700 via-indigo-700 to-slate-900 text-white relative overflow-hidden">
                     <div class="pointer-events-none absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-emerald-400/20 blur-2xl"></div>
                     <div class="pointer-events-none absolute top-12 -right-12 w-40 h-40 rounded-full bg-indigo-300/20 blur-2xl"></div>
 
                     <div class="relative z-10">
-                        <div class="flex items-center gap-3 mb-8">
-                            <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur border border-white/20 flex items-center justify-center shadow-lg">
-                                <i class="fa-solid fa-graduation-cap text-xl text-emerald-300"></i>
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur border border-white/20 flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-graduation-cap text-lg text-emerald-300"></i>
                             </div>
                             <div>
-                                <h1 class="font-display font-extrabold text-xl leading-none tracking-tight">EngMaster</h1>
+                                <h1 class="font-display font-extrabold text-lg leading-none tracking-tight">EngMaster</h1>
                                 <span class="text-[10px] font-bold text-indigo-200 tracking-widest">52M × TBI × ACADEMIC</span>
                             </div>
                         </div>
 
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/30 text-emerald-200 text-[10px] font-extrabold tracking-wide uppercase mb-4">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/30 text-emerald-200 text-[10px] font-extrabold tracking-wide uppercase mb-3">
                             <i class="fa-solid fa-sparkles text-amber-300"></i> Cukup 15 Menit / Hari
                         </span>
 
-                        <h2 class="font-display text-3xl font-extrabold leading-tight mb-3">Mahir Inggris,<br><span class="text-emerald-300">Tanpa Ribet.</span></h2>
-                        <p class="text-xs text-indigo-100/90 leading-relaxed mb-7">Satu aplikasi lengkap untuk kuasai Grammar, 1.000+ Vocab, Flashcard 3D, dan Tryout TOEFL/IELTS.</p>
+                        <h2 class="font-display text-2xl xl:text-3xl font-extrabold leading-tight mb-2">Mahir Inggris,<br><span class="text-emerald-300">Tanpa Ribet.</span></h2>
+                        <p class="text-xs text-indigo-100/90 leading-relaxed mb-5">Satu aplikasi lengkap untuk kuasai Grammar, 1.000+ Vocab, Flashcard 3D, dan Tryout TOEFL/IELTS.</p>
 
-                        <div class="space-y-2.5">
-                            <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
-                                <div class="w-8 h-8 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-spell-check text-sm"></i></div>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
+                                <div class="w-8 h-8 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-spell-check text-xs"></i></div>
                                 <div>
                                     <div class="text-xs font-bold">1.000+ Kosakata Pintar</div>
                                     <div class="text-[11px] text-indigo-200">Sinonim, antonim &amp; Word Family sekali klik.</div>
                                 </div>
                             </div>
-                            <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
-                                <div class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-layer-group text-sm"></i></div>
+                            <div class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
+                                <div class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-layer-group text-xs"></i></div>
                                 <div>
                                     <div class="text-xs font-bold">19 Modul &amp; Flashcard 3D</div>
                                     <div class="text-[11px] text-indigo-200">Penjelasan tuntas, ber-audio, cepat paham.</div>
                                 </div>
                             </div>
-                            <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
-                                <div class="w-8 h-8 rounded-xl bg-sky-400/20 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-trophy text-sm"></i></div>
+                            <div class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
+                                <div class="w-8 h-8 rounded-xl bg-sky-400/20 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-trophy text-xs"></i></div>
                                 <div>
                                     <div class="text-xs font-bold">Tryout &amp; Mistake Bank</div>
                                     <div class="text-[11px] text-indigo-200">Pantau skor &amp; ulangi soal salah otomatis.</div>
@@ -6231,35 +6452,38 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                         </div>
                     </div>
 
-                    <div class="relative z-10 pt-5 mt-6 border-t border-white/15 flex items-center justify-between text-[11px] text-indigo-200">
+                    <div class="relative z-10 pt-4 mt-4 border-t border-white/15 flex items-center justify-between text-[11px] text-indigo-200">
                         <span><i class="fa-solid fa-circle-check text-emerald-300 mr-1"></i> Praktis • Terstruktur • Siap Ujian</span>
                         <span class="font-semibold">EngMaster</span>
                     </div>
                 </div>
 
-                <!-- PANEL KANAN: FORM AUTENTIKASI (2 TAB: MASUK & BUAT AKUN) -->
-                <div class="lg:col-span-7 p-5 sm:p-8 lg:p-10 flex flex-col justify-center">
-                    <!-- Brand Header & Tagline Simpel Khusus Mobile -->
-                    <div class="lg:hidden mb-5 text-center">
-                        <div class="flex items-center justify-center gap-3 mb-2.5">
-                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-brand-200 shrink-0">
-                                <i class="fa-solid fa-graduation-cap text-lg"></i>
+                <!-- PANEL KANAN: FORM AUTENTIKASI RINGKAS (PAS 1 LAYAR TANPA SLIDE) -->
+                <div class="lg:col-span-7 p-4 sm:p-6 lg:p-7 flex flex-col justify-center max-h-full overflow-y-auto">
+                    <!-- Header Compact Mobile (Logo + Tagline + Toggle Tema dalam 1 baris) -->
+                    <div class="flex lg:hidden items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-brand-200 shrink-0">
+                                <i class="fa-solid fa-graduation-cap text-base"></i>
                             </div>
-                            <div class="text-left">
-                                <h1 class="font-display font-extrabold text-lg text-slate-900 leading-none">EngMaster</h1>
-                                <span class="text-[10px] font-bold text-brand-600 tracking-wider">52M × TBI × ACADEMIC</span>
+                            <div class="min-w-0">
+                                <h1 class="font-display font-extrabold text-base text-slate-900 leading-none truncate">EngMaster</h1>
+                                <p class="text-[10px] font-bold text-brand-600 truncate mt-0.5">Mahir Inggris Tanpa Ribet • 15 Menit/Hari</p>
                             </div>
                         </div>
-                        <p class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-[11px] font-bold">Mahir Inggris Tanpa Ribet • 15 Menit/Hari</p>
+                        <button type="button" onclick="toggleAppTheme()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition" title="${getStoredTheme()==='dark'?'Ubah ke Mode Terang':'Ubah ke Mode Gelap'}">
+                            <i class="fa-solid ${getStoredTheme()==='dark'?'fa-sun text-amber-400':'fa-moon text-indigo-600'} text-xs"></i>
+                        </button>
                     </div>
 
-                    <div class="mb-4 flex items-start justify-between gap-2">
+                    <!-- Header Desktop -->
+                    <div class="hidden lg:flex mb-3.5 items-start justify-between gap-2">
                         <div>
-                            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+                            <h2 class="font-display text-xl font-extrabold text-slate-900 leading-tight">
                                 ${gateTab === 'signup' ? 'Buat Akun Baru' : gateShowForgot ? 'Lupa Kata Sandi' : 'Selamat Datang!'}
                             </h2>
-                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                                ${gateTab === 'signup' ? 'Buat akun untuk akses 19 modul, 1.000+ vocab, &amp; simulasi tryout.' : gateShowForgot ? 'Masukkan email terdaftar untuk mengatur ulang kata sandimu.' : 'Masuk dan lanjutkan progres belajarmu hari ini.'}
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                ${gateTab === 'signup' ? 'Buat akun untuk akses 19 modul, 1.000+ vocab, &amp; tryout.' : gateShowForgot ? 'Masukkan email terdaftar untuk mengatur ulang kata sandi.' : 'Masuk dan lanjutkan progres belajarmu hari ini.'}
                             </p>
                         </div>
                         <button type="button" onclick="toggleAppTheme()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition" title="${getStoredTheme()==='dark'?'Ubah ke Mode Terang':'Ubah ke Mode Gelap'}">
@@ -6268,60 +6492,60 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                     </div>
 
                     <!-- Tab Switcher (2 Tab Utama: Masuk & Buat Akun) -->
-                    <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-slate-100/90 mb-5">
-                        <button type="button" onclick="gateTab='login'; gateShowForgot=false; gateNotice=null; renderAuthGate();" class="py-2 rounded-xl text-xs font-bold transition ${gateTab==='login'?'bg-white text-brand-700 shadow-sm':'text-slate-500 hover:text-slate-800'}"><i class="fa-solid fa-right-to-bracket mr-1"></i> Masuk</button>
-                        <button type="button" onclick="gateTab='signup'; gateShowForgot=false; gateNotice=null; renderAuthGate();" class="py-2 rounded-xl text-xs font-bold transition ${gateTab==='signup'?'bg-white text-emerald-700 shadow-sm':'text-slate-500 hover:text-slate-800'}"><i class="fa-solid fa-user-plus mr-1"></i> Buat Akun</button>
+                    <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100/90 mb-3">
+                        <button type="button" onclick="gateTab='login'; gateShowForgot=false; gateNotice=null; renderAuthGate();" class="py-1.5 rounded-lg text-xs font-bold transition ${gateTab==='login'?'bg-white text-brand-700 shadow-sm':'text-slate-500 hover:text-slate-800'}"><i class="fa-solid fa-right-to-bracket mr-1"></i> Masuk</button>
+                        <button type="button" onclick="gateTab='signup'; gateShowForgot=false; gateNotice=null; renderAuthGate();" class="py-1.5 rounded-lg text-xs font-bold transition ${gateTab==='signup'?'bg-white text-emerald-700 shadow-sm':'text-slate-500 hover:text-slate-800'}"><i class="fa-solid fa-user-plus mr-1"></i> Buat Akun</button>
                     </div>
 
                     ${gateNotice ? `
-                        <div class="mb-4 p-3.5 rounded-2xl border text-xs space-y-1 fade-in ${gateNotice.type==='error'?'bg-rose-50 border-rose-200 text-rose-800':gateNotice.type==='success'?'bg-emerald-50 border-emerald-200 text-emerald-900':'bg-amber-50 border-amber-200 text-amber-900'}">
+                        <div class="mb-2.5 p-2.5 rounded-xl border text-[11px] space-y-0.5 fade-in ${gateNotice.type==='error'?'bg-rose-50 border-rose-200 text-rose-800':gateNotice.type==='success'?'bg-emerald-50 border-emerald-200 text-emerald-900':'bg-amber-50 border-amber-200 text-amber-900'}">
                             <div class="font-bold flex items-center gap-1.5">
                                 <i class="fa-solid ${gateNotice.type==='error'?'fa-circle-exclamation':gateNotice.type==='success'?'fa-circle-check':'fa-clock'}"></i>
                                 <span>${escapeHtml(gateNotice.title)}</span>
                             </div>
-                            ${gateNotice.msg ? `<p class="leading-relaxed">${escapeHtml(gateNotice.msg)}</p>` : ''}
+                            ${gateNotice.msg ? `<p class="leading-snug">${escapeHtml(gateNotice.msg)}</p>` : ''}
                         </div>
                     ` : ''}
 
                     ${gateTab === 'login' ? (
                         gateShowForgot ? `
                             <!-- Panel Lupa Kata Sandi Menyatu di Dalam Tab Masuk -->
-                            <div class="mb-3">
+                            <div class="mb-2">
                                 <button type="button" onclick="toggleForgotInLogin(false)" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:underline">
                                     <i class="fa-solid fa-arrow-left text-[11px]"></i> Kembali ke Login
                                 </button>
                             </div>
-                            <form onsubmit="event.preventDefault(); handleForgotPassword();" class="space-y-3.5 fade-in">
+                            <form onsubmit="event.preventDefault(); handleForgotPassword();" class="space-y-2.5 fade-in">
                                 <div>
-                                    <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Email Terdaftar</label>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Email Terdaftar</label>
                                     <div class="relative">
                                         <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                                        <input id="gate-forgot-email" type="email" autocomplete="email" required value="${escapeHtml(forgotEmailVal)}" placeholder="nama@email.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
+                                        <input id="gate-forgot-email" type="email" autocomplete="email" required value="${escapeHtml(forgotEmailVal)}" placeholder="nama@email.com" class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
                                     </div>
                                 </div>
                                 <div>
-                                    <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Kata Sandi Baru <span class="font-normal text-slate-400">(opsional)</span></label>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Kata Sandi Baru <span class="font-normal text-slate-400">(opsional)</span></label>
                                     <div class="relative">
                                         <i class="fa-solid fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                                        <input id="gate-forgot-newpass" type="password" minlength="6" placeholder="Isi jika ingin langsung ganti sandi" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
+                                        <input id="gate-forgot-newpass" type="password" minlength="6" placeholder="Isi jika ingin langsung ganti sandi" class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
                                     </div>
                                 </div>
-                                <button type="submit" ${gateLoading ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white text-sm font-bold transition shadow-md shadow-brand-500/25 disabled:opacity-60">
+                                <button type="submit" ${gateLoading ? 'disabled' : ''} class="w-full py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white text-sm font-bold transition shadow-md shadow-brand-500/25 disabled:opacity-60">
                                     ${gateLoading ? '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Memproses...' : '<i class="fa-solid fa-rotate mr-1.5"></i> Reset Kata Sandi'}
                                 </button>
                             </form>
                         ` : `
                             ${savedCreds.items.length > 0 ? `
-                                <div class="mb-4 p-3 rounded-2xl bg-brand-50/70 border border-brand-200/70">
-                                    <div class="text-[10px] font-bold uppercase tracking-wider text-brand-800 mb-2"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Masuk Cepat (Akun Tersimpan)</div>
-                                    <div class="flex flex-wrap gap-1.5">
+                                <div class="mb-2.5 p-2 rounded-xl bg-brand-50/70 border border-brand-200/70">
+                                    <div class="text-[10px] font-bold uppercase tracking-wider text-brand-800 mb-1.5"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Masuk Cepat</div>
+                                    <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
                                         ${savedCreds.items.map(c => `
-                                            <div class="inline-flex items-center rounded-xl border ${c.email === prefillEmail ? 'bg-brand-600 text-white border-brand-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200'} text-xs font-semibold overflow-hidden">
-                                                <button type="button" onclick="selectSavedCredential('${escapeHtml(c.email).replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 hover:opacity-90 flex items-center gap-1.5">
-                                                    <i class="fa-solid fa-circle-user text-[11px] opacity-80"></i>
-                                                    <span class="truncate max-w-[165px]">${escapeHtml(c.email)}</span>
+                                            <div class="inline-flex items-center shrink-0 rounded-lg border ${c.email === prefillEmail ? 'bg-brand-600 text-white border-brand-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200'} text-[11px] font-semibold overflow-hidden">
+                                                <button type="button" onclick="selectSavedCredential('${escapeHtml(c.email).replace(/'/g, "\\'")}')" class="px-2 py-1 hover:opacity-90 flex items-center gap-1">
+                                                    <i class="fa-solid fa-circle-user text-[10px] opacity-80"></i>
+                                                    <span class="truncate max-w-[140px]">${escapeHtml(c.email)}</span>
                                                 </button>
-                                                <button type="button" onclick="deleteSavedCredential('${escapeHtml(c.email).replace(/'/g, "\\'")}')" class="px-2 py-1.5 hover:bg-black/10 text-[10px]" title="Hapus">
+                                                <button type="button" onclick="deleteSavedCredential('${escapeHtml(c.email).replace(/'/g, "\\'")}')" class="px-1.5 py-1 hover:bg-black/10 text-[10px]" title="Hapus">
                                                     <i class="fa-solid fa-xmark"></i>
                                                 </button>
                                             </div>
@@ -6330,83 +6554,83 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                                 </div>
                             ` : ''}
 
-                            <form onsubmit="event.preventDefault(); handleEmailLogin();" class="space-y-3.5">
+                            <form onsubmit="event.preventDefault(); handleEmailLogin();" class="space-y-2.5">
                                 <div>
-                                    <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Alamat Email</label>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Alamat Email</label>
                                     <div class="relative">
                                         <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                                        <input id="gate-login-email" type="email" autocomplete="email" required value="${escapeHtml(prefillEmail)}" placeholder="nama@email.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition">
+                                        <input id="gate-login-email" type="email" autocomplete="email" required value="${escapeHtml(prefillEmail)}" placeholder="nama@email.com" class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition">
                                     </div>
                                 </div>
                                 <div>
-                                    <div class="flex justify-between items-center mb-1.5">
-                                        <label class="text-[11px] font-bold text-slate-600">Kata Sandi</label>
-                                        <button type="button" onclick="toggleForgotInLogin(true)" class="text-[11px] font-bold text-brand-600 hover:underline">Lupa kata sandi?</button>
-                                    </div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Kata Sandi</label>
                                     <div class="relative">
                                         <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                                        <input id="gate-login-pass" type="${gateShowLoginPass ? 'text' : 'password'}" autocomplete="current-password" required value="${escapeHtml(prefillPass)}" placeholder="••••••••" class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition">
+                                        <input id="gate-login-pass" type="${gateShowLoginPass ? 'text' : 'password'}" autocomplete="current-password" required value="${escapeHtml(prefillPass)}" placeholder="••••••••" class="w-full pl-10 pr-10 py-2 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition">
                                         <button type="button" onclick="gateShowLoginPass=!gateShowLoginPass; preserveLoginInputsAndRender();" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs p-1">
                                             <i class="fa-solid ${gateShowLoginPass ? 'fa-eye-slash' : 'fa-eye'}"></i>
                                         </button>
                                     </div>
+                                    <div class="flex items-center justify-between gap-2 mt-2">
+                                        <label class="flex items-center gap-1.5 text-[11px] text-slate-600 cursor-pointer select-none">
+                                            <input id="gate-login-remember" type="checkbox" checked class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+                                            <span>Ingat email &amp; sandi</span>
+                                        </label>
+                                        <button type="button" onclick="toggleForgotInLogin(true)" class="text-[11px] font-bold text-brand-600 hover:underline shrink-0">Lupa kata sandi?</button>
+                                    </div>
                                 </div>
-                                <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer pt-0.5 select-none">
-                                    <input id="gate-login-remember" type="checkbox" checked class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
-                                    <span>Ingat email &amp; kata sandi di perangkat ini</span>
-                                </label>
-                                <button type="submit" ${gateLoading ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 active:scale-[0.99] text-white text-sm font-bold transition shadow-md shadow-brand-500/25 disabled:opacity-60 flex items-center justify-center gap-2">
+                                <button type="submit" ${gateLoading ? 'disabled' : ''} class="w-full py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 active:scale-[0.99] text-white text-sm font-bold transition shadow-md shadow-brand-500/25 disabled:opacity-60 flex items-center justify-center gap-2">
                                     ${gateLoading ? '<i class="fa-solid fa-spinner fa-spin"></i> <span>Memeriksa akun...</span>' : '<span>Masuk &amp; Mulai Belajar</span> <i class="fa-solid fa-arrow-right text-xs"></i>'}
                                 </button>
                             </form>
                         `
                     ) : `
-                        <form onsubmit="event.preventDefault(); handleEmailSignup();" class="space-y-3.5 fade-in">
+                        <form onsubmit="event.preventDefault(); handleEmailSignup();" class="space-y-2.5 fade-in">
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Nama Lengkap</label>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Lengkap</label>
                                 <div class="relative">
                                     <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                                    <input id="gate-reg-name" type="text" required placeholder="Nama lengkap Anda" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                                    <input id="gate-reg-name" type="text" required placeholder="Nama lengkap Anda" class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Alamat Email</label>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Alamat Email</label>
                                 <div class="relative">
                                     <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                                    <input id="gate-reg-email" type="email" autocomplete="email" required placeholder="nama@email.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                                    <input id="gate-reg-email" type="email" autocomplete="email" required placeholder="nama@email.com" class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
                                 </div>
                             </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="grid grid-cols-2 gap-2">
                                 <div>
-                                    <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Kata Sandi</label>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Kata Sandi</label>
                                     <div class="relative">
-                                        <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                                        <input id="gate-reg-pass" type="${gateShowRegPass ? 'text' : 'password'}" autocomplete="new-password" required minlength="6" placeholder="Min. 6 karakter" class="w-full pl-9 pr-9 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
-                                        <button type="button" onclick="gateShowRegPass=!gateShowRegPass; renderAuthGate();" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs p-1"><i class="fa-solid ${gateShowRegPass ? 'fa-eye-slash' : 'fa-eye'}"></i></button>
+                                        <i class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                        <input id="gate-reg-pass" type="${gateShowRegPass ? 'text' : 'password'}" autocomplete="new-password" required minlength="6" placeholder="Min. 6 kar." class="w-full pl-8 pr-8 py-2 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                                        <button type="button" onclick="gateShowRegPass=!gateShowRegPass; preserveSignupInputsAndRender();" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs p-1"><i class="fa-solid ${gateShowRegPass ? 'fa-eye-slash' : 'fa-eye'}"></i></button>
                                     </div>
                                 </div>
                                 <div>
-                                    <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Konfirmasi Sandi</label>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Konfirmasi</label>
                                     <div class="relative">
-                                        <i class="fa-solid fa-shield-halved absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                                        <input id="gate-reg-pass2" type="${gateShowRegPass ? 'text' : 'password'}" autocomplete="new-password" required minlength="6" placeholder="Ulangi sandi" class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                                        <i class="fa-solid fa-shield-halved absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                        <input id="gate-reg-pass2" type="${gateShowRegPass ? 'text' : 'password'}" autocomplete="new-password" required minlength="6" placeholder="Ulangi" class="w-full pl-8 pr-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
                                     </div>
                                 </div>
                             </div>
-                            <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+                            <label class="flex items-center gap-2 text-[11px] text-slate-600 cursor-pointer select-none">
                                 <input id="gate-reg-remember" type="checkbox" checked class="rounded border-slate-300 text-emerald-600">
                                 <span>Simpan email &amp; kata sandi setelah membuat akun</span>
                             </label>
-                            <button type="submit" ${gateLoading ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-[0.99] text-white text-sm font-bold transition shadow-md shadow-emerald-500/25 disabled:opacity-60">
+                            <button type="submit" ${gateLoading ? 'disabled' : ''} class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-[0.99] text-white text-sm font-bold transition shadow-md shadow-emerald-500/25 disabled:opacity-60">
                                 ${gateLoading ? '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Membuat akun...' : '<i class="fa-solid fa-user-check mr-1.5"></i> Buat Akun'}
                             </button>
                         </form>
                     `}
 
                     <!-- Footer Akses Panel Admin -->
-                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                         <span class="text-[11px] text-slate-400"><i class="fa-solid fa-lock text-emerald-500 mr-1"></i> Akses aman &amp; terverifikasi</span>
-                        <button type="button" onclick="openAdminGateModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-50 text-slate-500 hover:text-amber-800 text-[11px] font-semibold transition">
+                        <button type="button" onclick="openAdminGateModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-amber-50 text-slate-500 hover:text-amber-800 text-[11px] font-semibold transition">
                             <i class="fa-solid fa-user-shield text-[11px]"></i>
                             <span>Panel Admin</span>
                             ${pendingCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-amber-500 text-white font-bold text-[10px]">${pendingCount}</span>` : ''}
@@ -6425,6 +6649,25 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         const pEl = document.getElementById('gate-login-pass');
         if (eEl) eEl.value = e;
         if (pEl) pEl.value = p;
+    }
+
+    function preserveSignupInputsAndRender() {
+        const n = document.getElementById('gate-reg-name')?.value || '';
+        const e = document.getElementById('gate-reg-email')?.value || '';
+        const p1 = document.getElementById('gate-reg-pass')?.value || '';
+        const p2 = document.getElementById('gate-reg-pass2')?.value || '';
+        const rem = document.getElementById('gate-reg-remember')?.checked ?? true;
+        renderAuthGate();
+        const nEl = document.getElementById('gate-reg-name');
+        const eEl = document.getElementById('gate-reg-email');
+        const p1El = document.getElementById('gate-reg-pass');
+        const p2El = document.getElementById('gate-reg-pass2');
+        const remEl = document.getElementById('gate-reg-remember');
+        if (nEl) nEl.value = n;
+        if (eEl) eEl.value = e;
+        if (p1El) p1El.value = p1;
+        if (p2El) p2El.value = p2;
+        if (remEl) remEl.checked = rem;
     }
 
     function selectSavedCredential(email) {
@@ -6766,7 +7009,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         if (mobBtn) {
             mobBtn.className = "text-xs font-semibold px-2 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 flex items-center gap-1.5 max-w-[140px]";
             mobBtn.setAttribute('onclick', `openAuthModal('profile')`);
-            mobBtn.innerHTML = `<span class="w-6 h-6 rounded-full ${isAdmin ? 'bg-amber-500' : 'bg-brand-600'} text-white text-[10px] font-bold flex items-center justify-center shrink-0">${escapeHtml(getUserInitials(user.name))}</span><span class="truncate text-[11px] font-bold">${escapeHtml(user.name.split(' ')[0])}</span>${pendingCount > 0 ? `<span class="px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[9px]">${pendingCount}</span>` : ''}`;
+            mobBtn.innerHTML = `<span class="w-6 h-6 rounded-full ${isAdmin ? 'bg-amber-500' : 'bg-brand-600'} text-white text-[10px] font-bold flex items-center justify-center shrink-0">${escapeHtml(getUserInitials(user.name))}</span><span class="truncate text-[11px] font-bold">${escapeHtml(user.name.split(' ')[0])}</span>${pendingCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[9px]">${pendingCount}</span>` : ''}`;
         }
     }
 
@@ -6978,8 +7221,173 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     }
 
     // =========================================================================
-    // 15. INISIALISASI APLIKASI, AUTH GATE & PROTEKSI ANTI-ZOOM MOBILE
+    // 15. INISIALISASI APLIKASI, AUTH GATE, SLIDE MOUSE & PROTEKSI ANTI-ZOOM MOBILE
     // =========================================================================
+    (function setupMainMouseSlide() {
+        let isMouseDown = false;
+        let startX = 0, startY = 0, startScrollY = 0;
+        let lastY = 0, lastTime = 0, velocityY = 0;
+        let dragAxis = null; // 'x' | 'y' | null
+        let hasDragged = false;
+        let suppressNextClick = false;
+        let momentumRaf = null;
+        const AXIS_THRESHOLD = 8;
+        const SWIPE_NAV_THRESHOLD = 90;
+
+        function isModalOpen() {
+            return ['custom-modal', 'vocab-popup-modal', 'auth-modal'].some(id => {
+                const el = document.getElementById(id);
+                return el && !el.classList.contains('hidden');
+            });
+        }
+
+        function isInteractiveTarget(target) {
+            if (!target || !target.closest) return false;
+            return !!target.closest('input, textarea, select, option, [contenteditable="true"], button, a, label');
+        }
+
+        function canHorizontalSlide() {
+            if (!getCurrentUser() || isModalOpen()) return false;
+            if (currentView === 'quiz' && quizState && quizState.mode === 'running') return false;
+            return true;
+        }
+
+        function showSlideIndicator(dx) {
+            const ind = document.getElementById('slide-nav-indicator');
+            if (!ind) return;
+            const curIdx = NAV_ITEMS.findIndex(item => item.id === currentView);
+            if (curIdx === -1) return;
+            const isNext = dx < 0;
+            const targetIdx = isNext ? curIdx + 1 : curIdx - 1;
+            const target = NAV_ITEMS[targetIdx];
+            if (!target) {
+                ind.classList.add('hidden');
+                ind.classList.remove('flex');
+                return;
+            }
+            const ready = Math.abs(dx) >= SWIPE_NAV_THRESHOLD;
+            ind.className = `fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-40 pointer-events-none px-4 py-2 rounded-full text-xs font-bold shadow-xl backdrop-blur border flex items-center gap-2 transition-all duration-150 ${ready ? 'bg-emerald-600 text-white border-emerald-400 scale-105' : 'bg-slate-900/90 text-white border-white/15'}`;
+            ind.innerHTML = isNext
+                ? `<span>${escapeHtml(target.label)}</span><i class="fa-solid fa-arrow-right"></i>`
+                : `<i class="fa-solid fa-arrow-left"></i><span>${escapeHtml(target.label)}</span>`;
+        }
+
+        function hideSlideIndicator() {
+            const ind = document.getElementById('slide-nav-indicator');
+            if (ind) {
+                ind.classList.add('hidden');
+                ind.classList.remove('flex');
+            }
+            const content = document.getElementById('app-content');
+            if (content) {
+                content.style.transform = '';
+                content.style.transition = '';
+            }
+        }
+
+        function startMomentumScroll() {
+            if (momentumRaf) cancelAnimationFrame(momentumRaf);
+            const step = () => {
+                if (Math.abs(velocityY) < 0.4) { momentumRaf = null; return; }
+                window.scrollBy(0, -velocityY * 14);
+                velocityY *= 0.91;
+                momentumRaf = requestAnimationFrame(step);
+            };
+            momentumRaf = requestAnimationFrame(step);
+        }
+
+        document.addEventListener('mousedown', (e) => {
+            if (e.button !== 0) return; // Hanya klik kiri mouse
+            const mainEl = document.getElementById('main-scroll-area');
+            if (!mainEl || !getCurrentUser() || isModalOpen()) return;
+            if (!mainEl.contains(e.target) || isInteractiveTarget(e.target)) return;
+
+            if (momentumRaf) { cancelAnimationFrame(momentumRaf); momentumRaf = null; }
+            isMouseDown = true;
+            startX = e.clientX;
+            startY = e.clientY;
+            lastY = e.clientY;
+            lastTime = performance.now();
+            velocityY = 0;
+            startScrollY = window.scrollY || window.pageYOffset || 0;
+            dragAxis = null;
+            hasDragged = false;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isMouseDown) return;
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+
+            if (!dragAxis) {
+                if (Math.abs(dx) < AXIS_THRESHOLD && Math.abs(dy) < AXIS_THRESHOLD) return;
+                dragAxis = (Math.abs(dx) > Math.abs(dy) * 1.2 && canHorizontalSlide()) ? 'x' : 'y';
+                hasDragged = true;
+                document.body.classList.add('is-mouse-sliding');
+            }
+
+            if (dragAxis === 'y') {
+                e.preventDefault();
+                const now = performance.now();
+                const dt = Math.max(1, now - lastTime);
+                velocityY = (e.clientY - lastY) / dt;
+                lastY = e.clientY;
+                lastTime = now;
+                window.scrollTo(0, startScrollY - dy);
+            } else if (dragAxis === 'x') {
+                e.preventDefault();
+                const curIdx = NAV_ITEMS.findIndex(item => item.id === currentView);
+                const blockedEdge = (dx > 0 && curIdx <= 0) || (dx < 0 && curIdx >= NAV_ITEMS.length - 1);
+                const clamped = blockedEdge ? dx * 0.12 : Math.max(-130, Math.min(130, dx * 0.45));
+                const content = document.getElementById('app-content');
+                if (content) {
+                    content.style.transition = 'none';
+                    content.style.transform = `translateX(${clamped}px)`;
+                }
+                showSlideIndicator(dx);
+            }
+        }, { passive: false });
+
+        function endMouseSlide(e) {
+            if (!isMouseDown) return;
+            isMouseDown = false;
+            document.body.classList.remove('is-mouse-sliding');
+
+            if (hasDragged) {
+                suppressNextClick = true;
+                setTimeout(() => { suppressNextClick = false; }, 120);
+            }
+
+            if (dragAxis === 'y') {
+                if (Math.abs(velocityY) > 0.25) startMomentumScroll();
+            } else if (dragAxis === 'x') {
+                const dx = (e && typeof e.clientX === 'number') ? (e.clientX - startX) : 0;
+                const curIdx = NAV_ITEMS.findIndex(item => item.id === currentView);
+                hideSlideIndicator();
+                if (Math.abs(dx) >= SWIPE_NAV_THRESHOLD && curIdx !== -1) {
+                    if (dx < 0 && curIdx < NAV_ITEMS.length - 1) {
+                        navigateTo(NAV_ITEMS[curIdx + 1].id, null, 'next');
+                    } else if (dx > 0 && curIdx > 0) {
+                        navigateTo(NAV_ITEMS[curIdx - 1].id, null, 'prev');
+                    }
+                }
+            }
+            dragAxis = null;
+        }
+
+        window.addEventListener('mouseup', endMouseSlide);
+        window.addEventListener('blur', () => endMouseSlide(null));
+
+        // Cegah klik tidak sengaja tepat setelah melakukan drag/slide dengan mouse
+        document.addEventListener('click', (e) => {
+            if (suppressNextClick) {
+                e.preventDefault();
+                e.stopPropagation();
+                suppressNextClick = false;
+            }
+        }, true);
+    })();
+
     (function setupMobileAntiZoom() {
         // Blokir pinch-to-zoom multi-jari pada layar sentuh (iOS & Android)
         document.addEventListener('touchstart', (e) => {
