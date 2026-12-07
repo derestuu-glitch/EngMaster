@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#0f172a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -49,9 +49,26 @@
             --sal: env(safe-area-inset-left, 0px);
             --sar: env(safe-area-inset-right, 0px);
         }
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
         html, body {
+            width: 100%;
             max-width: 100%;
             overflow-x: hidden;
+            touch-action: pan-x pan-y;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            overscroll-behavior-y: none;
+        }
+        button, a, input, textarea, select {
+            touch-action: manipulation;
+        }
+        /* Cegah auto-zoom otomatis browser HP (khususnya iOS Safari) saat fokus di input/textarea/select */
+        @media screen and (max-width: 767px) {
+            input, textarea, select {
+                font-size: 16px !important;
+            }
         }
         body {
             font-family: 'Inter', sans-serif;
@@ -6631,6 +6648,31 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     // =========================================================================
     // 15. INISIALISASI APLIKASI & AUTH GATE LISTENER
     // =========================================================================
+    // 15. INISIALISASI APLIKASI, AUTH GATE & PROTEKSI ANTI-ZOOM MOBILE
+    // =========================================================================
+    (function setupMobileAntiZoom() {
+        // Blokir pinch-to-zoom multi-jari pada layar sentuh (iOS & Android)
+        document.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length > 1) e.preventDefault();
+        }, { passive: false });
+
+        document.addEventListener('touchmove', (e) => {
+            if ((e.touches && e.touches.length > 1) || (typeof e.scale === 'number' && e.scale !== 1)) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+
+        // Blokir gesture zoom khusus iOS Safari
+        ['gesturestart', 'gesturechange', 'gestureend'].forEach(evt => {
+            document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+        });
+
+        // Blokir Ctrl/Cmd + scroll zoom & pintasan keyboard zoom
+        document.addEventListener('wheel', (e) => {
+            if (e.ctrlKey || e.metaKey) e.preventDefault();
+        }, { passive: false });
+    })();
+
     document.addEventListener('DOMContentLoaded', () => {
         loadUsersRegistry();
         updateAppAccessVisibility();
