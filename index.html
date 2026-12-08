@@ -461,7 +461,7 @@
     <div id="slide-nav-indicator" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-40 hidden items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow-xl backdrop-blur pointer-events-none"></div>
 
     <!-- MOBILE BOTTOM NAVIGATION -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 px-2 pt-1.5 safe-bottom-nav flex items-center gap-1 overflow-x-auto shadow-[0_-6px_20px_rgba(15,23,42,0.06)]" id="mobile-nav" style="-ms-overflow-style:none;scrollbar-width:none;"></nav>
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 px-1 pt-1.5 safe-bottom-nav grid grid-cols-7 gap-0.5 items-center shadow-[0_-6px_20px_rgba(15,23,42,0.06)]" id="mobile-nav"></nav>
 
     </div><!-- END #app-shell -->
 
@@ -1356,6 +1356,219 @@
             tips: [
                 "Gunakan tombol Audio TTS di aplikasi ini untuk melatih pelafalan setiap hari."
             ]
+        },
+        {
+            id: 20, code: "IELTS • Achieve IELTS", title: "Linking Words & Cohesion (B1–B8)", category: "IELTS & TOEFL Mastery",
+            summary: "Rangkuman dari e-book Achieve IELTS Grammar & Vocabulary (Unit B1–B8): 8 kelompok kata penghubung resmi untuk mendongkrak skor Coherence & Cohesion IELTS Writing & Speaking.",
+            formulas: [
+                { name: "Addition & Concession (B1)", rule: "Furthermore / Moreover / In addition  |  Nevertheless / Albeit / Even though", note: "Hindari mengulang 'and' atau 'but' terus-menerus di esai akademik." },
+                { name: "Reason, Result & Purpose (B2–B3)", rule: "Owing to / Consequently / Thus  |  So as to / In order that", note: "Bedakan preposisi (+ Noun: owing to) dengan konjungsi (+ S+V: since/as)." },
+                { name: "Staging, Exemplification & Emphasis (B5–B8)", rule: "Initially / Subsequently / Ultimately  |  Namely / Notably  |  Indeed / Crucially", note: "Membantu penguji mengikuti alur argumen tanpa kebingungan." }
+            ],
+            sections: [
+                {
+                    heading: "8 Kategori Cohesive Devices (Achieve IELTS Unit B1–B8)",
+                    desc: "Gunakan secara natural dan tepat sasaran—penggunaan berlebihan justru menurunkan Band Cohesion:",
+                    points: [
+                        { label: "B1. Addition & Concession", detail: "Penambahan: Furthermore, Moreover, In addition to (+ Noun). Pertentangan: However, Nevertheless, Nonetheless, Conversely, While/Whereas." },
+                        { label: "B2–B3. Reason, Result & Purpose", detail: "Sebab: Since, As, Owing to (+ Noun), Due to (+ Noun). Akibat: Consequently, Therefore, As a result, Hence. Tujuan: In order to (+ V1), So that (+ S + modal + V1)." },
+                        { label: "B4–B8. Attitude, Staging & Emphasis", detail: "Sikap penulis: Arguably, Undoubtedly, Inevitably. Urutan: Initially, Subsequently, Ultimately. Contoh: For instance, Notably, Such as. Penekanan: Indeed, Above all, Crucially." }
+                    ]
+                }
+            ],
+            examples: [
+                { en: "Renewable energy requires high initial investment; nevertheless, it yields substantial long-term savings.", id: "Energi terbarukan membutuhkan investasi awal tinggi; meskipun demikian, ia menghasilkan penghematan jangka panjang yang besar." },
+                { en: "Owing to rapid urbanization, public transport systems must be expanded.", id: "Karena urbanisasi yang pesat, sistem transportasi umum harus diperluas." }
+            ],
+            tips: ["Gunakan 'Firstly, Secondly, Finally' secara bersih (IELTS-Simon) ketimbang frasa kaku berlebihan seperti 'First and foremost in this modern era'."]
+        },
+        {
+            id: 21, code: "IELTS • Collins Reading", title: "IELTS Reading: 12 Tipe Soal & Strategi", category: "IELTS & TOEFL Mastery",
+            summary: "Rangkuman dari e-book Collins Get Ready for IELTS Reading (12 Unit): pemetaan lengkap 12 tipe soal IELTS Reading beserta jebakan True/False/Not Given vs Yes/No/Not Given.",
+            formulas: [
+                { name: "T/F/NG vs Y/N/NG", rule: "FALSE/NO = bertentangan langsung dengan teks  |  NOT GIVEN = tidak ada info / tidak bisa dipastikan", note: "Jangan pernah memakai pengetahuan luar teks untuk menjawab!" },
+                { name: "Matching Headings", rule: "Baca Kalimat 1 & Terakhir paragraf → cari ide utama (bukan sekadar kata yang sama)", note: "Kata yang sama persis di heading dan teks sering kali adalah jebakan detail sempit." }
+            ],
+            sections: [
+                {
+                    heading: "Pemetaan 12 Tipe Soal IELTS Reading (Collins Units 1–12)",
+                    desc: "Setiap tipe soal punya teknik kecepatan berbeda agar selesai dalam 60 menit (40 soal):",
+                    points: [
+                        { label: "Kelompok Berurutan (In-Order)", detail: "True/False/Not Given, Yes/No/Not Given, Sentence Completion, Summary Completion, Multiple Choice, Short-Answer. Jawaban biasanya muncul berurutan dari atas ke bawah teks." },
+                        { label: "Kelompok Acak (Out-of-Order)", detail: "Matching Headings, Matching Information to Paragraphs, Matching Features/Names. Kerjakan setelah kamu memahami peta kasar paragraf (skimming)." },
+                        { label: "Aturan Batas Kata (Word Limit)", detail: "Selalu periksa instruksi seperti 'NO MORE THAN TWO WORDS AND/OR A NUMBER'. Menulis 3 kata otomatis salah meski maknanya benar!" }
+                    ]
+                }
+            ],
+            examples: [
+                { en: "If the passage states 'few residents attended', the statement 'most residents attended' is FALSE.", id: "Jika teks menyatakan 'sedikit warga hadir', maka pernyataan 'sebagian besar warga hadir' adalah FALSE (bertentangan)." },
+                { en: "If the passage never mentions ticket prices, any statement about ticket cost is NOT GIVEN.", id: "Jika teks tidak pernah menyebut harga tiket, pernyataan tentang biaya tiket adalah NOT GIVEN." }
+            ],
+            tips: ["Alokasikan waktu 18–20–22 menit untuk Passage 1, 2, dan 3 karena tingkat kesulitan meningkat bertahap."]
+        },
+        {
+            id: 22, code: "IELTS • Band Descriptors", title: "IELTS Writing Task 1: Academic & GT Letter", category: "IELTS & TOEFL Mastery",
+            summary: "Rangkuman dari e-book Writing Band Descriptors Task 1 & GT Task 1 Samples: syarat mutlak Band 7+ (Overview jelas, pengelompokan data, & register surat General Training).",
+            formulas: [
+                { name: "Academic Task 1 (4 Paragraf)", rule: "1. Paraphrase Soal → 2. Overview (Tren Utama TANPA angka) → 3. Body 1 (Detail Grup A) → 4. Body 2 (Detail Grup B)", note: "Tanpa Overview yang jelas, skor Task Achievement mentok di Band 5!" },
+                { name: "General Training Letter Tone", rule: "Formal (Dear Sir/Madam → Yours faithfully) | Semi-Formal (Dear Mr. Smith → Yours sincerely) | Informal (Hi Alex → Best wishes)", note: "Wajib menjawab ketiga bullet point soal secara seimbang (≥150 kata, 20 menit)." }
+            ],
+            sections: [
+                {
+                    heading: "Kosakata Tren Grafik (Academic) & Register Surat (General Training)",
+                    desc: "Kuasai kata kerja perubahan data dan ketepatan nada surat agar menembus Band 7–8:",
+                    points: [
+                        { label: "Naik & Turun (Academic)", detail: "Naik tajam: surge, soar, rocket, climb sharply. Naik stabil: rise steadily, grow gradually. Turun tajam: plummet, plunge, drop dramatically. Stabil: plateau, remain constant, level off." },
+                        { label: "Struktur Surat General Training", detail: "Paragraf 1: Tujuan menulis ('I am writing to inquire about...'). Paragraf 2–3: Jawab setiap bullet point dengan detail realistis. Penutup: Tindakan yang diharapkan ('I would appreciate your prompt reply')." }
+                    ]
+                }
+            ],
+            examples: [
+                { en: "Overall, renewable energy consumption rose substantially across all four nations between 2010 and 2025.", id: "Secara keseluruhan, konsumsi energi terbarukan meningkat tajam di keempat negara antara 2010 dan 2025." },
+                { en: "I am writing to express my interest in the part-time position advertised on the university board.", id: "Saya menulis untuk menyampaikan minat saya pada posisi paruh waktu yang diiklankan di papan kampus." }
+            ],
+            tips: ["Task 1 hanya berbobot 1/3 dari total Writing—disiplin berhenti di menit ke-20 agar Task 2 (bobot 2/3) maksimal!"]
+        },
+        {
+            id: 23, code: "IELTS • Simon & Liz", title: "IELTS Writing Task 2: Metode Simon & 20 Topik", category: "IELTS & TOEFL Mastery",
+            summary: "Rangkuman dari e-book IELTS-Simon Academic Writing Task 2 & 20 Common Topics by Liz: struktur 4 paragraf jernih, Intro 2 kalimat, dan bank ide 20 topik terpopuler.",
+            formulas: [
+                { name: "Intro 2 Kalimat (Simon Method)", rule: "Kalimat 1: Paraphrase topik soal  +  Kalimat 2: Posisi/jawaban singkat yang tegas", note: "Jangan buang waktu menulis intro panjang; bobot terbesar ada di Body 1 & Body 2!" },
+                { name: "Body Paragraf PEEL", rule: "Point (Ide Utama) → Explain (Alasan) → Example (Contoh Konkret) → Link (Tautan ke Soal)", note: "Minimal 250 kata (ideal 270–290 kata) dalam 40 menit." }
+            ],
+            sections: [
+                {
+                    heading: "20 Topik Paling Sering Muncul (IELTS Liz) & Cara Cepat Cari Ide",
+                    desc: "Siapkan 2 ide inti + 1 contoh nyata untuk kelompok topik berikut:",
+                    points: [
+                        { label: "Kelompok Sosial & Pendidikan", detail: "Education (online vs guru, kurikulum), Family & Children, Health & Diet, Crime & Punishment (penjara vs rehabilitasi), Society (kemiskinan, urbanisasi)." },
+                        { label: "Kelompok Global & Ekonomi", detail: "Environment (polusi, energi hijau), Technology & AI, Work & Business, Transport & Travel, Media & Advertising, Economics & Globalisation." },
+                        { label: "Tips Contoh Spesifik (IELTS-Simon)", detail: "Satu contoh konkret (misalnya larangan merokok di tempat umum atau kursus daring di daerah terpencil) jauh lebih kuat daripada 3 klaim umum tanpa bukti." }
+                    ]
+                }
+            ],
+            examples: [
+                { en: "While computers have become indispensable in modern classrooms, I disagree that they will completely replace human teachers.", id: "Meskipun komputer sangat penting di kelas modern, saya tidak setuju bahwa komputer akan menggantikan guru manusia sepenuhnya." },
+                { en: "Firstly, technology engages learners through interactive simulations; secondly, it allows students to study at their own pace.", id: "Pertama, teknologi melibatkan pelajar lewat simulasi interaktif; kedua, memungkinkan siswa belajar sesuai ritme mereka sendiri." }
+            ],
+            tips: ["Jangan menunggu sampai kesimpulan untuk menyatakan pendapatmu—tulis posisi jelas sejak kalimat kedua di Introduction!"]
+        },
+        {
+            id: 24, code: "IELTS • Band 9 Speaking", title: "IELTS Speaking Band 9 & Essential Idioms", category: "IELTS & TOEFL Mastery",
+            summary: "Rangkuman dari e-book Cambridge IELTS Band 9 Speaking & IELTS Speaking Top Essential Idioms: strategi Part 1–3, kecepatan profesional, serta idiom alami bernilai tinggi.",
+            formulas: [
+                { name: "Part 1 (4–5 mnt) & Part 3 (4–5 mnt)", rule: "Pola PREP: Point (Jawab langsung) → Reason (Alasan) → Example (Contoh) → Point", note: "Jangan menjawab 'Yes/No' pendek; kembangkan menjadi 3–4 kalimat alami." },
+                { name: "Part 2 Cue Card (1 mnt siap, 2 mnt bicara)", rule: "Pola PPF: Past (Latar belakang) → Present (Detail utama) → Future (Harapan/pelajaran)", note: "Gunakan 1 menit persiapan untuk mencatat kata kunci (bukan kalimat penuh)." }
+            ],
+            sections: [
+                {
+                    heading: "Idiom Wajib IELTS Speaking (Top Essential Idioms)",
+                    desc: "Sisipkan 1–2 idiom secara natural (jangan dipaksakan) untuk menaikkan skor Lexical Resource ke Band 7.5–9:",
+                    points: [
+                        { label: "Work & Study Idioms", detail: "face the fact (terima kenyataan), go back to the drawing board (mulai rancangan dari awal), have an eye for (jeli/berbakat dalam), get tied up (sangat sibuk/terjebak jadwal), foot the bill (menanggung biaya)." },
+                        { label: "Time & Effort Idioms", detail: "around the corner (sudah dekat), at the eleventh hour (di detik terakhir), crack of dawn (subuh/sangat pagi), lose track of time (lupa waktu), piece of cake (sangat mudah), icing on the cake (bonus pelengkap yang sempurna)." },
+                        { label: "Emotion Idioms", detail: "on cloud nine / over the moon (sangat bahagia), see things in black and white (melihat secara kaku hitam-putih), spill the beans (membocorkan rahasia)." }
+                    ]
+                }
+            ],
+            examples: [
+                { en: "I was over the moon when I received my scholarship offer, and the extra research grant was the icing on the cake.", id: "Saya sangat bahagia ketika menerima tawaran beasiswa, dan hibah riset tambahan itu menjadi pelengkap sempurna." },
+                { en: "When I get absorbed in reading a fascinating novel, I completely lose track of time.", id: "Saat saya larut membaca novel yang menarik, saya benar-benar lupa waktu." }
+            ],
+            tips: ["Bicara dengan kecepatan profesional (seperti diskusi seminar), jaga kontak mata, dan latih intonasi menggunakan tombol Native US/UK di aplikasi ini."]
+        },
+        {
+            id: 25, code: "TOEFL ITP • Cliffs & Survivors", title: "TOEFL ITP: The 5 Principle & 10-Second Structure", category: "IELTS & TOEFL Mastery",
+            summary: "Rangkuman dari e-book TOEFL Survivors & Cliffs TOEFL Preparation Guide: 5 prinsip inti membedah 40 soal Structure & Written Expression dalam 25 menit (<35 detik/soal).",
+            formulas: [
+                { name: "Prinsip 1–2: Subject-Verb & Clause", rule: "1 Klausa = 1 Subjek + 1 Finite Verb  |  2 Klausa = wajib 1 Connector (who, which, because, although)", note: "90% soal Structure terjawab hanya dengan menghitung jumlah Subjek, Verb, dan Connector!" },
+                { name: "Prinsip 3–5: Parallel, Word Form & Agreement", rule: "A, B, and C (kelas kata sama) | Cek akhiran Noun/Adj/Adv | Cek Singular/Plural verb", note: "Pada Written Expression (garis bawah A–D), curigai dulu Verb, Pronoun, dan Word Form." }
+            ],
+            sections: [
+                {
+                    heading: "Teknik 10 Detik Menjawab Structure TOEFL ITP (TOEFL Survivors)",
+                    desc: "Tidak perlu menerjemahkan semua kata sulit—fokus pada kerangka gramatikal kalimat:",
+                    points: [
+                        { label: "Langkah 1: Coret Prepositional Phrase & Appositive", detail: "Frasa yang diawali in, on, at, of, with, by, along with, atau diapit dua koma BUKAN Subjek utama. Langsung cari Subjek inti dan Verb utamanya." },
+                        { label: "Langkah 2: Cek Double Verb / Missing Verb", detail: "Jika sudah ada Verb utama, kata kerja kedua harus berbentuk Participle (V-ing/V3) atau diawali Connector. Jangan sampai ada dua finite verb tanpa penghubung!" },
+                        { label: "Langkah 3: Cek Pasangan Baku (Paired Conjunctions)", detail: "Both...and | Either...or | Neither...nor | Not only...but also | Between...and | From...to. Jika pasangannya meleset, itulah jawabannya!" }
+                    ]
+                }
+            ],
+            examples: [
+                { en: "The discovery of new exoplanets has revolutionized modern astronomy.", id: "Penemuan eksoplanet baru telah merevolusi astronomi modern. (Subjek inti: 'The discovery' → Singular 'has')" },
+                { en: "Not only did the students complete the project, but they also presented it eloquently.", id: "Para siswa tidak hanya menyelesaikan proyek, tetapi juga mempresentasikannya dengan fasih." }
+            ],
+            tips: ["Gunakan Modul 1–17 Grammar untuk melatih setiap pola jebakan TOEFL ITP secara mendalam."]
+        },
+        {
+            id: 26, code: "TOEFL • Peterson's Reading", title: "TOEFL Reading Mastery: Top 10 Skills", category: "IELTS & TOEFL Mastery",
+            summary: "Rangkuman dari e-book Peterson's Master TOEFL Reading Skills: 10 strategi inti untuk menjawab Main Idea, Supporting Detail, Inference, Reference, dan Negative Factual (EXCEPT).",
+            formulas: [
+                { name: "Main Idea vs Detail", rule: "Main Idea = mencakup seluruh bacaan (tidak terlalu sempit & tidak terlalu luas)", note: "Bacalah kalimat pertama tiap paragraf untuk menyusun peta gagasan utama." },
+                { name: "Negative Factual (NOT / EXCEPT)", rule: "Temukan 3 opsi yang BENAR di teks → 1 opsi yang salah/tidak disebut adalah jawabannya", note: "Berikan waktu ekstra 15 detik karena soal EXCEPT sering membalik logika." }
+            ],
+            sections: [
+                {
+                    heading: "Strategi Kunci Peterson's Master TOEFL Reading",
+                    desc: "Terapkan langkah sistematis ini baik untuk TOEFL ITP maupun TOEFL iBT 2026:",
+                    points: [
+                        { label: "Inference (Kesimpulan Tersirat)", detail: "Jawaban tidak tertulis kata per kata, tetapi merupakan konsekuensi logis langsung dari kalimat di teks. Hindari opsi dengan kata ekstrem ('always', 'never', 'only', 'all')." },
+                        { label: "Vocabulary in Context", detail: "Substitusi setiap opsi jawaban ke dalam kalimat asli teks. Pilih kata yang paling menjaga keutuhan logika konteks, bukan sekadar arti kamus paling umum." },
+                        { label: "Pronoun Reference", detail: "Untuk 'it / they / this / those / which', selalu mundur ke kalimat sebelumnya dan pastikan kecocokan Singular vs Plural." }
+                    ]
+                }
+            ],
+            examples: [
+                { en: "When a passage contrasts two theories using 'conversely', the second theory opposes the first.", id: "Saat teks membandingkan dua teori dengan 'conversely', teori kedua bertolak belakang dengan yang pertama." }
+            ],
+            tips: ["Jika menemui istilah sains asing, tetap tenang—TOEFL selalu mendefinisikan istilah teknis tersebut di dalam teks lewat appositive atau contoh."]
+        },
+        {
+            id: 27, code: "TOEFL iBT 2026 • ETS & Nova", title: "TOEFL iBT 2026: Argument Mapping & New Tasks", category: "IELTS & TOEFL Mastery",
+            summary: "Adaptasi resmi format baru TOEFL iBT 2026 (90 menit, skala 1–6 CEFR, multistage adaptive) dipadukan dengan teknik Argument Mapping & Predictor Thesis (Nova Press).",
+            formulas: [
+                { name: "Writing 2026: Email & Academic Discussion", rule: "Email: Salam sopan + Tujuan + Detail + Aksi | Discussion: Posisi tegas + 2 Alasan + Contoh + Bantahan singkat", note: "Total Writing ~23 menit; fokus kejelasan argumen, kohesi, dan akurasi tata bahasa." },
+                { name: "Speaking 2026 (~8 menit)", rule: "Task 1: Listen & Repeat (tirukan ritme & akurasi) | Task 2: Take an Interview (jawab terstruktur pola PREP)", note: "Format 2026 jauh lebih ringkas dan realistis dibanding format pra-2026." }
+            ],
+            sections: [
+                {
+                    heading: "Strategi Menaklukkan Format Baru TOEFL iBT 2026",
+                    desc: "Berlaku mulai 21 Januari 2026 dengan skala Band 1–6 selaras CEFR (disertai estimasi 0–120 hingga Jan 2028):",
+                    points: [
+                        { label: "Multistage Adaptive Reading & Listening", detail: "Performa di modul awal menentukan tingkat kesulitan modul berikutnya. Pastikan akurasi tinggi pada 10–15 soal pertama agar masuk jalur skor Band 5.0–6.0!" },
+                        { label: "Argument Mapping (Deduction & Predictor Thesis)", detail: "Sebelum menulis Academic Discussion, petakan 1 klaim utama + 2 alasan pendukung dalam 30 detik agar tulisan padat tanpa berputar-putar." },
+                        { label: "Listen & Repeat Mastery", detail: "Jangan menghafal kata satu per satu—tangkap frasa makna (chunking) dan tirukan tekanan kata (word stress) native speaker US." }
+                    ]
+                }
+            ],
+            examples: [
+                { en: "I firmly support mandatory data literacy courses because graduates in every discipline must evaluate empirical evidence.", id: "Saya sangat mendukung mata kuliah literasi data wajib karena lulusan di setiap bidang harus mengevaluasi bukti empiris." }
+            ],
+            tips: ["Latih langsung Academic Discussion, Email, Listen & Repeat, dan Take an Interview di menu AI Tutor aplikasi ini!"]
+        },
+        {
+            id: 28, code: "IELTS & TOEFL • Listening", title: "Listening Mastery: Distractors & Note-Taking", category: "IELTS & TOEFL Mastery",
+            summary: "Panduan praktis menguasai IELTS Listening (40 soal, UK/AU/US) dan TOEFL Listening (Campus Conversations & Academic Lectures): prediksi jawaban, jebakan distractor, dan catatan cepat.",
+            formulas: [
+                { name: "Sinyal Distractor (Jebakan Ubah Pikiran)", rule: "Actually... | Wait, I meant... | Originally... however... | On second thought...", note: "Informasi pertama yang disebut pembicara sering dibatalkan beberapa detik kemudian!" },
+                { name: "Signposting Kuliah Akademik", rule: "Today we'll examine... (Topik) | Crucially... (Inti) | In contrast... (Perbandingan) | To sum up... (Kesimpulan)", note: "Fokus mencatat ide setelah kata penanda (signpost), bukan setiap kata." }
+            ],
+            sections: [
+                {
+                    heading: "3 Langkah Emas Skor Tinggi Listening",
+                    desc: "Terapkan sebelum, saat, dan sesudah audio diputar:",
+                    points: [
+                        { label: "1. Prediksi Sebelum Audio", detail: "Tandai kata kunci di soal dan tebak jenis jawaban yang dibutuhkan (angka, jam, nama tempat, noun singular/plural)." },
+                        { label: "2. Dengarkan Parafrase, Bukan Kata Persis", detail: "Jika soal menulis 'primary obstacle', pembicara di audio mungkin berkata 'the main barrier' atau 'the biggest challenge'." },
+                        { label: "3. Latih Telinga ke Aksen US & UK", detail: "Gunakan tombol cepat US / UK di bilah atas EngMaster Pro untuk membiasakan telinga pada aksen British (IELTS) dan American (TOEFL)." }
+                    ]
+                }
+            ],
+            examples: [
+                { en: "The field trip was originally scheduled for Tuesday, however due to heavy rain it has been moved to Thursday.", id: "Karya wisata awalnya dijadwalkan Selasa, namun karena hujan lebat dipindahkan ke Kamis." }
+            ],
+            tips: ["Langsung uji kemampuanmu di menu Mock Test → Listening Comprehension dengan audio Native US & UK!"]
         }
     ];
 
@@ -3490,6 +3703,114 @@ as a result|Idiom|Idiom & 52M|sebagai akibatnya|consequently, therefore|-
 by chance|Idiom|Idiom & 52M|secara kebetulan|accidentally, randomly|deliberately
 for instance|Idiom|Idiom & 52M|sebagai contoh, misalnya|for example, such as|-
 at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
+abeyance|Noun|Academic Ebook U1–11|penangguhan sementara (IELTS 4000)|suspension, pause, dormancy|continuation, activity
+abide|Verb|Academic Ebook U1–11|mematuhi, bertahan (IELTS 4000)|comply with, endure, tolerate|violate, reject
+abolish|Verb|Academic Ebook U1–11|menghapuskan resmi (IELTS 4000)|eradicate, annul, repeal|establish, institute
+abridge|Verb|Academic Ebook U1–11|meringkas, memendekkan (IELTS 4000)|condense, shorten, curtail|expand, lengthen
+abrogate|Verb|Academic Ebook U1–11|membatalkan hukum resmi (IELTS 4000)|repeal, revoke, annul|enact, ratify
+abrupt|Adjective|Academic Ebook U1–11|tiba-tiba, mendadak (IELTS 4000)|sudden, unexpected, steep|gradual, smooth
+absurd|Adjective|Academic Ebook U1–11|tidak masuk akal (IELTS 4000)|preposterous, ridiculous, illogical|rational, sensible
+abundance|Noun|Academic Ebook U1–11|kelimpahan besar (IELTS 4000)|plenty, profusion, wealth|scarcity, dearth
+accede|Verb|Academic Ebook U1–11|menyetujui permintaan (IELTS 4000)|consent, agree, comply|refuse, oppose
+accrue|Verb|Academic Ebook U1–11|bertambah, terakumulasi (IELTS 4000)|accumulate, collect, grow|dwindle, decrease
+acknowledge|Verb|Academic Ebook U1–11|mengakui, menerima fakta (IELTS 4000)|admit, recognize, concede|deny, ignore
+acquaint|Verb|Academic Ebook U1–11|memperkenalkan, membiasakan (IELTS 4000)|familiarize, inform, apprise|conceal
+adverse|Adjective|Academic Ebook U1–11|merugikan, berlawanan (TOEFL 400)|harmful, unfavourable, negative|beneficial, favourable
+alleviate|Verb|Academic Ebook U1–11|meringankan, meredakan (IELTS/TOEFL)|ease, mitigate, relieve|exacerbate, worsen
+ambivalent|Adjective|Academic Ebook U1–11|bimbang, perasaan ganda (C1–C2)|uncertain, conflicted, mixed|decisive, certain
+ameliorate|Verb|Academic Ebook U1–11|memperbaiki kondisi buruk (C1–C2)|improve, enhance, remedy|worsen, degrade
+agrarian|Adjective|Academic Ebook U1–11|agraris, pertanian (TOEFL 400)|agricultural, rural, farming|urban, industrial
+arid|Adjective|Academic Ebook U1–11|kering kerontang, gersang (TOEFL 400)|dry, parched, barren|fertile, humid
+ascertain|Verb|Academic Ebook U1–11|memastikan kebenaran (TOEFL 400)|verify, determine, confirm|guess, overlook
+astute|Adjective|Academic Ebook U1–11|cerdik, tajam menilai (C1–C2)|shrewd, perceptive, clever|naive, foolish
+augment|Verb|Academic Ebook U1–11|menambah, memperbesar (TOEFL 400)|increase, boost, supplement|diminish, reduce
+auspicious|Adjective|Academic Ebook U1–11|menguntungkan, pertanda baik (C1–C2)|promising, favourable, fortunate|ominous, unfavourable
+austere|Adjective|Academic Ebook U1–11|sederhana ketat, keras (C1–C2)|strict, plain, spartan|luxurious, ornate
+bolster|Verb|Academic Ebook U1–11|memperkuat, menyokong (IELTS/TOEFL)|strengthen, reinforce, support|undermine, weaken
+candid|Adjective|Academic Ebook U1–11|jujur, terus terang (IELTS 4000)|frank, honest, outspoken|evasive, deceitful
+catalyst|Noun|Academic Ebook U1–11|katalisator, pemicu perubahan (TOEFL 400)|spark, stimulus, trigger|deterrent, obstacle
+catastrophic|Adjective|Academic Ebook U1–11|sangat merusak, dahsyat (TOEFL 400)|disastrous, devastating, tragic|beneficial, minor
+chronic|Adjective|Academic Ebook U1–11|kronis, berkepanjangan (IELTS 4000)|persistent, long-term, recurring|acute, temporary
+chronological|Adjective|Academic Ebook U1–11|kronologis sesuai urutan waktu (TOEFL)|sequential, ordered by time|random, disorderly
+clandestine|Adjective|Academic Ebook U1–11|rahasia, sembunyi-sembunyi (C1–C2)|secret, covert, stealthy|open, overt
+coalesce|Verb|Academic Ebook U1–11|menyatu, bergabung (C1–C2)|merge, unite, fuse|separate, disperse
+coerce|Verb|Academic Ebook U1–11|memaksa dengan tekanan (C1–C2)|compel, force, pressure|persuade, allow
+coherent|Adjective|Academic Ebook U1–11|koheren, runtut logis (IELTS/TOEFL)|logical, consistent, clear|incoherent, muddled
+commensurate|Adjective|Academic Ebook U1–11|sebanding, proporsional (C1–C2)|proportionate, equivalent, matching|disproportionate
+compelling|Adjective|Academic Ebook U1–11|sangat meyakinkan (IELTS/TOEFL)|convincing, persuasive, cogent|weak, unconvincing
+comprehensive|Adjective|Academic Ebook U1–11|komprehensif, menyeluruh (IELTS/TOEFL)|thorough, complete, extensive|partial, superficial
+concise|Adjective|Academic Ebook U1–11|ringkas dan padat (IELTS/TOEFL)|brief, succinct, compact|wordy, lengthy
+conducive|Adjective|Academic Ebook U1–11|kondusif, mendukung (+ to)|favourable, helpful, beneficial|harmful, unfavourable
+consensus|Noun|Academic Ebook U1–11|konsensus, kesepakatan umum (IELTS/TOEFL)|agreement, harmony, unanimity|disagreement, conflict
+conspicuous|Adjective|Academic Ebook U1–11|mencolok, mudah terlihat (TOEFL 400)|obvious, prominent, noticeable|obscure, hidden
+contiguous|Adjective|Academic Ebook U1–11|bersebelahan langsung (TOEFL 400)|adjacent, bordering, adjoining|distant, separate
+corroborate|Verb|Academic Ebook U1–11|menguatkan bukti/kesaksian (C1–C2)|confirm, verify, substantiate|contradict, refute
+culminate|Verb|Academic Ebook U1–11|berpuncak, berakhir pada (C1–C2)|peak, conclude, climax|begin, initiate
+curtail|Verb|Academic Ebook U1–11|memangkas, membatasi (C1–C2)|reduce, restrict, cut back|extend, expand
+dearth|Noun|Academic Ebook U1–11|kelangkaan, kekurangan parah (C1–C2)|scarcity, shortage, lack|abundance, surplus
+debilitate|Verb|Academic Ebook U1–11|melemahkan tenaga/sistem (C1–C2)|weaken, exhaust, impair|strengthen, invigorate
+depict|Verb|Academic Ebook U1–11|menggambarkan, melukiskan (IELTS/TOEFL)|portray, illustrate, represent|obscure
+deplete|Verb|Academic Ebook U1–11|menguras habis sumber daya (TOEFL 400)|exhaust, drain, diminish|replenish, conserve
+deteriorate|Verb|Academic Ebook U1–11|memburuk, merosot tajam (IELTS/TOEFL)|worsen, decline, degenerate|improve, recover
+dichotomy|Noun|Academic Ebook U1–11|dikotomi, pemisahan dua kutub (C1–C2)|division, contrast, split|unity, harmony
+diminish|Verb|Academic Ebook U1–11|berkurang, menyusut (IELTS/TOEFL)|decrease, dwindle, lessen|increase, augment
+disparity|Noun|Academic Ebook U1–11|kesenjangan, ketimpangan (IELTS/TOEFL)|inequality, gap, imbalance|equality, parity
+disseminate|Verb|Academic Ebook U1–11|menyebarluaskan informasi (C1–C2)|spread, circulate, broadcast|suppress, conceal
+dwindle|Verb|Academic Ebook U1–11|menyusut perlahan (IELTS/TOEFL)|shrink, decline, diminish|grow, surge
+eclectic|Adjective|Academic Ebook U1–11|eklektik, beragam sumber (C1–C2)|diverse, varied, wide-ranging|narrow, uniform
+efficacy|Noun|Academic Ebook U1–11|kemanjuran, efektivitas (C1–C2)|effectiveness, potency, value|ineffectiveness
+elucidate|Verb|Academic Ebook U1–11|menjelaskan dengan terang (C1–C2)|clarify, explain, illuminate|confuse, obscure
+emulate|Verb|Academic Ebook U1–11|meniru untuk menyamai (C1–C2)|imitate, mirror, follow|neglect, oppose
+endeavour|Noun|Academic Ebook U1–11|upaya sungguh-sungguh (IELTS/TOEFL)|effort, attempt, enterprise|inaction
+ephemeral|Adjective|Academic Ebook U1–11|sementara, berumur pendek (C1–C2)|fleeting, brief, temporary|permanent, perpetual
+eradicate|Verb|Academic Ebook U1–11|memberantas hingga tuntas (IELTS/TOEFL)|eliminate, abolish, wipe out|preserve, foster
+exacerbate|Verb|Academic Ebook U1–11|memperparah masalah (IELTS/TOEFL)|worsen, aggravate, intensify|alleviate, mitigate
+exemplary|Adjective|Academic Ebook U1–11|patut dicontoh, teladan (C1–C2)|model, ideal, outstanding|flawed, poor
+expedite|Verb|Academic Ebook U1–11|mempercepat proses (IELTS/TOEFL)|accelerate, hasten, speed up|delay, defer
+extrapolate|Verb|Academic Ebook U1–11|memperkirakan dari pola data (C1–C2)|infer, deduce, project|guess blindly
+foster|Verb|Academic Ebook U1–11|menumbuhkan, mendorong (IELTS/TOEFL)|encourage, promote, cultivate|hinder, suppress
+imminent|Adjective|Academic Ebook U1–11|segera terjadi, di depan mata (C1–C2)|impending, approaching, near|distant, remote
+impartial|Adjective|Academic Ebook U1–11|tidak memihak, adil (IELTS/TOEFL)|neutral, objective, unbiased|biased, partisan
+indispensable|Adjective|Academic Ebook U1–11|sangat mutlak diperlukan (IELTS/TOEFL)|essential, vital, crucial|optional, expendable
+inevitable|Adjective|Academic Ebook U1–11|tak terhindarkan, pasti terjadi (IELTS/TOEFL)|unavoidable, certain, inescapable|avoidable, uncertain
+juxtapose|Verb|Academic Ebook U1–11|menjajarkan untuk perbandingan (C1–C2)|compare, place side by side|separate
+lucid|Adjective|Academic Ebook U1–11|jernih, sangat mudah dipahami (C1–C2)|clear, coherent, intelligible|vague, obscure
+meticulous|Adjective|Academic Ebook U1–11|sangat teliti dan cermat (C1–C2)|thorough, painstaking, precise|careless, sloppy
+mitigate|Verb|Academic Ebook U1–11|mengurangi dampak buruk (IELTS/TOEFL)|alleviate, lessen, moderate|exacerbate, intensify
+nuance|Noun|Academic Ebook U1–11|nuansa, perbedaan halus (C1–C2)|subtlety, shade, distinction|obviousness
+paradigm|Noun|Academic Ebook U1–11|paradigma, kerangka berpikir (C1–C2)|model, framework, pattern|-
+plausible|Adjective|Academic Ebook U1–11|masuk akal, dapat dipercaya (IELTS/TOEFL)|credible, believable, reasonable|implausible, absurd
+plummet|Verb|Academic Ebook U1–11|anjlok tajam (IELTS Task 1)|plunge, drop sharply, tumble|soar, surge
+prevalent|Adjective|Academic Ebook U1–11|lazim, tersebar luas (IELTS/TOEFL)|widespread, common, ubiquitous|rare, scarce
+proliferate|Verb|Academic Ebook U1–11|berkembang biak/menyebar cepat (C1–C2)|multiply, expand, surge|dwindle, decline
+resilient|Adjective|Academic Ebook U1–11|tangguh, cepat pulih (IELTS/TOEFL)|tough, adaptable, hardy|fragile, vulnerable
+scrutinize|Verb|Academic Ebook U1–11|memeriksa sangat teliti (C1–C2)|inspect, examine closely, audit|skim, ignore
+soar|Verb|Academic Ebook U1–11|melonjak sangat tinggi (IELTS Task 1)|surge, skyrocket, climb rapidly|plummet, drop
+stagnant|Adjective|Academic Ebook U1–11|stagnan, tidak berkembang (IELTS/TOEFL)|static, sluggish, motionless|dynamic, thriving
+stringent|Adjective|Academic Ebook U1–11|ketat sekali (aturan/standar) (C1–C2)|strict, rigorous, rigid|lenient, lax
+substantiate|Verb|Academic Ebook U1–11|membuktikan dengan fakta (C1–C2)|verify, corroborate, prove|refute, disprove
+tenacious|Adjective|Academic Ebook U1–11|gigih, pantang menyerah (C1–C2)|persistent, determined, resolute|yielding, weak
+terrestrial|Adjective|Academic Ebook U1–11|darat, berkaitan dengan bumi (TOEFL 400)|earthly, land-based|aquatic, celestial
+ubiquitous|Adjective|Academic Ebook U1–11|ada di mana-mana (IELTS/TOEFL C1)|omnipresent, pervasive, universal|rare, scarce
+unprecedented|Adjective|Academic Ebook U1–11|belum pernah terjadi sebelumnya (IELTS/TOEFL)|unmatched, extraordinary, novel|common, familiar
+viable|Adjective|Academic Ebook U1–11|layak jalan, dapat bertahan (IELTS/TOEFL)|feasible, practical, workable|unfeasible, impractical
+volatile|Adjective|Academic Ebook U1–11|mudah berubah, tidak stabil (IELTS/TOEFL)|unstable, unpredictable, erratic|stable, steady
+zenith|Noun|Academic Ebook U1–11|titik puncak tertinggi (TOEFL 400)|peak, summit, apex|nadir, bottom
+face the fact|Idiom|Idiom & 52M|menerima kenyataan apa adanya (IELTS Speaking)|accept reality, confront truth|deny reality
+go back to the drawing board|Idiom|Idiom & 52M|memulai rencana dari nol lagi (IELTS Speaking)|start over, redesign|-
+head the team|Idiom|Idiom & 52M|memimpin tim (IELTS Speaking)|lead a group, be in charge|-
+get tied up|Idiom|Idiom & 52M|terjebak kesibukan/jadwal padat (IELTS Speaking)|be busy, get stuck|-
+foot the bill|Idiom|Idiom & 52M|menanggung biaya pembayaran (IELTS Speaking)|pay for, cover expenses|-
+have an eye for|Idiom|Idiom & 52M|jeli / berbakat menilai sesuatu (IELTS Speaking)|be perceptive, spot quality|-
+around the corner|Idiom|Idiom & 52M|sudah sangat dekat waktunya (IELTS Speaking)|coming soon, imminent|far away
+crack of dawn|Idiom|Idiom & 52M|sangat pagi / waktu fajar (IELTS Speaking)|very early morning, daybreak|midnight
+at the eleventh hour|Idiom|Idiom & 52M|pada detik-detik terakhir (IELTS Speaking)|at the last minute|ahead of time
+lose track of time|Idiom|Idiom & 52M|lupa waktu karena terlalu asyik (IELTS Speaking)|forget the time|-
+piece of cake|Idiom|Idiom & 52M|sangat mudah dilakukan (IELTS Speaking)|very easy, effortless|very difficult
+icing on the cake|Idiom|Idiom & 52M|bonus pelengkap yang sempurna (IELTS Speaking)|extra benefit, crowning touch|-
+on cloud nine|Idiom|Idiom & 52M|sangat bahagia sekali (IELTS Speaking)|overjoyed, ecstatic|miserable
+over the moon|Idiom|Idiom & 52M|sangat gembira/berbunga-bunga (IELTS Speaking)|thrilled, delighted|disappointed
+spill the beans|Idiom|Idiom & 52M|membocorkan rahasia (IELTS Speaking)|reveal a secret, disclose|keep a secret
 `.trim().split('\n').filter(Boolean);
 
     // Pembangkit Word Family otomatis berdasarkan aturan morfologi Bahasa Inggris (untuk kata ekstensi)
@@ -3613,7 +3934,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
 
         // 2. Masukkan kosakata ekstensi hingga tepat 2.000 kata unik
         RAW_EXTENDED_VOCAB.forEach(line => {
-            if (list.length >= 2000) return;
+            // Muat seluruh kosakata unik secara menyeluruh tanpa pemotongan
             const [word, pos, cat, meaning, synRaw, antRaw] = line.split('|');
             const key = (word || '').trim().toLowerCase();
             if (!key || seen.has(key)) return;
@@ -4430,34 +4751,34 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         5: 'Tingkat Lanjut', 6: 'Tingkat Lanjut', 7: 'Fundamental', 8: 'Penting Ujian',
         9: 'Fundamental', 10: 'Tingkat Lanjut', 11: 'Penting Ujian', 12: 'Penting Ujian',
         13: 'Penting Ujian', 14: 'Fundamental', 15: 'Penting Ujian', 16: 'Tingkat Lanjut',
-        17: 'Penting Ujian', 18: 'Penting Ujian', 19: 'Tambahan'
+        17: 'Penting Ujian', 18: 'Penting Ujian', 19: 'Tambahan',
+        20: 'Penting Ujian', 21: 'Penting Ujian', 22: 'Penting Ujian', 23: 'Penting Ujian',
+        24: 'Penting Ujian', 25: 'Fundamental', 26: 'Tingkat Lanjut', 27: 'Penting Ujian', 28: 'Fundamental'
     };
 
     const DRIVE_ROOT_URL = 'https://drive.google.com/drive/folders/1ZRhGnh7c22H49AekzAEk0YV2M-gExXNK';
     const DRIVE_EBOOK_LIBRARY = [
-        // IELTS
-        { title: 'Achieve IELTS Grammar & Vocabulary', exam: 'IELTS', filter: 'Fundamental', version: 'Valid • Core Grammar', url: 'https://drive.google.com/file/d/1fY2mWgx9oogZ8qynnDKPiuxqmRPyAE4n/view', note: 'Dilengkapi Diagnostic Grammar Test, 35+ unit grammar & kosakata tematik.' },
-        { title: 'Collins Get Ready for IELTS Reading', exam: 'IELTS', filter: 'Fundamental', version: 'Valid • A2+ ke B2', url: 'https://drive.google.com/file/d/1WVP5eca3KNhSmybaR5t8Hcrr-7o9jW6x/view', note: '12 unit bertahap untuk menguasai T/F/NG, Matching Headings & Summary.' },
-        { title: 'IELTS Writing Task 1 Band Descriptors (Public)', exam: 'IELTS', filter: 'Penting Ujian', version: 'Resmi • Band 0–9', url: 'https://drive.google.com/file/d/1XnKf08pbLgp-mqIBQIUA5KvaqNn1WZkA/view', note: 'Rubrik penilaian resmi: Task Achievement, Cohesion, Lexical & Grammar.' },
-        { title: 'IELTS-Simon Academic Writing Task 2', exam: 'IELTS', filter: 'Penting Ujian', version: 'Valid • Band 9 Method', url: 'https://drive.google.com/file/d/1WCXVh19pRx8bqOWQVBYknf_AWDysxIrC/view', note: 'Struktur esai 4 paragraf jernih & cara cepat mengembangkan ide.' },
-        { title: 'Cambridge IELTS Band 9 Speaking Strategies', exam: 'IELTS', filter: 'Penting Ujian', version: 'Valid • Part 1–3', url: 'https://drive.google.com/file/d/1i_96vc33tW6_OHLrMKJtT9B20FY6aQeB/view', note: 'Strategi Part 1, 2, 3 beserta transkrip jawaban standar Band 9.' },
-        { title: 'IELTS General Training Task 1 Letter Samples', exam: 'IELTS', filter: 'Penting Ujian', version: 'Valid • General Training', url: 'https://drive.google.com/file/d/1wX7AnHAGZbGCDWnbeEVESLBJDWGS_hXj/view', note: 'Kumpulan contoh surat formal, semi-formal, dan informal untuk GT.' },
-        { title: 'IELTS 4000 Academic Word List', exam: 'IELTS', filter: 'Tingkat Lanjut', version: 'Valid • Band 7.5–9.0', url: 'https://drive.google.com/file/d/1aaEZeaPrFZYHgBmdG7ZbXSkQg6yo5cxr/view', note: 'Daftar 4.000 kosakata akademik tingkat lanjut beserta definisi.' },
-        { title: '32 IELTS Essay Samples Band 9', exam: 'IELTS', filter: 'Tingkat Lanjut', version: 'Valid • Model Esai', url: 'https://drive.google.com/file/d/13KksyEvuJo8A4cMbYyTBRhQhHpZWviJT/view', note: 'Referensi gaya bahasa & argumentasi akademis untuk target Band 8+.' },
-        { title: 'IELTS Tips & Trik (Ibham Veza)', exam: 'IELTS', filter: 'Tambahan', version: 'Suplemen • Bank Ide', url: 'https://drive.google.com/file/d/1_KlqyE2JiYmfhLEv4b7Vjuck_-Wa3FRA/view', note: '57 teknik menulis akademis, bank ide writing, dan persiapan mental.' },
-        { title: 'Cambridge IELTS 8 — Practice Test 1', exam: 'IELTS', filter: 'Tambahan', version: 'Latihan Klasik', url: 'https://drive.google.com/file/d/1aDA71tset1hflHSAUg5K-UzFKHYrcNuM/view', note: 'Soal latihan lengkap Listening & Reading bergaya Cambridge.' },
-        { title: 'Makkar IELTS Speaking Guesswork (May–Aug 2017)', exam: 'IELTS', filter: 'Kedaluwarsa / Format Lama', version: 'Arsip 2017', url: 'https://drive.google.com/file/d/1-jcCNvh_GQegEf_1atczaDFfJxWNkqhB/view', note: 'Arsip prediksi 2017: gunakan hanya untuk latihan ide, bukan prediksi terbaru.' },
+        { title: 'Achieve IELTS Grammar & Vocabulary', exam: 'IELTS', filter: 'Fundamental', version: 'Valid • Core Grammar', modId: 20, url: 'https://drive.google.com/file/d/1fY2mWgx9oogZ8qynnDKPiuxqmRPyAE4n/view', note: 'Diagnostic Grammar Test, 35 unit grammar, 8 unit Linking Words (B1–B8) & 23 topik kosakata.', summaryPoints: ['B1–B8 Linking Words: bedakan Addition (furthermore), Concession (nevertheless), Reason/Result (owing to/consequently), dan Emphasis (crucially).', 'Diagnostic Test: uji dulu kelemahan Present/Past/Perfect, Passive, Conditionals, dan Relative Clauses sebelum belajar acak.', '23 Topik Kosakata Inti: Education, Environment, Energy, IT, Health, Media, Research, dan Tourism.'] },
+        { title: 'Collins Get Ready for IELTS Reading', exam: 'IELTS', filter: 'Fundamental', version: 'Valid • A2+ ke B2', modId: 21, url: 'https://drive.google.com/file/d/1WVP5eca3KNhSmybaR5t8Hcrr-7o9jW6x/view', note: '12 unit bertahap menguasai seluruh 12 tipe soal IELTS Reading.', summaryPoints: ['Memetakan 12 tipe soal: Multiple Choice, Short-Answer, Table/Flowchart, Diagram, Summary, Matching Headings, T/F/NG, dan Y/N/NG.', 'Tebak makna kata asing dari konteks kalimat sekitar—kamus tidak boleh dipakai saat ujian.', 'Patuhi batas jumlah kata (Word Limit) pada setiap soal isian agar tidak kehilangan poin.'] },
+        { title: 'IELTS Writing Task 1 Band Descriptors (Public)', exam: 'IELTS', filter: 'Penting Ujian', version: 'Resmi • Band 0–9', modId: 22, url: 'https://drive.google.com/file/d/1XnKf08pbLgp-mqIBQIUA5KvaqNn1WZkA/view', note: 'Rubrik penilaian resmi penguji IELTS untuk Task Achievement, Cohesion, Lexical & Grammar.', summaryPoints: ['Band 7+ Academic WAJIB memiliki Overview yang merangkum tren utama/perbedaan besar tanpa angka detail.', 'Band 7+ General Training WAJIB menjaga konsistensi nada surat (Formal/Semi/Informal) dan menjawab semua bullet point.', 'Keempat kriteria (Task Achievement, Coherence & Cohesion, Lexical Resource, Grammar) masing-masing berbobot 25%.'] },
+        { title: 'IELTS-Simon Academic Writing Task 2', exam: 'IELTS', filter: 'Penting Ujian', version: 'Valid • Band 9 Method', modId: 23, url: 'https://drive.google.com/file/d/1WCXVh19pRx8bqOWQVBYknf_AWDysxIrC/view', note: 'Struktur esai 4 paragraf jernih & cara cepat mengembangkan ide standar Band 9.', summaryPoints: ['Introduction cukup 2 kalimat: (1) Paraphrase topik soal, (2) Nyatakan posisi/jawaban singkat sejak awal.', 'Gunakan penanda simpel seperti "Firstly, Secondly, Finally" lalu fokuskan energi pada kualitas ide, kolokasi, dan contoh nyata.', 'Satu contoh konkret yang dijelaskan tuntas jauh lebih kuat daripada banyak klaim abstrak.'] },
+        { title: 'Cambridge IELTS Band 9 Speaking Strategies', exam: 'IELTS', filter: 'Penting Ujian', version: 'Valid • Part 1–3', modId: 24, url: 'https://drive.google.com/file/d/1i_96vc33tW6_OHLrMKJtT9B20FY6aQeB/view', note: 'Strategi Part 1, 2, 3 beserta transkrip jawaban standar Band 9.', summaryPoints: ['Bicara dengan kecepatan profesional (seperti diskusi seminar), bukan terlalu cepat sampai artikulasi kabur.', 'Part 1: beri jawaban penuh 3–4 kalimat; Part 2: buat catatan kata kunci 1 menit lalu bicara 2 menit penuh; Part 3: bahas isu umum secara analitis.', 'Bangun kesan ramah sejak awal ("Very nice to meet you"), jaga kontak mata, dan jangan terpaku pada catatan penguji.'] },
+        { title: 'IELTS Speaking Top Essential Idioms', exam: 'IELTS', filter: 'Penting Ujian', version: 'Valid • Lexical Band 8+', modId: 24, url: 'https://drive.google.com/file/d/1R0soCygXXIQcvZuWhbiMdHT4si0Dw5aj/view', note: 'Kumpulan idiom paling natural untuk Workplace, Time, Food & Emotions.', summaryPoints: ['Workplace: face the fact, go back to the drawing board, head the team, get tied up, foot the bill, have an eye for.', 'Time: around the corner, crack of dawn, at the eleventh hour, lose track of time, kill time.', 'Emotions & Everyday: on cloud nine, over the moon, piece of cake, icing on the cake, spill the beans.'] },
+        { title: 'IELTS General Training Task 1 Letter Samples', exam: 'IELTS', filter: 'Penting Ujian', version: 'Valid • General Training', modId: 22, url: 'https://drive.google.com/file/d/1wX7AnHAGZbGCDWnbeEVESLBJDWGS_hXj/view', note: 'Contoh surat lamaran, permintaan maaf, ulasan, dan surat teman untuk GT Task 1.', summaryPoints: ['Buka surat formal dengan tujuan jelas ("I am writing to express my interest..." / "I am writing in regard to...").', 'Pisahkan setiap bullet point ke dalam paragraf tersendiri agar alur kohesi langsung terlihat jelas.', 'Sesuaikan penutup: "Sincerely," untuk formal/semi-formal dan "Take care / Best wishes," untuk teman.'] },
+        { title: '20 Common Essay Topics for IELTS Task 2 (Liz)', exam: 'IELTS', filter: 'Penting Ujian', version: 'Valid • Bank Ide', modId: 23, url: 'https://drive.google.com/file/d/1TJZHPNckeiaBuiC1JBuPZWBaDb5JLtb8/view', note: 'Peta 20 topik esai paling sering keluar beserta subtopiknya.', summaryPoints: ['20 tema inti: Education, Environment, Technology, Health, Work, Economics, Crime, Society, Transport, Media, Family, Food, Art, Language, Sport, Travel.', 'Siapkan kosakata tematik & 2 sudut pandang (Pro vs Kontra) untuk tiap tema agar tidak kehabisan ide saat ujian.'] },
+        { title: 'IELTS 4000 Academic Word List', exam: 'IELTS', filter: 'Tingkat Lanjut', version: 'Valid • Band 7.5–9.0', modId: 20, url: 'https://drive.google.com/file/d/1aaEZeaPrFZYHgBmdG7ZbXSkQg6yo5cxr/view', note: 'Daftar 4.000 kosakata akademik A–Z beserta definisi (kata-kata intinya sudah masuk Vocabulary Bank!).', summaryPoints: ['Fokus pada kata kerja & kata sifat presisi tingkat C1–C2: abeyance, abolish, abridge, accede, accrue, alleviate, bolster, corroborate, curtail, mitigate.', 'Pelajari kosakata bersama sinonim & konteksnya agar bisa langsung dipakai untuk parafrase soal Reading & Writing.'] },
+        { title: '32 IELTS Essay Samples Band 9', exam: 'IELTS', filter: 'Tingkat Lanjut', version: 'Valid • Model Esai', modId: 23, url: 'https://drive.google.com/file/d/13KksyEvuJo8A4cMbYyTBRhQhHpZWviJT/view', note: 'Referensi gaya bahasa & argumentasi akademis untuk target Band 8+.', summaryPoints: ['Menunjukkan cara membuka esai dengan konteks global lalu menyempitkan ke tesis yang tajam.', 'Contoh nyata penggunaan kalimat kompleks (While..., Although..., To stop such...) tanpa kesalahan grammar.'] },
+        { title: 'IELTS Tips & Trik (Ibham Veza)', exam: 'IELTS', filter: 'Tambahan', version: 'Suplemen • 57 Teknik', modId: 23, url: 'https://drive.google.com/file/d/1_KlqyE2JiYmfhLEv4b7Vjuck_-Wa3FRA/view', note: '57 teknik menulis akademis, bank ide writing, dan persiapan psikologis ujian.', summaryPoints: ['Menekankan kesiapan psikologis agar tidak panik saat bertemu topik bacaan asing.', 'Menyertakan kata kunci penanda yang biasa dicari penguji pada sesi Writing dan Speaking.'] },
+        { title: 'Cambridge IELTS 8 — Practice Test 1', exam: 'IELTS', filter: 'Tambahan', version: 'Latihan Klasik', modId: 28, url: 'https://drive.google.com/file/d/1aDA71tset1hflHSAUg5K-UzFKHYrcNuM/view', note: 'Soal latihan lengkap Listening & Reading bergaya Cambridge.', summaryPoints: ['Listening Section 1–4: Form Booking, Museum Tour, Field Trip Proposal, dan Geography Lecture.', 'Reading Passage 1 ("A Chronicle of Timekeeping"): sangat bagus untuk melatih Matching Information & Summary.'] },
+        { title: 'Makkar IELTS Speaking Guesswork (2017)', exam: 'IELTS', filter: 'Kedaluwarsa / Format Lama', version: 'Arsip 2017', modId: 24, url: 'https://drive.google.com/file/d/1-jcCNvh_GQegEf_1atczaDFfJxWNkqhB/view', note: 'Arsip prediksi Cue Card 2017 — gunakan hanya untuk latihan ide, bukan prediksi soal terbaru.', summaryPoints: ['Bukan prediksi soal 2026! Gunakan hanya sebagai bank pertanyaan tambahan untuk melatih kelancaran bicara 2 menit.'] },
         // TOEFL
-        { title: 'Magoosh TOEFL Vocabulary PDF', exam: 'TOEFL', filter: 'Fundamental', version: 'Valid • iBT 2026 & ITP', url: 'https://drive.google.com/file/d/1p5raHSopoGJ0KrQwCjqQT2ZOAJCM7eri/view', note: 'Kosakata inti TOEFL berlevel Easy–Hard lengkap dengan contoh kalimat.' },
-        { title: 'E-Book TOEFL Survivors (The 5 Principle)', exam: 'TOEFL', filter: 'Fundamental', version: 'Valid • TOEFL ITP', url: 'https://drive.google.com/file/d/1daTQGRAvofZSKgCyi3GakLY_6-uL6sbw/view', note: 'Fondasi Structure 10 detik, Listening, dan Reading untuk TOEFL ITP.' },
-        { title: 'McGraw-Hill 400 Must-Have Words for TOEFL', exam: 'TOEFL', filter: 'Penting Ujian', version: 'Valid • iBT 2026 & ITP', url: 'https://drive.google.com/file/d/1R_gWwUtkOWcVvy9qOPSyRpEP9YL-ngBi/view', note: '400 kosakata paling sering muncul di teks & percakapan TOEFL.' },
-        { title: 'Cliffs TOEFL Preparation Guide', exam: 'TOEFL', filter: 'Penting Ujian', version: 'Valid • TOEFL ITP', url: 'https://drive.google.com/file/d/1aL2KeShg6OqRjyUJQD1OmRtGYdiq7K_R/view', note: 'Review grammar intensif Structure & Written Expression + 6 full tests.' },
-        { title: 'Peterson’s Master TOEFL Reading Skills', exam: 'TOEFL', filter: 'Tingkat Lanjut', version: 'Valid • Reading C1', url: 'https://drive.google.com/file/d/1Cw6jmAVJlT5RR96hP-sbu6HVCjOedr1o/view', note: 'Strategi Main Idea, Inference, dan teks akademik tingkat lanjut.' },
-        { title: 'Nova Speaking & Writing Strategies TOEFL iBT (2009)', exam: 'TOEFL', filter: 'Kedaluwarsa / Format Lama', version: 'Pra-2026 • Cek Format!', url: 'https://drive.google.com/file/d/1X83x_WddvqGoM6ZFrgpmbut0pLeGY5U2/view', note: 'Bagus untuk logika argumen, tetapi format Speaking/Writing iBT telah berubah pada Jan 2026.' },
-        { title: 'Longman Complete Course TOEFL CBT/PBT (2001)', exam: 'TOEFL', filter: 'Kedaluwarsa / Format Lama', version: 'Format 2001 • Hanya ITP', url: 'https://drive.google.com/file/d/1HVvdBcKO6P6xZOPXKgH46UTJxRFUhh6C/view', note: 'Format lama: hanya relevan untuk latihan Structure TOEFL ITP, bukan TOEFL iBT 2026.' },
-        // Grammar & Folders
-        { title: 'Folder Utama Google Drive (Semua E-Book)', exam: 'Umum', filter: 'Tambahan', version: 'Koleksi Lengkap', url: DRIVE_ROOT_URL, note: 'Akses langsung folder Google Drive berisi Learn IELTS, Learn TOEFL & English Grammar.' },
-        { title: 'Folder Khusus: ENGLISH GRAMMAR', exam: 'Umum', filter: 'Fundamental', version: 'Koleksi Grammar', url: 'https://drive.google.com/drive/folders/0B5xGMWweB7_ddVJ1d1pyNHdRR0E', note: 'Kumpulan buku tata bahasa Inggris dari level dasar hingga mahir.' }
+        { title: 'Magoosh TOEFL Vocabulary PDF', exam: 'TOEFL', filter: 'Fundamental', version: 'Valid • iBT 2026 & ITP', modId: 26, url: 'https://drive.google.com/file/d/1p5raHSopoGJ0KrQwCjqQT2ZOAJCM7eri/view', note: 'Kosakata inti TOEFL berlevel Easy–Common–Hard lengkap dengan contoh kalimat.', summaryPoints: ['Seluruh kata inti (access, accurate, achieve, acquire, adequate, adjust, affect, alter, analyze, apparent, assess, assume, attribute) sudah terintegrasi di Vocabulary Bank aplikasi.', 'Pelajari perbedaan makna ketika satu kata berubah fungsi (mis. approach sebagai Verb vs Noun).'] },
+        { title: 'E-Book TOEFL Survivors (The 5 Principle)', exam: 'TOEFL', filter: 'Fundamental', version: 'Valid • TOEFL ITP', modId: 25, url: 'https://drive.google.com/file/d/1daTQGRAvofZSKgCyi3GakLY_6-uL6sbw/view', note: 'Fondasi The 5 Principle Grammar, teknik Structure 10 detik, Listening & Reading ITP.', summaryPoints: ['The 5 Principle: kuasai pola dasar kalimat (Subject-Verb, Clause, Parallelism, Word Form, Agreement) tanpa menghafal terlalu banyak teori rumit.', 'Teknik Structure 10 detik: kenali pola struktural bahkan ketika tidak tahu arti kosakata ilmiah di soal.'] },
+        { title: 'McGraw-Hill 400 Must-Have Words for TOEFL', exam: 'TOEFL', filter: 'Penting Ujian', version: 'Valid • iBT 2026 & ITP', modId: 26, url: 'https://drive.google.com/file/d/1R_gWwUtkOWcVvy9qOPSyRpEP9YL-ngBi/view', note: '400 kosakata paling sering muncul di teks sains, alam, sejarah & sosial TOEFL.', summaryPoints: ['Dikelompokkan per tema kuliah (Nature, Disaster, Evolution, Society, Innovation) untuk memudahkan asosiasi memori.', 'Kata-kata kuncinya (agrarian, arid, catastrophic, deplete, terrestrial, zenith, bolster) sudah masuk di Vocabulary Bank & Bank Soal!'] },
+        { title: 'Cliffs TOEFL Preparation Guide', exam: 'TOEFL', filter: 'Penting Ujian', version: 'Valid • TOEFL ITP', modId: 25, url: 'https://drive.google.com/file/d/1aL2KeShg6OqRjyUJQD1OmRtGYdiq7K_R/view', note: 'Review grammar intensif Structure & Written Expression + 6 full tests.', summaryPoints: ['Sangat kuat untuk mendeteksi kesalahan halus Written Expression: Concordance, Subjunctive, Causative, Inversion, dan Pronoun Reference.', 'Cocok dipadukan dengan 19 Modul Grammar TBI di aplikasi ini untuk target skor ITP 550–600+.'] },
+        { title: 'Peterson’s Master TOEFL Reading Skills', exam: 'TOEFL', filter: 'Tingkat Lanjut', version: 'Valid • Reading C1', modId: 26, url: 'https://drive.google.com/file/d/1Cw6jmAVJlT5RR96hP-sbu6HVCjOedr1o/view', note: 'Top 10 Reading Strategies, Main Idea, Inference & Contemporary Passages.', summaryPoints: ['Membedah cara cepat memisahkan Main Idea dari Supporting Details dan mengenali hubungan antar-gagasan.', 'Melatih soal Inference serta bacaan sejarah dan artikel kontemporer yang kini makin banyak di TOEFL iBT 2026.'] },
+        { title: 'Nova Speaking & Writing Strategies TOEFL iBT (2009)', exam: 'TOEFL', filter: 'Kedaluwarsa / Format Lama', version: 'Pra-2026 • Adaptasi!', modId: 27, url: 'https://drive.google.com/file/d/1X83x_WddvqGoM6ZFrgpmbut0pLeGY5U2/view', note: 'Teknik Argument Mapping & Predictor Thesis tetap berguna, namun format Speaking/Writing iBT telah berubah pada Jan 2026.', summaryPoints: ['Yang masih sangat relevan: Argument Mapping, Deduction vs Induction, dan Predictor Thesis untuk kohesi argumen.', 'Yang sudah kedaluwarsa: format Independent Essay 30 menit & Speaking lama — ikuti format baru TOEFL iBT 2026 di Modul 27!'] },
+        { title: 'Longman Complete Course TOEFL CBT/PBT (2001)', exam: 'TOEFL', filter: 'Kedaluwarsa / Format Lama', version: 'Format 2001 • Hanya ITP', modId: 25, url: 'https://drive.google.com/file/d/1HVvdBcKO6P6xZOPXKgH46UTJxRFUhh6C/view', note: 'Format CBT/PBT 2001 — hanya relevan untuk latihan Structure TOEFL ITP, bukan TOEFL iBT 2026.', summaryPoints: ['Jangan gunakan panduan durasi dan skornya untuk TOEFL iBT 2026; manfaatkan hanya soal latihan Structure & Reading untuk persiapan TOEFL ITP.'] }
     ];
 
     const STRATEGY_COMPARISONS = [
@@ -4553,6 +4874,388 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     LISTENING_QUESTIONS.forEach(lq => {
         if (!QUESTIONS.some(q => q.id === lq.id)) QUESTIONS.push(lq);
     });
+
+    // =========================================================================
+    // 6E. BANK SOAL RIBUAN (2.400+ SOAL TERVALIDASI: CURATED + PARAMETRIC ENGINE)
+    // =========================================================================
+    const EXTRA_CURATED_EXAM_QUESTIONS = [
+        // IELTS & TOEFL Mastery Curated Questions
+        { id: 601, cat: 'Grammar', subType: 'IELTS Cohesion', examGroup: 'IELTS', level: 'Menengah (B2)', moduleId: 20, q: "_______ rapid urbanization, city governments must expand public transport networks.", options: ["Owing to", "Although", "Whereas", "Nevertheless"], ans: 0, exp: "'Rapid urbanization' adalah Noun Phrase, sehingga membutuhkan preposisi sebab 'Owing to' (Achieve IELTS Unit B2).", ref: "Modul 20 • Achieve IELTS" },
+        { id: 602, cat: 'Grammar', subType: 'IELTS Cohesion', examGroup: 'IELTS', level: 'Lanjut (C1–C2)', moduleId: 20, q: "Solar installation requires high initial capital; _______, it delivers substantial long-term savings.", options: ["nevertheless", "despite", "owing to", "in order to"], ans: 0, exp: "'Nevertheless' (meskipun demikian) adalah conjunctive adverb yang tepat setelah titik koma untuk menyatakan kontras.", ref: "Modul 20 • Achieve IELTS" },
+        { id: 603, cat: 'Reading', subType: 'IELTS T/F/NG', examGroup: 'IELTS', level: 'Menengah (B2)', moduleId: 21, q: "Passage: 'The dinosaur museum closes at 5 PM on Mondays and is closed on Sundays.' Statement: 'Visitors can enter the museum at 6 PM on Monday.'", options: ["FALSE", "TRUE", "NOT GIVEN", "PARTIALLY TRUE"], ans: 0, exp: "Pernyataan bertentangan langsung dengan teks ('closes at 5 PM'), sehingga jawabannya FALSE (Collins Reading IELTS).", ref: "Modul 21 • Collins Reading" },
+        { id: 604, cat: 'Reading', subType: 'IELTS T/F/NG', examGroup: 'IELTS', level: 'Menengah (B2)', moduleId: 21, q: "Passage: 'Vertical farms use up to 90% less water than conventional agriculture.' Statement: 'Vertical farms produce tastier vegetables than traditional farms.'", options: ["NOT GIVEN", "TRUE", "FALSE", "CONTRADICTED"], ans: 0, exp: "Teks tidak pernah membahas rasa sayuran (tastier), sehingga tidak dapat dipastikan → NOT GIVEN.", ref: "Modul 21 • Collins Reading" },
+        { id: 605, cat: 'Writing', subType: 'IELTS Task 1 Academic', examGroup: 'IELTS', level: 'Menengah (B2)', moduleId: 22, q: "Which sentence best serves as an IELTS Academic Writing Task 1 Overview?", options: ["Overall, renewable energy consumption rose substantially across all four nations between 2010 and 2025.", "In 2010, Germany stood at exactly 18.2% while Japan was 9.4%.", "In conclusion, I strongly believe governments should subsidize solar power.", "This essay will discuss the advantages and disadvantages of wind turbines."], ans: 0, exp: "Overview Band 7+ merangkum tren utama secara keseluruhan tanpa mencantumkan angka detail dan tanpa opini pribadi.", ref: "Modul 22 • Band Descriptors" },
+        { id: 606, cat: 'Writing', subType: 'IELTS Task 1 GT Letter', examGroup: 'IELTS', level: 'Dasar (A2–B1)', moduleId: 22, q: "If a formal IELTS General Training letter begins with 'Dear Sir or Madam,', which sign-off is strictly appropriate?", options: ["Yours faithfully,", "Yours sincerely,", "Best wishes,", "See you soon,"], ans: 0, exp: "Aturan baku surat formal Inggris: jika tidak tahu nama penerima ('Dear Sir/Madam'), tutup dengan 'Yours faithfully,'.", ref: "Modul 22 • GT Task 1 Samples" },
+        { id: 607, cat: 'Writing', subType: 'IELTS Task 2 Simon', examGroup: 'IELTS', level: 'Lanjut (C1–C2)', moduleId: 23, q: "According to the IELTS-Simon method, what are the ONLY two sentences needed in a strong Task 2 Introduction?", options: ["Paraphrase the topic + Give a clear, direct answer/position", "A historical background + Three rhetorical questions", "A famous quote + Five statistics from memory", "A summary of every example + A concluding recommendation"], ans: 0, exp: "Metode Simon: buat Intro ringkas (2 kalimat: paraphrase + posisi tegas) agar waktu fokus mengembangkan Body 1 & Body 2.", ref: "Modul 23 • IELTS-Simon" },
+        { id: 608, cat: 'Academic', subType: 'IELTS Speaking Idiom', examGroup: 'IELTS', level: 'Menengah (B2)', moduleId: 24, q: "IELTS Speaking Idiom: 'After our first prototype failed, the engineering team had to _______.'", options: ["go back to the drawing board", "foot the bill", "spill the beans", "paint the town red"], ans: 0, exp: "'Go back to the drawing board' berarti mengulang perencanaan dari awal karena rencana sebelumnya gagal.", ref: "Modul 24 • Essential Idioms" },
+        { id: 609, cat: 'Academic', subType: 'IELTS Speaking Idiom', examGroup: 'IELTS', level: 'Menengah (B2)', moduleId: 24, q: "IELTS Speaking Idiom: 'She submitted her scholarship application _______, just ten minutes before the portal closed.'", options: ["at the eleventh hour", "at the crack of dawn", "on cloud nine", "a mile a minute"], ans: 0, exp: "'At the eleventh hour' berarti pada detik-detik terakhir sebelum tenggat waktu.", ref: "Modul 24 • Essential Idioms" },
+        { id: 610, cat: 'Grammar', subType: 'TOEFL ITP Structure', examGroup: 'TOEFL', level: 'Menengah (B2)', moduleId: 25, q: "The discovery of distant exoplanets, along with advanced space telescopes, _______ revolutionized modern astronomy.", options: ["has", "have", "are", "were"], ans: 0, exp: "The 5 Principle (TOEFL Survivors): abaikan sisipan 'along with...', subjek intinya singular ('The discovery') → 'has'.", ref: "Modul 25 • TOEFL Survivors" },
+        { id: 611, cat: 'Grammar', subType: 'TOEFL ITP Structure', examGroup: 'TOEFL', level: 'Lanjut (C1–C2)', moduleId: 25, q: "Not only _______ the laboratory safety standards, but the new protocol also reduces chemical waste.", options: ["does it improve", "it improves", "improves it", "it does improve"], ans: 0, exp: "Diawali 'Not only' → wajib inversi (Aux + Subjek + V1): 'does it improve' (Cliffs TOEFL).", ref: "Modul 25 • Cliffs TOEFL" },
+        { id: 612, cat: 'Grammar', subType: 'TOEFL ITP Written Exp.', examGroup: 'TOEFL', level: 'Menengah (B2)', moduleId: 25, q: "Identify the error: 'Neither the manager nor the employees was informed about the sudden schedule change.'", options: ["was → were", "Neither → Either", "informed → informing", "sudden → suddenly"], ans: 0, exp: "Pada 'Neither A nor B', verb mengikuti subjek terdekat ('the employees' = plural) → wajib 'were'.", ref: "Modul 25 & Bab 11 TBI" },
+        { id: 613, cat: 'Reading', subType: 'TOEFL iBT 2026 Format', examGroup: 'TOEFL', level: 'Menengah (B2)', moduleId: 27, q: "In the updated TOEFL iBT 2026 format (effective January 2026), which score scale directly aligns with CEFR levels?", options: ["Band 1–6 scale (in 0.5 increments)", "310–677 institutional scale", "0–990 scale", "A–F letter grade only"], ans: 0, exp: "Mulai 21 Jan 2026, ETS melaporkan skor TOEFL iBT pada skala Band 1–6 (kelipatan 0,5) selaras CEFR, disertai estimasi 0–120 selama masa transisi.", ref: "Modul 27 • ETS TOEFL 2026" },
+        { id: 614, cat: 'Writing', subType: 'TOEFL iBT 2026 Writing', examGroup: 'TOEFL', level: 'Lanjut (C1–C2)', moduleId: 27, q: "Which sentence uses the strongest Predictor Thesis for a TOEFL iBT Academic Discussion?", options: ["Mandatory data literacy is vital because it sharpens critical analysis and prevents costly professional errors.", "There are many things to say about data literacy in universities today.", "Data literacy is a good subject for students.", "In this post, I will write about data literacy and why people talk about it."], ans: 0, exp: "Predictor Thesis (Nova Press) langsung memetakan posisi + 2 alasan kunci dalam satu kalimat padat.", ref: "Modul 27 • Nova & ETS 2026" },
+        { id: 615, cat: 'Grammar', subType: 'TOEFL ITP Structure', examGroup: 'TOEFL', level: 'Dasar (A2–B1)', moduleId: 25, q: "_______ in 1949, the university has trained thousands of international researchers.", options: ["Founded", "Founding", "Was founded", "It was founded"], ans: 0, exp: "Past Participle (V3) bermakna pasif ('Didirikan pada 1949') untuk meringkas klausa tanpa membuat double verb.", ref: "Modul 25 & Bab 16 TBI" },
+        { id: 616, cat: 'Academic', subType: 'IELTS Task 1 Trend', examGroup: 'IELTS', level: 'Lanjut (C1–C2)', moduleId: 22, q: "After peaking at 75% in 2018, coal consumption _______ sharply to just 28% by 2024.", options: ["plummeted", "soared", "bolstered", "accrued"], ans: 0, exp: "'Plummet' berarti turun/anjlok secara drastis — sangat presisi untuk IELTS Academic Writing Task 1.", ref: "Modul 22 • Academic Task 1" }
+    ];
+
+    function buildExpandedQuestionBank() {
+        EXTRA_CURATED_EXAM_QUESTIONS.forEach(q => {
+            if (!QUESTIONS.some(x => x.id === q.id)) QUESTIONS.push(q);
+        });
+
+        // Tag existing curated questions with examGroup & level if missing
+        QUESTIONS.forEach(q => {
+            if (!q.examGroup) q.examGroup = q.cat === 'Academic' ? 'IELTS & TOEFL' : (q.cat === 'Grammar' ? 'TOEFL' : 'IELTS & TOEFL');
+            if (!q.level) q.level = 'Menengah (B2)';
+        });
+
+        // Deterministic PRNG agar ribuan soal konsisten & ID stabil untuk Mistake Bank
+        const allVocab = BASE_VOCAB;
+        const byPos = {};
+        allVocab.forEach(v => {
+            const p = (v.pos || 'Noun').trim();
+            if (!byPos[p]) byPos[p] = [];
+            byPos[p].push(v);
+        });
+
+        function pickDistractors(targetWord, pos, count, seed, field = 'word') {
+            const pool = (byPos[pos] && byPos[pos].length >= 8) ? byPos[pos] : allVocab;
+            const picked = [];
+            const used = new Set([String(targetWord).toLowerCase()]);
+            let step = (seed * 7 + 13) % pool.length;
+            let tries = 0;
+            while (picked.length < count && tries < pool.length * 2) {
+                const cand = pool[step % pool.length];
+                const val = field === 'meaning' ? cand.meaning.split(',')[0].trim() : cand.word;
+                const low = val.toLowerCase();
+                if (val && !used.has(low) && val.length > 1) {
+                    used.add(low);
+                    picked.push(val);
+                }
+                step += 17;
+                tries++;
+            }
+            return picked;
+        }
+
+        function arrangeOptions(correct, distractors, seed) {
+            const arr = [correct, ...distractors.slice(0, 3)];
+            // Deterministic rotation so answer isn't always A
+            const shift = seed % 4;
+            const rotated = arr.map((_, i) => arr[(i + shift) % arr.length]);
+            const ansIdx = rotated.indexOf(correct);
+            return { options: rotated, ans: ansIdx };
+        }
+
+        let nextId = 10000;
+
+        allVocab.forEach((v, idx) => {
+            const pos = (v.pos || 'Noun').trim();
+            const eg = v.examGroup || 'TOEFL & IELTS';
+            const lv = v.level || 'Menengah (B2)';
+
+            // 1. Vocabulary Meaning & Context Question (for ALL ~2,200 words -> cap balanced ~700 high-value)
+            if (idx % 3 === 0 || v.unit.startsWith('Academic')) {
+                const correctMean = v.meaning.split(',')[0].trim();
+                const dist = pickDistractors(correctMean, pos, 3, idx + 11, 'meaning');
+                if (dist.length === 3) {
+                    const { options, ans } = arrangeOptions(correctMean, dist, idx + 3);
+                    QUESTIONS.push({
+                        id: nextId++,
+                        cat: 'Academic',
+                        subType: 'Vocabulary Meaning',
+                        examGroup: eg,
+                        level: lv,
+                        unit: v.unit,
+                        moduleId: 18,
+                        q: `Apa arti paling tepat dari kosakata "${v.word}" (${pos})?`,
+                        options,
+                        ans,
+                        exp: `"${v.word}" (${pos}) berarti "${v.meaning}". Contoh: "${v.example}"`,
+                        ref: `${v.unit} • ${lv}`
+                    });
+                }
+            }
+
+            // 2. Synonym Mastery Question (IELTS & TOEFL Reading Paraphrase)
+            if (v.syn && v.syn.length > 0 && idx % 2 === 0) {
+                const correctSyn = v.syn[0].trim();
+                const dist = pickDistractors(correctSyn, pos, 3, idx + 29, 'word');
+                if (dist.length === 3 && !dist.some(d => d.toLowerCase() === v.word.toLowerCase())) {
+                    const { options, ans } = arrangeOptions(correctSyn, dist, idx + 5);
+                    QUESTIONS.push({
+                        id: nextId++,
+                        cat: 'Academic',
+                        subType: 'Synonym & Paraphrase',
+                        examGroup: eg,
+                        level: lv,
+                        unit: v.unit,
+                        moduleId: 26,
+                        q: `Which word is closest in meaning (synonym) to "${v.word}"?`,
+                        options,
+                        ans,
+                        exp: `Sinonim dari "${v.word}" (${v.meaning}) adalah "${correctSyn}".${v.syn.length > 1 ? ' Sinonim lain: ' + v.syn.slice(1).join(', ') + '.' : ''}`,
+                        ref: `Paraphrase ${eg} • ${lv}`
+                    });
+                }
+            }
+
+            // 3. Antonym Mastery Question
+            if (v.ant && v.ant.length > 0 && idx % 3 === 1) {
+                const correctAnt = v.ant[0].trim();
+                const dist = pickDistractors(correctAnt, pos, 3, idx + 43, 'word');
+                if (dist.length === 3 && !dist.some(d => d.toLowerCase() === v.word.toLowerCase())) {
+                    const { options, ans } = arrangeOptions(correctAnt, dist, idx + 7);
+                    QUESTIONS.push({
+                        id: nextId++,
+                        cat: 'Academic',
+                        subType: 'Antonym & Contrast',
+                        examGroup: eg,
+                        level: lv,
+                        unit: v.unit,
+                        moduleId: 21,
+                        q: `Which word is OPPOSITE in meaning (antonym) to "${v.word}"?`,
+                        options,
+                        ans,
+                        exp: `Antonim dari "${v.word}" (${v.meaning}) adalah "${correctAnt}".`,
+                        ref: `Contrast ${eg} • ${lv}`
+                    });
+                }
+            }
+
+            // 4. Cloze Sentence in Context (Gap-Fill)
+            if (v.example && new RegExp('\\b' + v.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(v.example) && idx % 4 === 0) {
+                const blanked = v.example.replace(new RegExp('\\b' + v.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i'), '_______');
+                const dist = pickDistractors(v.word, pos, 3, idx + 61, 'word');
+                if (dist.length === 3) {
+                    const { options, ans } = arrangeOptions(v.word, dist, idx + 1);
+                    QUESTIONS.push({
+                        id: nextId++,
+                        cat: 'Academic',
+                        subType: 'Fill in the Gaps',
+                        examGroup: eg,
+                        level: lv,
+                        unit: v.unit,
+                        moduleId: 18,
+                        q: `Complete the sentence with the most accurate word: "${blanked}"`,
+                        options,
+                        ans,
+                        exp: `Kata yang tepat adalah "${v.word}" (${v.meaning}). Konteks: ${v.ctx || 'Akademik & Umum'}.`,
+                        ref: `Context Cloze • ${lv}`
+                    });
+                }
+            }
+
+            // 5. Verb Form Conjugation (V2 / V3 — TOEFL Structure & Grammar)
+            if (v.vf && v.vf.v1 && v.vf.v3 && v.vf.v1 !== v.vf.v3 && idx % 2 === 0) {
+                const isIrreg = !!IRREGULAR_VERBS[v.vf.v1.split(' ')[0].toLowerCase()];
+                if (isIrreg || idx % 6 === 0) {
+                    const targetV3 = v.vf.v3;
+                    const fake1 = v.vf.v1 + 'ed';
+                    const fake2 = v.vf.ving;
+                    const fake3 = v.vf.v1 + 's';
+                    const rawD = [fake1, fake2, fake3].filter(x => x.toLowerCase() !== targetV3.toLowerCase());
+                    if (rawD.length === 3) {
+                        const { options, ans } = arrangeOptions(targetV3, rawD, idx + 2);
+                        QUESTIONS.push({
+                            id: nextId++,
+                            cat: 'Grammar',
+                            subType: 'Verb Forms (V1–V3)',
+                            examGroup: eg,
+                            level: lv,
+                            moduleId: 4,
+                            q: `What is the correct Past Participle (V3) form of the verb "${v.vf.v1}"?`,
+                            options,
+                            ans,
+                            exp: `Konjugasi lengkap "${v.vf.v1}": V1 = ${v.vf.v1}, V2 = ${v.vf.v2}, V3 = ${v.vf.v3}, V-ing = ${v.vf.ving}.`,
+                            ref: `Verb Forms • ${lv}`
+                        });
+                    }
+                }
+            }
+        });
+    }
+
+    const READING_PASSAGE_3 = "Urban areas frequently experience temperatures three to five degrees Celsius higher than surrounding rural regions, a phenomenon known as the Urban Heat Island (UHI) effect. Concrete roads and dark rooftops absorb solar radiation throughout the day and release it slowly at night. To mitigate this problem, cities such as Singapore and Rotterdam have invested heavily in green roofs—rooftops covered with vegetation. Empirical measurements demonstrate that green roofs not only lower building cooling expenses by up to 25 percent but also absorb stormwater runoff, reducing flash flood risks during intense rainfall.";
+    const READING_PASSAGE_4 = "Behavioral economists have long investigated why even experienced professionals make poorer choices late in the day. Known as decision fatigue, this psychological state occurs when the cumulative burden of making hundreds of small decisions depletes mental energy. In a widely cited study of parole boards, judges granted favorable rulings far more frequently early in the morning or immediately after a meal break than right before lunch. Consequently, researchers recommend scheduling high-stakes analytical tasks during peak cognitive hours and simplifying routine daily choices.";
+
+    const MORE_CURATED_QUESTIONS = [
+        // +6 Listening Questions (Total 12)
+        {
+            id: 507, cat: 'Listening', subType: 'IELTS Listening • Section 2 (UK)', accent: 'en-GB', examGroup: 'IELTS', level: 'Dasar (A2–B1)', moduleId: 28,
+            audioTitle: 'City Sports Centre Tour (British Native)',
+            audioScript: "Welcome to Riverside Sports Centre. Our indoor swimming pool opens at six in the morning on weekdays and seven on weekends. Members do not need to book the gym in advance, but tennis courts must be reserved at least twenty-four hours ahead through our mobile app.",
+            q: "Which facility requires a reservation at least 24 hours in advance?",
+            options: ["The tennis courts", "The indoor swimming pool", "The main gym", "The weekend fitness class"],
+            ans: 0, exp: "Pembicara menegaskan: 'tennis courts must be reserved at least twenty-four hours ahead through our mobile app.'", ref: "IELTS Listening • Section 2"
+        },
+        {
+            id: 508, cat: 'Listening', subType: 'IELTS Listening • Section 3 (UK)', accent: 'en-GB', examGroup: 'IELTS', level: 'Menengah (B2)', moduleId: 28,
+            audioTitle: 'Dissertation Feedback (British Native)',
+            audioScript: "Your literature review is thorough, Daniel, and your statistical tables are very clear. However, your methodology chapter is slightly vague about how you selected the forty survey participants. Before Friday, please add a short paragraph explaining your random sampling criteria.",
+            q: "What revision does the tutor ask Daniel to make before Friday?",
+            options: ["Explain his random sampling criteria in the methodology chapter", "Rewrite the entire literature review from scratch", "Remove the statistical tables from his dissertation", "Increase the survey sample from forty to eighty participants"],
+            ans: 0, exp: "Tutor memuji literature review & tabel, namun meminta penambahan penjelasan kriteria random sampling di bab metodologi.", ref: "IELTS Listening • Section 3"
+        },
+        {
+            id: 509, cat: 'Listening', subType: 'TOEFL iBT 2026 • Campus Service (US)', accent: 'en-US', examGroup: 'TOEFL', level: 'Dasar (A2–B1)', moduleId: 28,
+            audioTitle: 'IT Help Desk Assistance (American Native)',
+            audioScript: "Hi, my university email stopped syncing on my laptop this morning. Oh, we updated our campus security policy overnight! Everyone needs to enable two-factor authentication through the student portal before email access resumes. It only takes about two minutes.",
+            q: "Why did the student's university email stop syncing?",
+            options: ["A new security policy requires enabling two-factor authentication", "The student's laptop battery damaged the email software", "The university permanently closed student email accounts", "The campus Wi-Fi network is shut down for maintenance"],
+            ans: 0, exp: "Petugas IT menjelaskan bahwa kebijakan keamanan baru mewajibkan aktivasi two-factor authentication di portal mahasiswa.", ref: "TOEFL iBT 2026 • Listening"
+        },
+        {
+            id: 510, cat: 'Listening', subType: 'TOEFL iBT 2026 • Marine Biology (US)', accent: 'en-US', examGroup: 'TOEFL', level: 'Lanjut (C1–C2)', moduleId: 28,
+            audioTitle: 'Coral Reef Acoustics (American Native)',
+            audioScript: "Scientists used to assume that young reef fish found healthy coral reefs purely by smell. Recent underwater acoustic studies, however, reveal that thriving reefs emit a rich chorus of snapping shrimp and fish calls. Playing recordings of healthy reef sounds near degraded reefs actually attracts twice as many juvenile fish back to help restore the ecosystem.",
+            q: "What recent discovery did marine biologists make about degraded coral reefs?",
+            options: ["Playing healthy reef sounds attracts significantly more juvenile fish", "Young fish rely exclusively on water temperature to navigate", "Snapping shrimp only live in completely silent waters", "Underwater recordings drive fish away from coral habitats"],
+            ans: 0, exp: "Penelitian akustik menunjukkan pemutaran rekaman suara terumbu karang sehat menarik dua kali lipat ikan muda untuk memulihkan ekosistem.", ref: "TOEFL iBT 2026 • Lecture"
+        },
+        {
+            id: 511, cat: 'Listening', subType: 'TOEFL ITP • Short Dialogue (US)', accent: 'en-US', examGroup: 'TOEFL', level: 'Menengah (B2)', moduleId: 28,
+            audioTitle: 'Library Study Group (American Native)',
+            audioScript: "Are we still meeting at the coffee shop to review economics tonight? Actually, it gets way too noisy there after six. Let's reserve a quiet study room on the third floor of the library instead.",
+            q: "Where do the speakers decide to study tonight?",
+            options: ["In a quiet study room on the third floor of the library", "At the coffee shop after six o'clock", "In the economics lecture hall", "At the student dormitory"],
+            ans: 0, exp: "Sinyal distractor 'Actually...' membatalkan rencana coffee shop dan memindahkannya ke ruang belajar lantai 3 perpustakaan.", ref: "TOEFL ITP • Part A"
+        },
+        {
+            id: 512, cat: 'Listening', subType: 'IELTS Listening • Section 4 (UK)', accent: 'en-GB', examGroup: 'IELTS', level: 'Lanjut (C1–C2)', moduleId: 28,
+            audioTitle: 'History of Paper Currency (British Native)',
+            audioScript: "Although metal coins dominated ancient trade for centuries, carrying heavy bronze coins across long distances proved impractical for merchants. During the Tang Dynasty in China, traders began depositing coins with trusted agents in exchange for written receipts—an innovation known as 'flying cash' that laid the foundation for modern banknotes.",
+            q: "Why did merchants during the Tang Dynasty start using 'flying cash'?",
+            options: ["Transporting heavy metal coins over long distances was impractical", "Metal coins had been banned by international treaty", "Paper receipts were worth more gold than bronze coins", "Banks refused to accept bronze coins in local markets"],
+            ans: 0, exp: "Alasan utamanya adalah membawa koin logam berat untuk jarak jauh sangat tidak praktis bagi pedagang.", ref: "IELTS Listening • Section 4"
+        },
+
+        // +6 Reading Comprehension Questions (Passages 3 & 4 — Total 13)
+        {
+            id: 305, cat: 'Reading', subType: 'IELTS Academic • Cause & Effect', examGroup: 'IELTS', level: 'Menengah (B2)', moduleId: 21,
+            passageTitle: 'Passage 3: Urban Heat Islands & Green Roofs', passage: READING_PASSAGE_3,
+            q: "According to the passage, what primarily causes the Urban Heat Island effect?",
+            options: ["Concrete surfaces and dark roofs absorb solar heat and release it slowly at night", "Green roofs trap excessive moisture inside city buildings", "Rural areas produce more artificial cooling than cities", "Heavy rainfall increases daytime urban temperatures"],
+            ans: 0, exp: "Kalimat kedua menyatakan jalan beton dan atap gelap menyerap radiasi matahari siang hari dan melepaskannya perlahan di malam hari.", ref: "IELTS Reading • Passage 3"
+        },
+        {
+            id: 306, cat: 'Reading', subType: 'IELTS T/F/NG', examGroup: 'IELTS', level: 'Menengah (B2)', moduleId: 21,
+            passageTitle: 'Passage 3: Urban Heat Islands & Green Roofs', passage: READING_PASSAGE_3,
+            q: "Statement: 'Green roofs help both reduce building cooling costs and lower flash flood risks.'",
+            options: ["TRUE", "FALSE", "NOT GIVEN", "IMPOSSIBLE TO DETERMINE"],
+            ans: 0, exp: "Kalimat terakhir menyebutkan secara eksplisit kedua manfaat tersebut: menurunkan biaya pendinginan hingga 25% dan menyerap limpasan air hujan.", ref: "IELTS Reading • T/F/NG"
+        },
+        {
+            id: 307, cat: 'Reading', subType: 'Vocabulary in Context', examGroup: 'IELTS & TOEFL', level: 'Lanjut (C1–C2)', moduleId: 26,
+            passageTitle: 'Passage 3: Urban Heat Islands & Green Roofs', passage: READING_PASSAGE_3,
+            q: "The word 'mitigate' in the third sentence is closest in meaning to...",
+            options: ["alleviate", "exacerbate", "ignore", "accelerate"],
+            ans: 0, exp: "'Mitigate this problem' berarti mengurangi/meringankan dampak buruk masalah tersebut (sinonim: alleviate, lessen).", ref: "Vocab in Context • Passage 3"
+        },
+        {
+            id: 308, cat: 'Reading', subType: 'TOEFL iBT 2026 • Main Idea', examGroup: 'TOEFL', level: 'Menengah (B2)', moduleId: 26,
+            passageTitle: 'Passage 4: Behavioral Economics & Decision Fatigue', passage: READING_PASSAGE_4,
+            q: "What is the main focus of Passage 4?",
+            options: ["How accumulated decision-making drains mental energy and affects judgment quality", "Why judges should abolish parole board hearings", "How eating lunch eliminates all psychological biases", "Why routine daily habits are more difficult than analytical work"],
+            ans: 0, exp: "Seluruh paragraf menjelaskan konsep decision fatigue—bagaimana tumpukan keputusan menguras energi mental dan menurunkan kualitas penilaian.", ref: "TOEFL Reading • Main Idea"
+        },
+        {
+            id: 309, cat: 'Reading', subType: 'TOEFL iBT 2026 • Inference', examGroup: 'TOEFL', level: 'Lanjut (C1–C2)', moduleId: 26,
+            passageTitle: 'Passage 4: Behavioral Economics & Decision Fatigue', passage: READING_PASSAGE_4,
+            q: "What can be inferred about a judge's decision-making right before a lunch break?",
+            options: ["Mental exhaustion makes the judge less likely to grant a favorable ruling", "The judge is more energetic and lenient right before lunch", "The judge reviews fewer cases in the morning than in the afternoon", "Meal breaks have no measurable effect on judicial rulings"],
+            ans: 0, exp: "Karena keputusan yang menguntungkan jauh lebih sering diberikan pagi hari atau tepat setelah istirahat makan, tersirat bahwa kelelahan mental sebelum makan siang menurunkan peluang tersebut.", ref: "TOEFL Reading • Inference"
+        },
+        {
+            id: 310, cat: 'Reading', subType: 'Vocabulary in Context', examGroup: 'TOEFL', level: 'Lanjut (C1–C2)', moduleId: 26,
+            passageTitle: 'Passage 4: Behavioral Economics & Decision Fatigue', passage: READING_PASSAGE_4,
+            q: "The word 'depletes' in the second sentence is closest in meaning to...",
+            options: ["exhausts", "replenishes", "stabilizes", "elevates"],
+            ans: 0, exp: "'Depletes mental energy' berarti menguras/menghabiskan energi mental (sinonim: exhausts, drains).", ref: "Vocab in Context • Passage 4"
+        },
+
+        // +6 Writing & Cohesion Questions (Total 14)
+        {
+            id: 405, cat: 'Writing', subType: 'IELTS Task 1 Vocabulary', examGroup: 'IELTS', level: 'Menengah (B2)', moduleId: 22,
+            q: "Which phrase accurately describes a graph line that rises rapidly and then stays flat?",
+            options: ["It surged sharply before plateauing.", "It plummeted steadily and then fluctuated wildly.", "It declined marginally before tumbling.", "It remained stagnant and then collapsed."],
+            ans: 0, exp: "'Surged sharply' = naik tajam; 'plateauing' = mendatar/stabil di level tersebut (IELTS Academic Task 1).", ref: "Modul 22 • Task 1 Trends"
+        },
+        {
+            id: 406, cat: 'Writing', subType: 'IELTS Task 2 Cohesion', examGroup: 'IELTS', level: 'Menengah (B2)', moduleId: 20,
+            q: "Choose the most effective academic transition: 'Public libraries face declining budgets; _______, they remain vital community hubs.'",
+            options: ["nevertheless", "therefore", "consequently", "moreover"],
+            ans: 0, exp: "Kedua klausa menyatakan kontras (anggaran turun vs tetap vital), sehingga kata hubung yang tepat adalah 'nevertheless'.", ref: "Modul 20 • Cohesion"
+        },
+        {
+            id: 407, cat: 'Writing', subType: 'TOEFL iBT 2026 Email', examGroup: 'TOEFL', level: 'Dasar (A2–B1)', moduleId: 27,
+            q: "Which opening sentence is most polite and effective for a TOEFL iBT 2026 email to a professor?",
+            options: ["I am writing to request a brief meeting regarding my research proposal.", "Hey prof, I need to talk to you right now about my paper.", "You must meet me tomorrow because I have a question.", "This email is about the proposal thing I told you before."],
+            ans: 0, exp: "Register formal-sopan ('I am writing to request...') langsung menyampaikan tujuan dengan jelas dan profesional.", ref: "Modul 27 • TOEFL Email"
+        },
+        {
+            id: 408, cat: 'Writing', subType: 'Formal Academic Register', examGroup: 'IELTS & TOEFL', level: 'Lanjut (C1–C2)', moduleId: 23,
+            q: "Which revision best upgrades the informal sentence 'A lot of people think climate change is a very big problem'?",
+            options: ["A substantial number of citizens regard climate change as a critical global challenge.", "Tons of folks say climate change is super bad.", "Many people think climate change is really, really huge.", "Everybody knows climate change isn't small at all."],
+            ans: 0, exp: "Mengganti 'a lot of' → 'a substantial number of' dan 'very big problem' → 'critical global challenge' langsung menaikkan Lexical Resource.", ref: "Modul 23 • Academic Register"
+        },
+        {
+            id: 409, cat: 'Writing', subType: 'Sentence Variety', examGroup: 'IELTS & TOEFL', level: 'Lanjut (C1–C2)', moduleId: 16,
+            q: "Which sentence demonstrates Band 8 Grammatical Range using a non-defining relative clause?",
+            options: ["Solar technology, which has become far more affordable over the past decade, now powers millions of homes.", "Solar technology is cheap. It powers many homes now.", "Solar technology that is cheap, it powers millions of homes.", "Because solar technology is cheap, so it powers many homes."],
+            ans: 0, exp: "Non-defining relative clause (', which ... ,') menambah variasi kalimat kompleks secara akurat tanpa kesalahan double conjunction.", ref: "Bab 12 & Modul 23"
+        },
+        {
+            id: 410, cat: 'Writing', subType: 'Conciseness & Clarity', examGroup: 'TOEFL', level: 'Menengah (B2)', moduleId: 25,
+            q: "Which sentence is free from wordiness and redundancy?",
+            options: ["The committee postponed the annual meeting until next month.", "The committee postponed and delayed the annual yearly meeting until next month.", "In my personal opinion, I think that the committee postponed it.", "The reason why they postponed it is because of the weather."],
+            ans: 0, exp: "Hindari pengulangan makna ganda seperti 'annual yearly', 'personal opinion I think', atau 'the reason why ... is because'.", ref: "Modul 25 • Conciseness"
+        }
+    ];
+    MORE_CURATED_QUESTIONS.forEach(q => {
+        if (!QUESTIONS.some(x => x.id === q.id)) QUESTIONS.push(q);
+    });
+
+    const SCORE_CONVERSION_TABLE = [
+        { ielts: '9.0', ibt2026: '6.0', ibt120: '118–120', itp: '660–677', cefr: 'C2 (Mastery)' },
+        { ielts: '8.5', ibt2026: '5.5–6.0', ibt120: '115–117', itp: '640–659', cefr: 'C2 (Mastery)' },
+        { ielts: '8.0', ibt2026: '5.5', ibt120: '110–114', itp: '620–639', cefr: 'C1+ (Advanced)' },
+        { ielts: '7.5', ibt2026: '5.0', ibt120: '102–109', itp: '600–619', cefr: 'C1 (Advanced)' },
+        { ielts: '7.0', ibt2026: '4.5–5.0', ibt120: '94–101', itp: '570–599', cefr: 'C1 (Advanced)' },
+        { ielts: '6.5', ibt2026: '4.0–4.5', ibt120: '79–93', itp: '543–569', cefr: 'B2+ (Upper-Int.)' },
+        { ielts: '6.0', ibt2026: '3.5–4.0', ibt120: '60–78', itp: '500–542', cefr: 'B2 (Intermediate)' },
+        { ielts: '5.5', ibt2026: '3.0', ibt120: '46–59', itp: '460–499', cefr: 'B1+ (Threshold)' },
+        { ielts: '5.0', ibt2026: '2.5', ibt120: '35–45', itp: '420–459', cefr: 'B1 (Pre-Int.)' },
+        { ielts: '4.5', ibt2026: '2.0', ibt120: '32–34', itp: '380–419', cefr: 'A2–B1 (Basic)' }
+    ];
+    let selectedScoreConvIdx = 4; // default IELTS 7.0
+
+    function renderScoreConverterWidget() {
+        const row = SCORE_CONVERSION_TABLE[selectedScoreConvIdx] || SCORE_CONVERSION_TABLE[4];
+        return `
+            <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900"><i class="fa-solid fa-scale-balanced text-brand-600 mr-1.5"></i> Konverter Skor Resmi: IELTS ↔ TOEFL iBT 2026 ↔ ITP ↔ CEFR</h3>
+                        <p class="text-[11px] text-slate-500">Geser atau pilih target Band IELTS untuk melihat kesetaraan skor di semua format ujian.</p>
+                    </div>
+                    <select onchange="selectedScoreConvIdx=parseInt(this.value,10); renderCurrentView();" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold text-brand-700">
+                        ${SCORE_CONVERSION_TABLE.map((r, i) => `<option value="${i}" ${i===selectedScoreConvIdx?'selected':''}>Target IELTS ${r.ielts}</option>`).join('')}
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
+                    <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-100"><div class="text-[10px] font-bold text-indigo-700">IELTS Band</div><div class="font-display text-xl font-extrabold text-indigo-900">${row.ielts}</div></div>
+                    <div class="p-3 rounded-2xl bg-sky-50 border border-sky-100"><div class="text-[10px] font-bold text-sky-700">TOEFL iBT 2026</div><div class="font-display text-xl font-extrabold text-sky-900">${row.ibt2026}<span class="text-xs font-bold">/6</span></div></div>
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-[10px] font-bold text-slate-500">TOEFL iBT (0–120)</div><div class="font-display text-lg font-extrabold text-slate-900">${row.ibt120}</div></div>
+                    <div class="p-3 rounded-2xl bg-amber-50 border border-amber-100"><div class="text-[10px] font-bold text-amber-800">TOEFL ITP</div><div class="font-display text-lg font-extrabold text-amber-950">${row.itp}</div></div>
+                    <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100 col-span-2 sm:col-span-1"><div class="text-[10px] font-bold text-emerald-700">Level CEFR</div><div class="font-display text-sm font-extrabold text-emerald-900 mt-1">${row.cefr}</div></div>
+                </div>
+            </div>
+        `;
+    }
+
+    buildExpandedQuestionBank();
+
 
     const AI_WRITING_PROMPTS = [
         {
@@ -4863,18 +5566,27 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         const activeNav = NAV_ITEMS.find(n => n.id === currentView);
         if (pageLbl && activeNav) pageLbl.textContent = activeNav.label;
         if (dNav) {
-            dNav.innerHTML = NAV_ITEMS.map(item => `
-                <button onclick="navigateTo('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${currentView === item.id ? 'bg-brand-600 text-white shadow-sm shadow-brand-200' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}">
+            const primaryItems = NAV_ITEMS.slice(0, 7);
+            const toolItems = NAV_ITEMS.slice(7);
+            const renderBtn = item => `
+                <button onclick="navigateTo('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-[13px] font-semibold transition ${currentView === item.id ? 'bg-brand-600 text-white shadow-sm shadow-brand-200' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}">
                     <i class="fa-solid ${item.icon} w-4 text-center"></i>
                     <span class="truncate">${item.label}</span>
                 </button>
-            `).join('');
+            `;
+            dNav.innerHTML = `
+                <div class="px-3 pt-1 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Menu Utama</div>
+                <div class="space-y-0.5 mb-3">${primaryItems.map(renderBtn).join('')}</div>
+                <div class="px-3 pt-2 pb-1 border-t border-slate-100 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Alat Belajar</div>
+                <div class="space-y-0.5">${toolItems.map(renderBtn).join('')}</div>
+            `;
         }
         if (mNav) {
-            mNav.innerHTML = NAV_ITEMS.map(item => `
-                <button onclick="navigateTo('${item.id}')" class="shrink-0 min-w-[56px] flex flex-col items-center justify-center px-2 py-1 rounded-xl text-[10px] font-bold transition ${currentView === item.id ? 'text-brand-600 bg-brand-50' : 'text-slate-500'}">
+            const mobileCore = NAV_ITEMS.slice(0, 7);
+            mNav.innerHTML = mobileCore.map(item => `
+                <button onclick="navigateTo('${item.id}')" class="flex flex-col items-center justify-center px-1 py-1 rounded-xl text-[10px] font-bold transition ${currentView === item.id ? 'text-brand-600 bg-brand-50' : 'text-slate-500'}">
                     <i class="fa-solid ${item.icon} text-sm mb-0.5"></i>
-                    <span class="whitespace-nowrap">${item.short}</span>
+                    <span class="truncate max-w-full">${item.short}</span>
                 </button>
             `).join('');
         }
@@ -5053,19 +5765,23 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                 </div>
             </div>
 
-            <!-- ALAT CEPAT & VALIDASI SUMBER RESMI -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <button type="button" onclick="labState.tab='flashcard'; navigateTo('lab')" class="text-left bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-brand-300 transition flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-clone"></i></div>
-                    <div class="min-w-0"><div class="font-bold text-sm text-slate-900">Lab Interaktif &amp; Flashcard 3D</div><div class="text-[11px] text-slate-500 truncate">DISUMUR TUWAN, Flashcard 1.000+ &amp; Konverter</div></div>
+            <!-- ALAT BELAJAR CEPAT -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <button type="button" onclick="labState.tab='flashcard'; navigateTo('lab')" class="text-left bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm hover:border-brand-300 transition flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-clone text-xs"></i></div>
+                    <div class="min-w-0"><div class="font-bold text-xs text-slate-900 truncate">Flashcard 3D &amp; Lab</div><div class="text-[10px] text-slate-500 truncate">2.100+ kartu &amp; pola</div></div>
                 </button>
-                <button type="button" onclick="navigateTo('translate')" class="text-left bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-brand-300 transition flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-language"></i></div>
-                    <div class="min-w-0"><div class="font-bold text-sm text-slate-900">Translate &amp; Bedah Kalimat</div><div class="text-[11px] text-slate-500 truncate">Terjemahan EN↔ID + urutan jenis kata otomatis</div></div>
+                <button type="button" onclick="navigateTo('translate')" class="text-left bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm hover:border-brand-300 transition flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-language text-xs"></i></div>
+                    <div class="min-w-0"><div class="font-bold text-xs text-slate-900 truncate">Translate &amp; Bedah</div><div class="text-[10px] text-slate-500 truncate">EN↔ID + jenis kata</div></div>
                 </button>
-                <button type="button" onclick="aiTutorTab='drive'; navigateTo('aitutor')" class="text-left bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-brand-300 transition flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i class="fa-brands fa-google-drive"></i></div>
-                    <div class="min-w-0"><div class="font-bold text-sm text-slate-900">Pustaka E-Book Drive (${DRIVE_EBOOK_LIBRARY.length})</div><div class="text-[11px] text-slate-500 truncate">Smart Material Filtering &amp; label versi format</div></div>
+                <button type="button" onclick="aiTutorTab='drive'; navigateTo('aitutor')" class="text-left bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm hover:border-brand-300 transition flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i class="fa-brands fa-google-drive text-xs"></i></div>
+                    <div class="min-w-0"><div class="font-bold text-xs text-slate-900 truncate">E-Book Drive (${DRIVE_EBOOK_LIBRARY.length})</div><div class="text-[10px] text-slate-500 truncate">Rangkuman &amp; PDF</div></div>
+                </button>
+                <button type="button" onclick="navigateTo('progress')" class="text-left bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm hover:border-brand-300 transition flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-chart-line text-xs"></i></div>
+                    <div class="min-w-0"><div class="font-bold text-xs text-slate-900 truncate">Progres &amp; Catatan</div><div class="text-[10px] text-slate-500 truncate">Riwayat &amp; Backup</div></div>
                 </button>
             </div>
         `;
@@ -5121,6 +5837,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                 </div>
             </div>
 
+            ${renderScoreConverterWidget()}
             <!-- Kriteria Resmi IELTS Band Descriptors -->
             <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm mb-6">
                 <h3 class="font-display font-bold text-base text-slate-900 mb-3"><i class="fa-solid fa-award text-amber-500 mr-1.5"></i> 4 Kriteria Resmi Penilaian IELTS (Masing-Masing 25%)</h3>
@@ -5264,6 +5981,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                 </div>
             `}
 
+            ${renderScoreConverterWidget()}
             <!-- E-Book TOEFL Google Drive (Smart Filtered + Peringatan Pra-2026) -->
             <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -5277,6 +5995,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         `;
     }
 
+    const ebookSummaryOpen = {};
     function renderDriveEbookCard(b) {
         const badgeMap = {
             'Fundamental': 'bg-emerald-100 text-emerald-800',
@@ -5285,6 +6004,8 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
             'Tambahan': 'bg-slate-100 text-slate-700',
             'Kedaluwarsa / Format Lama': 'bg-rose-100 text-rose-800'
         };
+        const key = b.title.replace(/[^a-z0-9]/gi, '_');
+        const isOpen = !!ebookSummaryOpen[key];
         return `
             <div class="p-4 rounded-2xl border ${b.filter.includes('Kedaluwarsa') ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-slate-50'} flex flex-col justify-between gap-2.5">
                 <div>
@@ -5294,10 +6015,24 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                     </div>
                     <h4 class="font-bold text-xs sm:text-sm text-slate-900">${escapeHtml(b.title)}</h4>
                     <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${escapeHtml(b.note)}</p>
+                    ${isOpen && b.summaryPoints && b.summaryPoints.length ? `
+                        <div class="mt-2.5 p-3 rounded-xl bg-white border border-brand-200 text-[11px] text-slate-700 space-y-1.5 fade-in">
+                            <div class="font-extrabold text-brand-700 text-[10px] uppercase"><i class="fa-solid fa-book-open mr-1"></i> Intisari Materi E-Book:</div>
+                            <ul class="list-disc pl-4 space-y-1">
+                                ${b.summaryPoints.map(pt => `<li>${escapeHtml(pt)}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
                 </div>
-                <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:underline">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Buka di Google Drive
-                </a>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+                    <div class="flex flex-wrap gap-1.5">
+                        ${b.summaryPoints && b.summaryPoints.length ? `<button type="button" onclick="ebookSummaryOpen['${key}']=!ebookSummaryOpen['${key}']; renderCurrentView();" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${isOpen ? 'bg-brand-600 text-white' : 'bg-white border border-slate-200 text-brand-700 hover:bg-brand-50'}">${isOpen ? 'Tutup Rangkuman' : 'Baca Rangkuman'}</button>` : ''}
+                        ${b.modId ? `<button type="button" onclick="navigateTo('modules', ${b.modId})" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">Modul Terkait →</button>` : ''}
+                    </div>
+                    <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-brand-600">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> PDF Drive
+                    </a>
+                </div>
             </div>
         `;
     }
@@ -5444,7 +6179,17 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
             return;
         }
         aiWriteResult = analyzeWritingLocal(aiWriteDraft, pr);
-        showToast('Evaluasi Writing selesai!', 'emerald');
+        if (!Array.isArray(state.aiHistory)) state.aiHistory = [];
+        state.aiHistory.unshift({
+            date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }),
+            type: 'Writing',
+            task: pr.label,
+            ielts: aiWriteResult.scores.overallBand.toFixed(1),
+            toefl: aiWriteResult.scores.toefl2026Band.toFixed(1)
+        });
+        state.aiHistory = state.aiHistory.slice(0, 15);
+        saveState();
+        showToast('Evaluasi Writing selesai & tersimpan di Progres!', 'emerald');
         renderCurrentView();
     }
 
@@ -5575,7 +6320,17 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
             return;
         }
         aiSpeakResult = analyzeSpeakingLocal(aiSpeakTranscript, pr);
-        showToast('Evaluasi Speaking selesai!', 'emerald');
+        if (!Array.isArray(state.aiHistory)) state.aiHistory = [];
+        state.aiHistory.unshift({
+            date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }),
+            type: 'Speaking',
+            task: pr.exam,
+            ielts: aiSpeakResult.scores.overallBand.toFixed(1),
+            toefl: aiSpeakResult.scores.toefl2026Band.toFixed(1)
+        });
+        state.aiHistory = state.aiHistory.slice(0, 15);
+        saveState();
+        showToast('Evaluasi Speaking selesai & tersimpan di Progres!', 'emerald');
         renderCurrentView();
     }
 
@@ -5669,7 +6424,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
             renderModuleDetail(container, activeModuleId);
             return;
         }
-        const cats = ['Semua', 'Tenses', 'Struktur & Klausa', 'Kata Sifat & Perbandingan', 'Modals & Kata Bantu', 'Sistem 52M & Percakapan'];
+        const cats = ['Semua', 'IELTS & TOEFL Mastery', 'Tenses', 'Struktur & Klausa', 'Kata Sifat & Perbandingan', 'Modals & Kata Bantu', 'Sistem 52M & Percakapan'];
         const q = modSearch.toLowerCase().trim();
         const smartLevels = ['Semua', 'Fundamental', 'Penting Ujian', 'Tingkat Lanjut', 'Tambahan'];
         const filtered = MODULES.filter(m =>
@@ -5842,7 +6597,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     let vocabPage = 1;
     const VOCAB_PER_PAGE = 24;
     let vocabDetailedMode = true;
-    let showVocabImportBox = false, showVocabExportBox = false;
+    let showVocabImportBox = false, showVocabExportBox = false, showVocabAdvFilters = false;
     let csvDelimiter = ',', csvScope = 'all';
     const vocabMeaningOpen = {}, vocabExTransOpen = {}, vocabExOrderOpen = {}, vocabExLoading = {}, vocabExEditing = {};
 
@@ -6087,8 +6842,17 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                     </div>
                 </div>
 
-                <!-- Filter Jenis Kata Dinamis (Multi-Select) -->
-                <div class="pt-3 border-t border-slate-100">
+                <!-- Toggle Filter Lanjutan (Jenis Kata) agar tampilan tetap simpel & bersih -->
+                <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                    <button type="button" onclick="showVocabAdvFilters=!showVocabAdvFilters; renderCurrentView();" class="text-xs font-bold text-slate-600 hover:text-brand-600 flex items-center gap-1.5">
+                        <i class="fa-solid fa-sliders text-brand-500"></i>
+                        <span>Filter Jenis Kata (Noun, Verb, Adj, Idiom...)</span>
+                        ${vocabPosFilters.length ? `<span class="px-1.5 py-0.5 rounded-full bg-brand-600 text-white text-[10px]">${vocabPosFilters.length}</span>` : ''}
+                        <i class="fa-solid ${showVocabAdvFilters ? 'fa-chevron-up' : 'fa-chevron-down'} text-[10px] ml-0.5"></i>
+                    </button>
+                    ${vocabPosFilters.length ? `<button onclick="toggleVocabPosFilter('ALL')" class="text-[11px] font-bold text-rose-600 hover:underline">Reset Filter</button>` : ''}
+                </div>
+                <div class="${showVocabAdvFilters ? 'pt-2 fade-in' : 'hidden'}">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                             <i class="fa-solid fa-filter text-brand-500 mr-1"></i> Filter Jenis Kata <span class="font-normal text-slate-400 normal-case">(bisa pilih lebih dari satu)</span>
@@ -6665,7 +7429,26 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     });
 
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && vocabPopupStack.length > 0) closeVocabPopup();
+        if (e.key === 'Escape' && vocabPopupStack.length > 0) { closeVocabPopup(); return; }
+        if (currentView === 'quiz' && quizState.mode === 'running' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+            const idxMap = { '1': 0, '2': 1, '3': 2, '4': 3 };
+            const isTryout = quizState.subMode === 'tryout';
+            const answered = quizState.answers[quizState.currentIndex] !== undefined;
+            if (e.key in idxMap && (isTryout || !answered)) {
+                const q = quizState.questions[quizState.currentIndex];
+                if (q && idxMap[e.key] < q.options.length) {
+                    quizState.answers[quizState.currentIndex] = idxMap[e.key];
+                    renderCurrentView();
+                }
+            } else if (e.key === 'Enter' && answered) {
+                if (quizState.currentIndex < quizState.questions.length - 1) {
+                    quizState.currentIndex++;
+                    renderCurrentView();
+                } else {
+                    finishQuiz();
+                }
+            }
+        }
     });
 
     // --- EKSPOR 17 KOLOM CSV & EXCEL AUTO-FIT ---
@@ -6711,7 +7494,7 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     // =========================================================================
     // 10. VIEW 4: SISTEM LATIHAN SOAL & TRYOUT (ACADEMIC EBOOK + TBI + READING + WRITING)
     // =========================================================================
-    let quizState = { mode: 'menu', subMode: 'academic', academicSubType: 'Semua', questions: [], currentIndex: 0, answers: {}, flags: {}, timerSeconds: 1500, timerInterval: null, startTime: null };
+    let quizState = { mode: 'menu', subMode: 'academic', academicSubType: 'Semua', examFilter: 'ALL', levelFilter: 'ALL', batchSize: 15, questions: [], currentIndex: 0, answers: {}, flags: {}, timerSeconds: 1500, timerInterval: null, startTime: null };
 
     function shuffle(arr) {
         const a = [...arr];
@@ -6732,12 +7515,40 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         const listCount = QUESTIONS.filter(q => q.cat === 'Listening').length;
         const writCount = QUESTIONS.filter(q => q.cat === 'Writing').length;
         const weakMods = getWeakModulesSummary();
-        const subTypes = ['Semua', 'Fill in the Gaps', 'Choose the Right Word', 'Word Substitution', 'Choose the Best Word', 'Make a Collocation', 'Finish the Sentence'];
+        const subTypes = ['Semua', 'Fill in the Gaps', 'Vocabulary Meaning', 'Synonym & Paraphrase', 'Antonym & Contrast', 'Choose the Right Word', 'Word Substitution', 'Make a Collocation'];
+        const matchesExamLevel = q => {
+            const eg = q.examGroup || 'TOEFL & IELTS';
+            const okE = quizState.examFilter === 'ALL' || eg.includes(quizState.examFilter);
+            const okL = quizState.levelFilter === 'ALL' || (q.level || 'Menengah (B2)') === quizState.levelFilter;
+            return okE && okL;
+        };
+        const filteredTotalQ = QUESTIONS.filter(matchesExamLevel).length;
 
         container.innerHTML = `
-            <div class="mb-6">
-                <h2 class="font-display text-2xl font-extrabold text-slate-900">Sistem Latihan Soal & Tryout (${QUESTIONS.length} Soal)</h2>
-                <p class="text-sm text-slate-500 mt-1">Pilih paket latihan Academic Vocabulary (Ebook Baru Units 1–11), Grammar TBI, Reading, Writing, atau Tryout 25 Menit.</p>
+            <div class="mb-5">
+                <h2 class="font-display text-2xl font-extrabold text-slate-900">Mock Test &amp; Bank Soal (${QUESTIONS.length.toLocaleString('id-ID')} Soal Tervalidasi)</h2>
+                <p class="text-sm text-slate-500 mt-1">Filter latihan berdasarkan ujian (IELTS / TOEFL), level CEFR (A2–C2), dan jumlah soal per sesi agar belajar fokus dan terukur.</p>
+            </div>
+
+            <!-- Filter Ujian, Level CEFR & Jumlah Soal -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-bold text-slate-500 mr-1">Ujian:</span>
+                    ${['ALL', 'IELTS', 'TOEFL'].map(e => `<button onclick="quizState.examFilter='${e}'; renderCurrentView();" class="px-3 py-1 rounded-lg text-xs font-bold ${quizState.examFilter===e?'bg-brand-600 text-white':'bg-slate-100 text-slate-600'}">${e==='ALL'?'Semua':e}</button>`).join('')}
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-bold text-slate-500 mr-1">Level:</span>
+                    ${['ALL', 'Dasar (A2–B1)', 'Menengah (B2)', 'Lanjut (C1–C2)'].map(l => `<button onclick="quizState.levelFilter='${l}'; renderCurrentView();" class="px-2.5 py-1 rounded-lg text-xs font-bold ${quizState.levelFilter===l?'bg-amber-500 text-white':'bg-slate-100 text-slate-600'}">${l==='ALL'?'Semua Level':l}</button>`).join('')}
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-bold text-emerald-700">${filteredTotalQ.toLocaleString('id-ID')} soal cocok</span>
+                    <select onchange="quizState.batchSize=parseInt(this.value,10)||15; renderCurrentView();" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold">
+                        <option value="10" ${quizState.batchSize===10?'selected':''}>10 Soal / Sesi</option>
+                        <option value="15" ${quizState.batchSize===15?'selected':''}>15 Soal / Sesi</option>
+                        <option value="25" ${quizState.batchSize===25?'selected':''}>25 Soal / Sesi</option>
+                        <option value="40" ${quizState.batchSize===40?'selected':''}>40 Soal (Full)</option>
+                    </select>
+                </div>
             </div>
 
             <!-- PAKET UTAMA: ACADEMIC VOCABULARY EBOOK BARU -->
@@ -6807,16 +7618,29 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
     }
 
     function launchQuiz(subMode) {
+        const matchEL = q => {
+            const eg = q.examGroup || 'TOEFL & IELTS';
+            const okE = quizState.examFilter === 'ALL' || eg.includes(quizState.examFilter);
+            const okL = quizState.levelFilter === 'ALL' || (q.level || 'Menengah (B2)') === quizState.levelFilter;
+            return okE && okL;
+        };
+        const limit = quizState.batchSize || 15;
         let pool = [];
         if (subMode === 'academic') {
-            pool = QUESTIONS.filter(q => q.cat === 'Academic' && (quizState.academicSubType === 'Semua' || q.subType === quizState.academicSubType));
-            pool = shuffle(pool);
-        } else if (subMode === 'grammar') pool = shuffle(QUESTIONS.filter(q => q.cat === 'Grammar'));
-        else if (subMode === 'reading') pool = QUESTIONS.filter(q => q.cat === 'Reading');
+            pool = QUESTIONS.filter(q => q.cat === 'Academic' && matchEL(q) && (quizState.academicSubType === 'Semua' || q.subType === quizState.academicSubType));
+            if (!pool.length) pool = QUESTIONS.filter(q => q.cat === 'Academic');
+            pool = shuffle(pool).slice(0, limit);
+        } else if (subMode === 'grammar') {
+            pool = QUESTIONS.filter(q => q.cat === 'Grammar' && matchEL(q));
+            if (!pool.length) pool = QUESTIONS.filter(q => q.cat === 'Grammar');
+            pool = shuffle(pool).slice(0, limit);
+        } else if (subMode === 'reading') pool = QUESTIONS.filter(q => q.cat === 'Reading');
         else if (subMode === 'listening') pool = QUESTIONS.filter(q => q.cat === 'Listening');
         else if (subMode === 'writing') pool = shuffle(QUESTIONS.filter(q => q.cat === 'Writing'));
-        else if (subMode === 'tryout') pool = shuffle(QUESTIONS).slice(0, 25);
-        else if (subMode === 'mistakes') pool = shuffle(QUESTIONS.filter(q => state.mistakeBank.includes(q.id)));
+        else if (subMode === 'tryout') {
+            const filtered = QUESTIONS.filter(matchEL);
+            pool = shuffle(filtered.length >= 10 ? filtered : QUESTIONS).slice(0, 25);
+        } else if (subMode === 'mistakes') pool = shuffle(QUESTIONS.filter(q => state.mistakeBank.includes(q.id)));
 
         if (!pool.length) { showToast("Tidak ada soal pada kategori ini.", "amber"); return; }
         quizState.subMode = subMode; quizState.questions = pool; quizState.currentIndex = 0;
@@ -6841,7 +7665,9 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
         const isTryout = quizState.subMode === 'tryout';
         const showFb = !isTryout && uAns !== undefined;
 
+        const qPct = Math.round(((quizState.currentIndex + 1) / Math.max(1, quizState.questions.length)) * 100);
         container.innerHTML = `
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mb-3"><div class="h-full bg-brand-600 transition-all duration-300" style="width:${qPct}%"></div></div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <button onclick="openModal('Keluar Latihan?','Progres sesi ini tidak disimpan.',()=>{if(quizState.timerInterval)clearInterval(quizState.timerInterval);quizState.mode='menu';renderCurrentView();})" class="text-sm font-semibold text-slate-500 hover:text-rose-600"><i class="fa-solid fa-xmark mr-1"></i> Keluar</button>
                 <div class="flex items-center gap-2">
@@ -6865,9 +7691,14 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                                         <div class="text-[10px] font-semibold text-sky-700">Putar audio lalu pilih jawaban terbaik</div>
                                     </div>
                                 </div>
-                                <button onclick="speakText(${JSON.stringify(q.audioScript).replace(/"/g, '&quot;')}, '${q.accent || 'en-US'}')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition">
-                                    <i class="fa-solid fa-play mr-1"></i> Putar Audio (${q.accent === 'en-GB' ? 'UK' : 'US'})
-                                </button>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button onclick="speakText(${JSON.stringify(q.audioScript).replace(/"/g, '&quot;')}, '${q.accent || 'en-US'}')" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition">
+                                        <i class="fa-solid fa-play mr-1"></i> Putar (${q.accent === 'en-GB' ? 'UK' : 'US'})
+                                    </button>
+                                    <button onclick="const _p=getVoicePrefs(); const _old=_p.rate; _p.rate=0.82; saveVoicePrefs(_p); speakText(${JSON.stringify(q.audioScript).replace(/"/g, '&quot;')}, '${q.accent || 'en-US'}'); _p.rate=_old; saveVoicePrefs(_p);" class="px-3 py-2 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-sky-800 text-xs font-bold transition" title="Putar lebih pelan untuk menyimak detail">
+                                        <i class="fa-solid fa-gauge-simple-low mr-1"></i> Pelan
+                                    </button>
+                                </div>
                             </div>
                             ${showFb ? `<div class="p-3 rounded-xl bg-white border border-sky-100 text-xs text-slate-700 italic"><strong>Transkrip:</strong> "${escapeHtml(q.audioScript)}"</div>` : `<div class="text-[11px] text-sky-700/80"><i class="fa-solid fa-lock mr-1"></i> Transkrip otomatis terbuka setelah Anda menjawab soal.</div>`}
                         </div>
@@ -7699,6 +8530,31 @@ at random|Idiom|Idiom & 52M|secara acak|haphazardly, arbitrarily|systematically
                         </div>
                     ` : `<p class="text-xs text-slate-400 italic py-8 text-center">Belum ada riwayat Tryout. Coba kerjakan Simulasi Tryout di menu Latihan!</p>`}
                 </div>
+            </div>
+
+            <!-- Riwayat Evaluasi AI Tutor -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm mb-6">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-display font-bold text-base text-slate-900"><i class="fa-solid fa-wand-magic-sparkles text-amber-500 mr-1.5"></i> Riwayat Evaluasi AI Tutor (Writing &amp; Speaking)</h3>
+                    <button onclick="navigateTo('aitutor')" class="text-xs font-bold text-brand-600 hover:underline">Buka AI Tutor →</button>
+                </div>
+                ${state.aiHistory && state.aiHistory.length ? `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${state.aiHistory.slice(0, 8).map(h => `
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
+                                <div class="min-w-0">
+                                    <span class="px-2 py-0.5 rounded bg-brand-100 text-brand-700 text-[10px] font-bold">${escapeHtml(h.type)}</span>
+                                    <div class="font-bold text-slate-800 truncate mt-1">${escapeHtml(h.task)}</div>
+                                    <div class="text-[10px] text-slate-400">${escapeHtml(h.date)}</div>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <div class="font-extrabold text-brand-700">IELTS ${escapeHtml(h.ielts)}</div>
+                                    <div class="text-[10px] font-bold text-sky-700">iBT ${escapeHtml(h.toefl)}/6</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : `<p class="text-xs text-slate-400 italic py-4 text-center">Belum ada riwayat evaluasi Writing atau Speaking. Coba kirim 1 jawaban di menu AI Tutor!</p>`}
             </div>
 
             <!-- Statistik Ringkas -->
