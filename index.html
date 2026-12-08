@@ -100,10 +100,29 @@
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
     <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        :root {
+            --app-vh: 100dvh;
+        }
         html {
             -webkit-text-size-adjust: 100%;
             text-size-adjust: 100%;
             touch-action: pan-x pan-y;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
+        }
+        html.dark {
+            scrollbar-color: #334155 transparent;
+        }
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+        img, svg, video, canvas {
+            max-width: 100%;
+            height: auto;
         }
         body {
             font-family: 'Inter', sans-serif;
@@ -149,9 +168,14 @@
                 width: 100% !important;
                 height: 100vh !important;
                 height: 100dvh !important;
+                height: var(--app-vh, 100dvh) !important;
                 display: flex !important;
                 flex-direction: column !important;
                 overflow: hidden !important;
+            }
+            @media (max-width: 380px) {
+                #mobile-nav button { font-size: 9px !important; padding-left: 2px !important; padding-right: 2px !important; }
+                #mobile-nav button i { font-size: 13px !important; }
             }
             #mobile-top-header {
                 position: relative !important;
@@ -220,6 +244,7 @@
         #auth-gate-screen {
             height: 100vh;
             height: 100dvh;
+            height: var(--app-vh, 100dvh);
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
         }
@@ -515,32 +540,6 @@
         <div id="sidebar-auth-box" class="p-3.5 pt-1.5"></div>
     </aside>
 
-    <!-- MOBILE & TABLET SLIDE-OVER DRAWER (AKSES SEMUA 10 MENU DI HP & TABLET) -->
-    <div id="mobile-drawer" onclick="if(event.target===this) closeMobileDrawer()" class="lg:hidden fixed inset-0 z-50 hidden bg-slate-900/55 backdrop-blur-sm">
-        <div id="mobile-drawer-panel" class="w-72 max-w-[84vw] h-full bg-white border-r border-slate-200 shadow-2xl flex flex-col">
-            <div class="p-4 border-b border-slate-100 flex items-center justify-between gap-2 safe-top-header">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
-                        <i class="fa-solid fa-graduation-cap text-base"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="font-display font-extrabold text-sm text-slate-900 leading-tight truncate">EngMaster Pro</div>
-                        <div class="text-[9px] font-bold text-brand-600 tracking-wider truncate">SMART ENGLISH MASTERY</div>
-                    </div>
-                </div>
-                <button type="button" onclick="closeMobileDrawer()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0" aria-label="Tutup Menu">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <nav id="drawer-nav" class="flex-1 p-3 space-y-1 overflow-y-auto"></nav>
-            <div class="p-3 border-t border-slate-100 space-y-2 safe-bottom-nav">
-                <button type="button" onclick="toggleAppTheme()" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-circle-half-stroke"></i> Ganti Mode Gelap / Terang
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- MOBILE & TABLET TOP HEADER (SOLID bg-white DI MODE TERANG, #0f172a DI MODE GELAP) -->
     <header id="mobile-top-header" class="lg:hidden sticky top-0 z-30 bg-white border-b border-slate-200 px-3 sm:px-5 pb-2.5 safe-top-header flex items-center justify-between gap-2 shadow-sm">
         <div class="flex items-center gap-2 min-w-0">
@@ -592,12 +591,38 @@
     </main>
 
     <!-- INDIKATOR DRAG-TO-SLIDE MOUSE -->
-    <div id="slide-nav-indicator" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-40 hidden items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow-xl backdrop-blur pointer-events-none"></div>
+    <div id="slide-nav-indicator" class="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-40 hidden items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow-xl backdrop-blur pointer-events-none"></div>
 
     <!-- MOBILE & TABLET BOTTOM NAVIGATION -->
     <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 px-1 sm:px-4 pt-1.5 safe-bottom-nav grid grid-cols-7 gap-0.5 sm:gap-1.5 items-center shadow-[0_-6px_20px_rgba(15,23,42,0.06)]" id="mobile-nav"></nav>
 
     </div><!-- END #app-shell -->
+
+    <!-- MOBILE & TABLET SLIDE-OVER DRAWER (AKSES SEMUA 10 MENU DI HP & TABLET) -->
+    <div id="mobile-drawer" onclick="if(event.target===this) closeMobileDrawer()" class="lg:hidden fixed inset-0 z-50 hidden bg-slate-900/55 backdrop-blur-sm">
+        <div id="mobile-drawer-panel" class="w-72 max-w-[84vw] h-full bg-white border-r border-slate-200 shadow-2xl flex flex-col">
+            <div class="p-4 border-b border-slate-100 flex items-center justify-between gap-2 safe-top-header">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                        <i class="fa-solid fa-graduation-cap text-base"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="font-display font-extrabold text-sm text-slate-900 leading-tight truncate">EngMaster Pro</div>
+                        <div class="text-[9px] font-bold text-brand-600 tracking-wider truncate">SMART ENGLISH MASTERY</div>
+                    </div>
+                </div>
+                <button type="button" onclick="closeMobileDrawer()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0" aria-label="Tutup Menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <nav id="drawer-nav" class="flex-1 p-3 space-y-1 overflow-y-auto"></nav>
+            <div class="p-3 border-t border-slate-100 space-y-2 safe-bottom-nav">
+                <button type="button" onclick="toggleAppTheme()" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-half-stroke"></i> Ganti Mode Gelap / Terang
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- TOAST NOTIFICATION -->
     <div id="toast-container" class="fixed safe-toast-offset right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -622,20 +647,20 @@
     <!-- POP-UP MODAL DETAIL KOSAKATA MENYELURUH (BERANTAI) -->
     <!-- POP-UP PENJELASAN KATA PADA RUMUS GRAMMAR -->
     <div id="formula-term-modal" onclick="if(event.target===this) closeFormulaTermPopup()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 animate-fade-in">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 fade-in">
             <div id="formula-term-modal-body"></div>
         </div>
     </div>
 
     <div id="vocab-popup-modal" onclick="if(event.target===this) closeVocabPopup()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-5">
-        <div id="vocab-popup-dialog" class="bg-white rounded-3xl max-w-2xl w-full max-h-[88dvh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
+        <div id="vocab-popup-dialog" class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
             <!-- Diisi dinamis oleh renderVocabPopup() -->
         </div>
     </div>
 
     <!-- MODAL AKUN, PENGATURAN TEMA, GANTI SANDI & PANEL ACC ADMIN -->
     <div id="auth-modal" onclick="if(event.target===this) closeAuthModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-5">
-        <div id="auth-modal-dialog" class="bg-white rounded-3xl max-w-xl w-full max-h-[90dvh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
+        <div id="auth-modal-dialog" class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
             <!-- Diisi dinamis oleh renderAuthModal() -->
         </div>
     </div>
@@ -13774,6 +13799,21 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         if (document.visibilityState === 'visible') syncStatusBarTheme();
     });
     window.addEventListener('focus', () => syncStatusBarTheme());
+
+    function syncViewportHeight() {
+        try {
+            const h = (window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : window.innerHeight;
+            if (h && h > 150) {
+                document.documentElement.style.setProperty('--app-vh', `${Math.round(h)}px`);
+            }
+        } catch {}
+    }
+    syncViewportHeight();
+    window.addEventListener('resize', syncViewportHeight, { passive: true });
+    window.addEventListener('orientationchange', () => { setTimeout(syncViewportHeight, 120); }, { passive: true });
+    if (window.visualViewport && typeof window.visualViewport.addEventListener === 'function') {
+        window.visualViewport.addEventListener('resize', syncViewportHeight, { passive: true });
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
         applyTailwindConfig();
