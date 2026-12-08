@@ -8327,14 +8327,26 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
     ];
 
     function buildExpandedQuestionBank() {
-        EXTRA_CURATED_EXAM_QUESTIONS.forEach(q => {
+        const CURATED_FILTER_QUESTIONS = [{"id": 701, "cat": "Listening", "examGroup": "IELTS", "level": "Dasar (A2–B1)", "accent": "en-GB", "moduleId": 28, "subType": "IELTS Sec 1 • Form & Booking (UK)", "audioTitle": "IELTS Dasar • Sports Centre Membership (UK)", "audioScript": "Hello, Riverside Sports Centre. If you want to join our student swimming club, the monthly fee is twenty-four pounds, and the pool opens at six thirty every weekday morning. Please bring a passport photo to reception.", "q": "IELTS Section 1 (Form Completion): How much is the monthly student swimming fee?", "options": ["£24 per month", "£42 per month", "£6.30 per month", "£14 per month"], "ans": 0, "exp": "IELTS Section 1 Dasar fokus pada angka dan detail faktual harian: 'twenty-four pounds' (£24).", "ref": "IELTS Dasar • Listening Sec 1"}, {"id": 702, "cat": "Listening", "examGroup": "IELTS", "level": "Dasar (A2–B1)", "accent": "en-GB", "moduleId": 28, "subType": "IELTS Sec 1 • Spelling & Address (UK)", "audioTitle": "IELTS Dasar • Parcel Delivery Address (UK)", "audioScript": "Could you confirm your delivery address? Yes, it is Flat 12, Oakwood Road—that is O-A-K-W-O-O-D—and our postcode is B15 2TT. Please leave the parcel with the caretaker if I am out.", "q": "IELTS Section 1 (Detail): Who should receive the parcel if the resident is not home?", "options": ["The caretaker", "The postman", "The neighbour at Flat 15", "The reception desk"], "ans": 0, "exp": "Pembicara menyebut dengan jelas: 'Please leave the parcel with the caretaker if I am out.'", "ref": "IELTS Dasar • Listening Sec 1"}, {"id": 703, "cat": "Listening", "examGroup": "IELTS", "level": "Menengah (B2)", "accent": "en-GB", "moduleId": 28, "subType": "IELTS Sec 2 • Map & Directions (UK)", "audioTitle": "IELTS Menengah • Botanic Garden Tour Map (UK)", "audioScript": "Welcome to Kew Gardens. From the main gate, walk straight past the rose fountain. On your left you will see the gift shop, and directly opposite the gift shop is the tropical glasshouse, which was recently moved from the north wing.", "q": "IELTS Section 2 (Map Labelling): Where is the tropical glasshouse located?", "options": ["Directly opposite the gift shop", "Inside the north wing", "Behind the main gate", "Next to the car park"], "ans": 0, "exp": "Jebakan distractor: 'north wing' adalah lokasi lama; posisi sekarang adalah 'directly opposite the gift shop'.", "ref": "IELTS Menengah • Listening Sec 2"}, {"id": 704, "cat": "Listening", "examGroup": "IELTS", "level": "Menengah (B2)", "accent": "en-GB", "moduleId": 28, "subType": "IELTS Sec 3 • Academic Discussion (UK)", "audioTitle": "IELTS Menengah • Group Presentation Planning (UK)", "audioScript": "Liam, I thought we should include twenty slides on ocean plastics. Honestly, Hannah, twenty slides would rush our explanation; let's stick to ten focused slides and spend more time on our local beach survey data. Fair point, let's do that.", "q": "IELTS Section 3 (Agreement): What do Liam and Hannah finally agree to do?", "options": ["Use ten focused slides and emphasize their beach survey data", "Present twenty slides about global ocean plastics", "Remove the beach survey data to save time", "Ask their tutor to shorten the presentation"], "ans": 0, "exp": "IELTS Section 3 menguji kesepakatan akhir: Hannah setuju ('Fair point') dengan usulan Liam yaitu 10 slide fokus data survei pantai.", "ref": "IELTS Menengah • Listening Sec 3"}, {"id": 705, "cat": "Listening", "examGroup": "IELTS", "level": "Lanjut (C1–C2)", "accent": "en-GB", "moduleId": 28, "subType": "IELTS Sec 4 • Academic Lecture (UK)", "audioTitle": "IELTS Lanjut • Biophilic Urban Architecture (UK)", "audioScript": "Turning now to biophilic architecture—designing buildings that integrate natural light and living plants. While developers often cite higher initial construction costs, longitudinal hospital studies reveal that patients in sunlit, plant-rich wards recover significantly faster, thereby offsetting maintenance expenses.", "q": "IELTS Section 4 (Lecture Synthesis): How do longitudinal hospital studies counter developers' concern about cost?", "options": ["Faster patient recovery ultimately offsets the higher initial and maintenance expenses", "Living plants eliminate all hospital maintenance costs immediately", "Biophilic buildings are cheaper to construct than standard concrete towers", "Patients prefer artificial lighting over natural sunlight"], "ans": 0, "exp": "IELTS Section 4 Lanjut menguji hubungan kontras ('While...') dan dampak ('thereby offsetting...').", "ref": "IELTS Lanjut • Listening Sec 4"}, {"id": 706, "cat": "Listening", "examGroup": "IELTS", "level": "Lanjut (C1–C2)", "accent": "en-GB", "moduleId": 28, "subType": "IELTS Sec 4 • Subtle Contrast (UK)", "audioTitle": "IELTS Lanjut • Deep-Sea Hydrothermal Vents (UK)", "audioScript": "For decades, biologists assumed photosynthesis was the sole foundation of complex ecosystems. Crucially, the discovery of hydrothermal vents overturned this paradigm, proving that chemosynthetic bacteria can sustain thriving marine communities in pitch darkness.", "q": "IELTS Section 4 (Key Finding): What long-held assumption did hydrothermal vents overturn?", "options": ["That photosynthesis was the only basis for complex ecosystems", "That marine bacteria cannot survive near warm ocean vents", "That deep-sea water contains sufficient sunlight for plants", "That chemosynthesis only occurs on land"], "ans": 0, "exp": "Kata penanda penekanan 'Crucially' menandai temuan inti yang mematahkan asumsi lama tentang fotosintesis.", "ref": "IELTS Lanjut • Listening Sec 4"}, {"id": 707, "cat": "Listening", "examGroup": "TOEFL", "level": "Dasar (A2–B1)", "accent": "en-US", "moduleId": 28, "subType": "TOEFL ITP Part A • Short Dialogue (US)", "audioTitle": "TOEFL Dasar • Campus Bookstore (US)", "audioScript": "Excuse me, do you have the biology textbook in stock? We just sold our last copy an hour ago, but a new shipment is arriving tomorrow morning.", "q": "TOEFL ITP Part A: What does the clerk imply about the biology textbook?", "options": ["The student can buy it tomorrow morning when new copies arrive", "The bookstore no longer sells biology textbooks", "There is one last copy left on the shelf right now", "The shipment was canceled an hour ago"], "ans": 0, "exp": "Strategi TOEFL ITP Part A: fokus pada pembicara kedua ('a new shipment is arriving tomorrow morning').", "ref": "TOEFL Dasar • ITP Part A"}, {"id": 708, "cat": "Listening", "examGroup": "TOEFL", "level": "Dasar (A2–B1)", "accent": "en-US", "moduleId": 28, "subType": "TOEFL ITP Part A • Idiom & Agreement (US)", "audioTitle": "TOEFL Dasar • Chemistry Lab Partner (US)", "audioScript": "This chemistry assignment is taking forever to finish! Tell me about it—I have been working on problem four since dinner.", "q": "TOEFL ITP Part A: What does the second speaker mean by 'Tell me about it'?", "options": ["He completely agrees that the assignment is taking a very long time", "He wants the first speaker to explain problem four", "He already finished the chemistry assignment before dinner", "He forgot about the chemistry assignment"], "ans": 0, "exp": "Idiom klasik TOEFL ITP Part A: 'Tell me about it!' berarti 'Saya sangat setuju / mengalami hal yang sama!'.", "ref": "TOEFL Dasar • ITP Part A"}, {"id": 709, "cat": "Listening", "examGroup": "TOEFL", "level": "Menengah (B2)", "accent": "en-US", "moduleId": 28, "subType": "TOEFL iBT 2026 • Campus Service (US)", "audioTitle": "TOEFL Menengah • Registrar Office Visit (US)", "audioScript": "Hi, I tried registering for Advanced Economics online, but the system blocked me. Let me check your transcript—ah, you haven't completed Statistics 101 yet, which is a prerequisite. You can either take it this summer or ask the department chair for a waiver.", "q": "TOEFL iBT 2026 (Problem & Solution): Why did the online system block the student?", "options": ["The student has not yet completed a required prerequisite course", "The Advanced Economics class is already completely full", "The university registration portal is offline for summer maintenance", "The department chair rejected the student's transcript"], "ans": 0, "exp": "TOEFL iBT 2026 Campus Conversation menguji penyebab masalah ('prerequisite Statistics 101') dan dua solusi yang ditawarkan staf.", "ref": "TOEFL Menengah • iBT 2026"}, {"id": 710, "cat": "Listening", "examGroup": "TOEFL", "level": "Menengah (B2)", "accent": "en-US", "moduleId": 28, "subType": "TOEFL ITP • Double Negative (US)", "audioTitle": "TOEFL Menengah • Scholarship Interview (US)", "audioScript": "Are you sure Dr. Evans will approve our grant application? Well, it is not uncommon for him to request minor revisions first, so don't panic if he sends comments back.", "q": "TOEFL Listening (Implied Meaning): What does the speaker say about Dr. Evans?", "options": ["He frequently asks for minor revisions before approving grants", "He rarely reads grant applications carefully", "He never approves student grant applications", "He dislikes giving feedback to applicants"], "ans": 0, "exp": "Double negative khas TOEFL: 'not uncommon' = common / sering terjadi.", "ref": "TOEFL Menengah • Listening"}, {"id": 711, "cat": "Listening", "examGroup": "TOEFL", "level": "Lanjut (C1–C2)", "accent": "en-US", "moduleId": 28, "subType": "TOEFL iBT 2026 • Professor Attitude (US)", "audioTitle": "TOEFL Lanjut • Paleontology Lecture (US)", "audioScript": "Some popular documentaries claim that a single volcanic eruption wiped out the dinosaurs overnight. Frankly, that oversimplifies a remarkably complex geological record; the asteroid impact at Chicxulub combined with prolonged Deccan volcanism provides a far more coherent explanation.", "q": "TOEFL iBT 2026 (Speaker Attitude): What is the professor's attitude toward the documentary claim?", "options": ["Skeptical, because it oversimplifies complex geological evidence", "Enthusiastic, because it matches the latest asteroid findings", "Neutral, because there is no evidence for either theory", "Convinced that volcanism played zero role in the extinction"], "ans": 0, "exp": "TOEFL iBT Lanjut menguji Attitude/Tone: kata 'Frankly' dan 'oversimplifies' menunjukkan sikap skeptis dosen.", "ref": "TOEFL Lanjut • iBT 2026 Lecture"}, {"id": 712, "cat": "Listening", "examGroup": "TOEFL", "level": "Lanjut (C1–C2)", "accent": "en-US", "moduleId": 28, "subType": "TOEFL iBT 2026 • Lecture Function (US)", "audioTitle": "TOEFL Lanjut • Behavioral Economics (US)", "audioScript": "Why do shoppers hesitate to buy a jacket priced at 100 dollars, yet happily buy the exact same jacket when it is marked down from 150 to 100? Behavioral economists call this anchoring—our minds latch onto the first number we see as a reference point.", "q": "TOEFL iBT 2026 (Rhetorical Function): Why does the professor mention the 100-dollar jacket?", "options": ["To illustrate how price anchoring influences consumer perception", "To argue that clothing stores overprice winter jackets", "To show that shoppers always calculate exact discounts rationally", "To contrast online shopping with physical retail"], "ans": 0, "exp": "Soal Function khas TOEFL iBT: contoh jaket dipakai untuk mengilustrasikan konsep 'anchoring'.", "ref": "TOEFL Lanjut • iBT 2026 Lecture"}, {"id": 713, "cat": "Reading", "examGroup": "IELTS", "level": "Dasar (A2–B1)", "moduleId": 21, "subType": "IELTS Reading • Short-Answer & Word Limit", "passage": "The City Bike Scheme allows registered riders to rent bicycles from 45 docking stations. Rides under 30 minutes are completely free, while longer journeys cost £2 per extra half hour. Helmets are recommended though not legally required.", "q": "IELTS Dasar (NO MORE THAN TWO WORDS AND/OR A NUMBER): How long can a rider use a bike without paying?", "options": ["Under 30 minutes", "45 minutes", "One full hour", "Half a day"], "ans": 0, "exp": "IELTS Reading Dasar melatih pencarian detail faktual langsung + kepatuhan batas kata ('Under 30 minutes').", "ref": "IELTS Dasar • Reading"}, {"id": 714, "cat": "Reading", "examGroup": "IELTS", "level": "Menengah (B2)", "moduleId": 21, "subType": "IELTS Reading • TRUE / FALSE / NOT GIVEN", "passage": "Although electric ferries require larger upfront investment than diesel vessels, operators in Norway report a 70% drop in fuel and maintenance expenses within five years of deployment.", "q": "IELTS Menengah (T/F/NG): Statement — 'Electric ferries are cheaper to purchase initially than diesel ferries.'", "options": ["FALSE", "TRUE", "NOT GIVEN", "BOTH TRUE AND FALSE"], "ans": 0, "exp": "Teks menyatakan 'require larger upfront investment' (lebih mahal di awal), sehingga pernyataan bertentangan langsung → FALSE.", "ref": "IELTS Menengah • Reading T/F/NG"}, {"id": 715, "cat": "Reading", "examGroup": "IELTS", "level": "Lanjut (C1–C2)", "moduleId": 21, "subType": "IELTS Reading • YES / NO / NOT GIVEN (Author's View)", "passage": "While algorithmic grading tools can score routine grammar drills efficiently, entrusting them with nuanced philosophical essays risks rewarding formulaic prose over genuine originality—a trade-off universities should resist.", "q": "IELTS Lanjut (Y/N/NG): Does the writer agree that universities should rely on algorithms to grade philosophical essays?", "options": ["NO — the writer warns universities to resist this trade-off", "YES — the writer praises their nuanced originality", "NOT GIVEN — the writer expresses no opinion", "YES — for routine and philosophical essays alike"], "ans": 0, "exp": "IELTS Lanjut Y/N/NG menguji opini penulis: frasa 'should resist' menegaskan penulis MENOLAK (NO).", "ref": "IELTS Lanjut • Reading Y/N/NG"}, {"id": 716, "cat": "Reading", "examGroup": "TOEFL", "level": "Dasar (A2–B1)", "moduleId": 21, "subType": "TOEFL Reading • Pronoun Reference", "passage": "Mangrove forests grow along tropical coastlines where saltwater meets freshwater. Their tangled roots trap sediment and shield coastal villages from storm surges.", "q": "TOEFL Dasar (Reference): The word 'Their' in the second sentence refers to _______.", "options": ["Mangrove forests", "Tropical coastlines", "Coastal villages", "Storm surges"], "ans": 0, "exp": "Soal Reference TOEFL Dasar: 'Their tangled roots' merujuk pada subjek kalimat sebelumnya, yaitu 'Mangrove forests'.", "ref": "TOEFL Dasar • Reading Reference"}, {"id": 717, "cat": "Reading", "examGroup": "TOEFL", "level": "Menengah (B2)", "moduleId": 21, "subType": "TOEFL Reading • Negative Factual (EXCEPT)", "passage": "Geothermal power plants generate electricity by tapping underground steam reservoirs. Unlike solar and wind installations, geothermal plants operate continuously regardless of weather, emit minimal greenhouse gases, and require a relatively small land footprint.", "q": "TOEFL Menengah (EXCEPT): All of the following are mentioned as advantages of geothermal power EXCEPT _______.", "options": ["Zero initial drilling expenses", "Continuous operation regardless of weather", "Minimal greenhouse gas emissions", "A relatively small land footprint"], "ans": 0, "exp": "Soal EXCEPT khas TOEFL: 3 opsi tercantum jelas di teks, sedangkan 'zero initial drilling expenses' tidak disebut.", "ref": "TOEFL Menengah • Reading EXCEPT"}, {"id": 718, "cat": "Reading", "examGroup": "TOEFL", "level": "Lanjut (C1–C2)", "moduleId": 21, "subType": "TOEFL Reading • Inference & Sentence Logic", "passage": "Prior to the 19th-century invention of synthetic dyes, purple pigment extracted from thousands of Mediterranean sea snails was so labor-intensive that only imperial rulers could afford garments dyed in that hue.", "q": "TOEFL Lanjut (Inference): What can be inferred about purple garments after synthetic dyes were invented?", "options": ["They became far more affordable and accessible to non-royalty", "They disappeared completely from European markets", "Sea snails became even more expensive to harvest", "Imperial rulers banned synthetic dyes immediately"], "ans": 0, "exp": "Inference TOEFL Lanjut: karena sebelumnya hanya kaisar yang mampu akibat proses manual mahal, penemuan pewarna sintetis membuatnya jauh lebih terjangkau.", "ref": "TOEFL Lanjut • Reading Inference"}, {"id": 719, "cat": "Grammar", "examGroup": "IELTS", "level": "Dasar (A2–B1)", "moduleId": 14, "subType": "IELTS Dasar • Countable & Uncountable", "q": "IELTS Grammar Dasar: The counselor gave me _______ useful _______ before my speaking interview.", "options": ["some / advice", "many / advices", "a / advice", "several / advices"], "ans": 0, "exp": "'Advice' adalah Uncountable Noun (tanpa -s dan tanpa 'a'), sehingga berpasangan dengan 'some advice' atau 'a piece of advice'.", "ref": "IELTS Dasar • Step 2 Nouns"}, {"id": 720, "cat": "Grammar", "examGroup": "IELTS", "level": "Menengah (B2)", "moduleId": 6, "subType": "IELTS Menengah • Non-Defining Relative Clause", "q": "IELTS Grammar Menengah: Urban cycling lanes, _______ reduce both traffic and emissions, are expanding rapidly.", "options": ["which", "that", "what", "whom"], "ans": 0, "exp": "Non-Defining Relative Clause (diapit koma) DILARANG memakai 'that'; untuk benda wajib memakai 'which'.", "ref": "IELTS Menengah • Step 14 Relative"}, {"id": 721, "cat": "Grammar", "examGroup": "IELTS", "level": "Lanjut (C1–C2)", "moduleId": 5, "subType": "IELTS Lanjut • Mixed Conditional", "q": "IELTS Grammar Lanjut: If the municipality had invested in underground rail twenty years ago, commuters _______ severe gridlock today.", "options": ["would not face", "will not face", "would not have faced", "did not face"], "ans": 0, "exp": "Mixed Conditional (sebab lampau 'had invested' → dampak sekarang 'today') memakai pola: If + had V3, would + V1.", "ref": "IELTS Lanjut • Step 12 Mixed Conditional"}, {"id": 722, "cat": "Grammar", "examGroup": "TOEFL", "level": "Dasar (A2–B1)", "moduleId": 19, "subType": "TOEFL Dasar • Transitive vs Intransitive", "q": "TOEFL Structure Dasar: Average summer temperatures have _______ steadily across the northern hemisphere.", "options": ["risen", "raised", "rose", "raising"], "ans": 0, "exp": "Tidak ada objek setelah kata kerja → pakai Intransitive 'rise' bentuk V3 ('have risen'). 'Raise' wajib ada objek.", "ref": "TOEFL Dasar • Step 1 Verbs"}, {"id": 723, "cat": "Grammar", "examGroup": "TOEFL", "level": "Menengah (B2)", "moduleId": 11, "subType": "TOEFL Menengah • The 5 Principle (SVA)", "q": "TOEFL Structure Menengah: The number of marine species threatened by plastic debris _______ risen sharply this decade.", "options": ["has", "have", "are", "were"], "ans": 0, "exp": "'The number of + Plural Noun' selalu dianggap SINGULAR → wajib pakai 'has' (berbeda dengan 'A number of' yang jamak).", "ref": "TOEFL Menengah • Step 7 SVA"}, {"id": 724, "cat": "Grammar", "examGroup": "TOEFL", "level": "Lanjut (C1–C2)", "moduleId": 10, "subType": "TOEFL Lanjut • Delayed Inversion (Only after)", "q": "TOEFL Structure Lanjut: Only after the audit was finalized _______ the accounting discrepancy.", "options": ["did the board uncover", "the board uncovered", "uncovered the board", "had uncovered the board"], "ans": 0, "exp": "Pada 'Only after + S + V', inversi (Aux + S + V1) terjadi di KLAUSA UTAMA (kedua): 'did the board uncover'.", "ref": "TOEFL Lanjut • Step 16 Inversion"}, {"id": 725, "cat": "Writing", "examGroup": "IELTS", "level": "Dasar (A2–B1)", "moduleId": 23, "subType": "IELTS Writing Dasar • GT Letter Tone", "q": "IELTS Writing Dasar (GT Letter): You are writing to a close friend to invite them to your graduation. Which opening is most appropriate?", "options": ["Dear Maya, I hope you're doing great! I have some exciting news to share.", "Dear Sir or Madam, I am writing to formally request your attendance.", "To Whom It May Concern, This correspondence serves as an invitation.", "Dear Ms. Maya, Please find attached my formal graduation notice."], "ans": 0, "exp": "Surat Informal (untuk teman) wajib menggunakan nada hangat, kontraksi natural ('you're'), dan sapaan nama depan.", "ref": "IELTS Dasar • GT Task 1"}, {"id": 726, "cat": "Writing", "examGroup": "IELTS", "level": "Menengah (B2)", "moduleId": 23, "subType": "IELTS Writing Menengah • Task 1 Trend Language", "q": "IELTS Writing Menengah (Academic Task 1): Which sentence accurately describes a line graph rising from 20% in 2010 to 60% in 2020?", "options": ["The figure tripled over the ten-year period, climbing from 20% to 60%.", "The figure dropped threefold between 2010 and 2020.", "The figure remained completely flat at 20% until 2020.", "I think 60% is a great achievement for the government."], "ans": 0, "exp": "20% ke 60% adalah kenaikan 3 kali lipat ('tripled'), ditulis objektif tanpa opini pribadi ('I think').", "ref": "IELTS Menengah • Acad Task 1"}, {"id": 727, "cat": "Writing", "examGroup": "IELTS", "level": "Lanjut (C1–C2)", "moduleId": 23, "subType": "IELTS Writing Lanjut • Band 8–9 Hedging & Cohesion", "q": "IELTS Writing Lanjut (Task 2): Which sentence demonstrates Band 8–9 academic hedging and complex syntax?", "options": ["While congestion charges may initially burden commuters, such measures are likely to curb urban emissions over time.", "Congestion charges always destroy every single commuter's life forever.", "Congestion charges are bad, however people hate paying money every day.", "In my opinion, I think congestion charges might maybe be good or bad."], "ans": 0, "exp": "Menggunakan klausa kompleks ('While...'), hedging presisi ('may', 'are likely to'), dan referensi kohesif ('such measures') tanpa comma splice.", "ref": "IELTS Lanjut • Task 2 Band 8+"}, {"id": 728, "cat": "Writing", "examGroup": "TOEFL", "level": "Dasar (A2–B1)", "moduleId": 23, "subType": "TOEFL iBT 2026 • Write an Email (Dasar)", "q": "TOEFL iBT 2026 Writing Dasar (Email): You need to ask your professor to reschedule an office-hours meeting. Which sentence is clearest and most polite?", "options": ["Could we possibly move our Thursday meeting to Friday afternoon, as I have a mandatory lab session?", "Move our Thursday meeting to Friday because I am busy.", "Hey prof, I can't come Thursday, see ya Friday!", "I will not attend Thursday and you must meet me Friday."], "ans": 0, "exp": "Tugas baru TOEFL iBT 2026 'Write an Email' menilai kejelasan tujuan, alasan logis, dan kesopanan nada profesional.", "ref": "TOEFL Dasar • iBT 2026 Email"}, {"id": 729, "cat": "Writing", "examGroup": "TOEFL", "level": "Menengah (B2)", "moduleId": 23, "subType": "TOEFL iBT 2026 • Academic Discussion (Menengah)", "q": "TOEFL iBT 2026 Writing Menengah (Academic Discussion): What makes a 10-minute discussion post score high?", "options": ["Acknowledge a classmate's point briefly, state a clear stance, and add an original reason with a concrete example", "Copy the professor's prompt word for word to reach 100 words quickly", "Agree with both classmates without taking any position of your own", "Write a 500-word five-paragraph essay with three historical quotes"], "ans": 0, "exp": "Rubrik resmi ETS TOEFL iBT 2026 Academic Discussion menghargai kontribusi ide baru yang relevan dan terhubung dengan diskusi kelas.", "ref": "TOEFL Menengah • iBT 2026 Discussion"}, {"id": 730, "cat": "Writing", "examGroup": "TOEFL", "level": "Lanjut (C1–C2)", "moduleId": 23, "subType": "TOEFL iBT 2026 • Counter-Argument & Synthesis (Lanjut)", "q": "TOEFL iBT 2026 Writing Lanjut: Which opening best transitions from a classmate's view to a nuanced counter-argument?", "options": ["Although Lucas rightly notes the upfront cost of campus solar microgrids, he overlooks the long-term resilience they provide during power outages.", "Lucas is totally wrong and knows nothing about solar power.", "I agree with Lucas, and also I disagree with Lucas at the same time.", "Solar microgrids are interesting, so let me define what electricity is."], "ans": 0, "exp": "Menghargai poin lawan bicara secara singkat ('Although Lucas rightly notes...') lalu membalas dengan celah spesifik ('overlooks...') adalah standar Band 5–6 CEFR.", "ref": "TOEFL Lanjut • iBT 2026 Synthesis"}];
+        [...EXTRA_CURATED_EXAM_QUESTIONS, ...CURATED_FILTER_QUESTIONS].forEach(q => {
             if (!QUESTIONS.some(x => x.id === q.id)) QUESTIONS.push(q);
         });
 
-        // Tag existing curated questions with examGroup & level if missing
-        QUESTIONS.forEach(q => {
-            if (!q.examGroup) q.examGroup = q.cat === 'Academic' ? 'IELTS & TOEFL' : (q.cat === 'Grammar' ? 'TOEFL' : 'IELTS & TOEFL');
-            if (!q.level) q.level = 'Menengah (B2)';
+        // Tag existing curated questions with distinct examGroup & level (tidak tercampur!)
+        QUESTIONS.forEach((q, qIdx) => {
+            if (!q.examGroup) {
+                const st = (q.subType || '') + ' ' + (q.ref || '');
+                if (/IELTS/i.test(st) && !/TOEFL/i.test(st)) q.examGroup = 'IELTS';
+                else if (/TOEFL/i.test(st) && !/IELTS/i.test(st)) q.examGroup = 'TOEFL';
+                else if (q.cat === 'Grammar') q.examGroup = qIdx % 2 === 0 ? 'TOEFL' : 'IELTS';
+                else q.examGroup = 'IELTS & TOEFL';
+            }
+            if (!q.level) {
+                const st = (q.subType || '') + ' ' + (q.ref || '');
+                if (/Section 1|Part A|Dasar|Bab 1|Bab 2|Bab 7|Bab 14/i.test(st)) q.level = 'Dasar (A2–B1)';
+                else if (/Section 4|Lecture|Inversion|Subjunctive|Participle|Bab 5|Bab 6|Bab 10|Bab 16/i.test(st)) q.level = 'Lanjut (C1–C2)';
+                else q.level = 'Menengah (B2)';
+            }
         });
 
         // Deterministic PRNG agar ribuan soal konsisten & ID stabil untuk Mistake Bank
@@ -8474,29 +8486,106 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                 }
             }
 
-            // 4B. Audio Listening in Context (untuk Simulasi Nyata 40–50 Soal Listening US/UK!)
-            if (idx % 12 === 0 && v.example && v.example.length >= 35) {
+            // 4B. Audio Listening Terdiferensiasi per Ujian (IELTS UK vs TOEFL US) & Level (Dasar / Menengah / Lanjut)
+            if (idx % 10 === 0 && v.example && v.example.length >= 35) {
+                const isIelts = eg === 'IELTS' || (eg !== 'TOEFL' && idx % 20 === 0);
+                const strictExam = isIelts ? 'IELTS' : 'TOEFL';
+                const accent = isIelts ? 'en-GB' : 'en-US';
                 const correctMean = v.meaning.split(',')[0].trim();
-                const dist = pickDistractors(correctMean, pos, 3, idx + 83, 'meaning');
-                if (dist.length === 3) {
-                    const { options, ans } = arrangeOptions(correctMean, dist, idx + 4);
-                    const isIelts = eg === 'IELTS' || (eg === 'TOEFL & IELTS' && idx % 24 === 0);
-                    QUESTIONS.push({
-                        id: nextId++,
-                        cat: 'Listening',
-                        subType: isIelts ? 'IELTS Audio Vocab (UK)' : 'TOEFL Audio Vocab (US)',
-                        accent: isIelts ? 'en-GB' : 'en-US',
-                        examGroup: eg,
-                        level: lv,
-                        moduleId: 28,
-                        audioTitle: `Audio Kalimat Akademik (${isIelts ? 'British Native' : 'American Native'})`,
-                        audioScript: v.example,
-                        q: `Simak audio di atas. Berdasarkan konteks kalimat yang diucapkan, apa makna paling tepat dari kata "${v.word}"?`,
-                        options,
-                        ans,
-                        exp: `Dalam audio: "${v.example}". Kata "${v.word}" (${pos}) bermakna "${v.meaning}".`,
-                        ref: `Audio Listening • ${lv}`
-                    });
+
+                if (lv === 'Dasar (A2–B1)') {
+                    // DASAR: IELTS Sec 1 Detail vs TOEFL ITP Part A Meaning
+                    const dist = pickDistractors(correctMean, pos, 3, idx + 83, 'meaning');
+                    if (dist.length === 3) {
+                        const { options, ans } = arrangeOptions(correctMean, dist, idx + 4);
+                        QUESTIONS.push({
+                            id: nextId++, cat: 'Listening', examGroup: strictExam, level: lv, accent, moduleId: 28,
+                            subType: isIelts ? 'IELTS Dasar • Sec 1 Detail (UK)' : 'TOEFL Dasar • ITP Part A (US)',
+                            audioTitle: isIelts ? 'IELTS Sec 1 • Daily Context (British)' : 'TOEFL ITP Part A • Short Statement (American)',
+                            audioScript: isIelts ? `Excuse me, I just wanted to mention this: ${v.example}` : `Listen closely to the speaker: ${v.example}`,
+                            q: isIelts
+                                ? `IELTS Section 1 (Dasar): Berdasarkan pernyataan pembicara Inggris di atas, apa arti paling tepat dari "${v.word}"?`
+                                : `TOEFL ITP Part A (Dasar): Apa maksud paling tepat dari kata "${v.word}" yang diucapkan pembicara?`,
+                            options, ans,
+                            exp: `Transkrip: "${v.example}" — "${v.word}" (${pos}) berarti "${v.meaning}".`,
+                            ref: `${strictExam} Listening • ${lv}`
+                        });
+                    }
+                } else if (lv === 'Menengah (B2)') {
+                    // MENENGAH: IELTS Sec 2-3 Paraphrase (Synonym) vs TOEFL iBT 2026 Campus Cloze
+                    if (isIelts && v.syn && v.syn.length > 0) {
+                        const correctSyn = v.syn[0].trim();
+                        const dist = pickDistractors(correctSyn, pos, 3, idx + 91, 'word');
+                        if (dist.length === 3 && !dist.some(d => d.toLowerCase() === v.word.toLowerCase())) {
+                            const { options, ans } = arrangeOptions(correctSyn, dist, idx + 6);
+                            QUESTIONS.push({
+                                id: nextId++, cat: 'Listening', examGroup: 'IELTS', level: lv, accent: 'en-GB', moduleId: 28,
+                                subType: 'IELTS Menengah • Sec 2–3 Paraphrase (UK)',
+                                audioTitle: 'IELTS Sec 2–3 • Paraphrase Check (British)',
+                                audioScript: `During the briefing, the coordinator noted that ${v.example.charAt(0).toLowerCase() + v.example.slice(1)}`,
+                                q: `IELTS Section 2–3 (Paraphrase): Kata mana yang paling akurat memparafrasekan "${v.word}" dalam audio?`,
+                                options, ans,
+                                exp: `Di IELTS Listening Menengah, jawaban sering diparafrase: "${v.word}" (${v.meaning}) bersinonim dengan "${correctSyn}".`,
+                                ref: `IELTS Listening • ${lv}`
+                            });
+                        }
+                    } else {
+                        const wordRe = new RegExp('\b' + v.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\b', 'i');
+                        const distW = pickDistractors(v.word, pos, 3, idx + 97, 'word');
+                        if (wordRe.test(v.example) && distW.length === 3) {
+                            const blanked = v.example.replace(wordRe, '_______');
+                            const { options, ans } = arrangeOptions(v.word, distW, idx + 2);
+                            QUESTIONS.push({
+                                id: nextId++, cat: 'Listening', examGroup: strictExam, level: lv, accent, moduleId: 28,
+                                subType: isIelts ? 'IELTS Menengah • Note Completion (UK)' : 'TOEFL Menengah • iBT Campus Audio (US)',
+                                audioTitle: isIelts ? 'IELTS Sec 3 • Note Completion (British)' : 'TOEFL iBT 2026 • Campus Audio (American)',
+                                audioScript: v.example,
+                                q: isIelts
+                                    ? `IELTS Note Completion: Dengarkan audio lalu lengkapi catatan berikut: "${blanked}"`
+                                    : `TOEFL iBT 2026 (Menengah): Kata kunci apa yang diucapkan pembicara untuk melengkapi: "${blanked}"`,
+                                options, ans,
+                                exp: `Kata yang diucapkan pada audio adalah "${v.word}" (${v.meaning}).`,
+                                ref: `${strictExam} Listening • ${lv}`
+                            });
+                        } else if (v.syn && v.syn.length > 0) {
+                            const correctSyn = v.syn[0].trim();
+                            const distS = pickDistractors(correctSyn, pos, 3, idx + 101, 'word');
+                            if (distS.length === 3 && !distS.some(d => d.toLowerCase() === v.word.toLowerCase())) {
+                                const { options, ans } = arrangeOptions(correctSyn, distS, idx + 3);
+                                QUESTIONS.push({
+                                    id: nextId++, cat: 'Listening', examGroup: strictExam, level: lv, accent, moduleId: 28,
+                                    subType: 'TOEFL Menengah • iBT Campus Paraphrase (US)',
+                                    audioTitle: 'TOEFL iBT 2026 • Campus Paraphrase (American)',
+                                    audioScript: `In the campus discussion, the advisor mentioned: ${v.example}`,
+                                    q: `TOEFL iBT 2026 (Menengah): Padanan kata mana yang paling sesuai dengan makna "${v.word}" dalam audio?`,
+                                    options, ans,
+                                    exp: `Dalam audio: "${v.example}" — "${v.word}" (${v.meaning}) bersinonim dengan "${correctSyn}".`,
+                                    ref: `${strictExam} Listening • ${lv}`
+                                });
+                            }
+                        }
+                    }
+                } else {
+                    // LANJUT (C1-C2): IELTS Sec 4 Academic Lecture Contrast vs TOEFL iBT 2026 Lecture Precision
+                    const hasAnt = v.ant && v.ant.length > 0;
+                    const targetChoice = (!isIelts && hasAnt) ? v.ant[0].trim() : (v.syn && v.syn.length ? v.syn[0].trim() : correctMean);
+                    const fieldMode = (!isIelts && hasAnt) || (v.syn && v.syn.length) ? 'word' : 'meaning';
+                    const dist = pickDistractors(targetChoice, pos, 3, idx + 109, fieldMode);
+                    if (dist.length === 3 && !dist.some(d => d.toLowerCase() === v.word.toLowerCase())) {
+                        const { options, ans } = arrangeOptions(targetChoice, dist, idx + 5);
+                        QUESTIONS.push({
+                            id: nextId++, cat: 'Listening', examGroup: strictExam, level: lv, accent, moduleId: 28,
+                            subType: isIelts ? 'IELTS Lanjut • Sec 4 Lecture Precision (UK)' : 'TOEFL Lanjut • iBT Lecture Contrast (US)',
+                            audioTitle: isIelts ? 'IELTS Sec 4 • Academic Lecture (British)' : 'TOEFL iBT 2026 • Academic Lecture (American)',
+                            audioScript: `In today's seminar, consider this key point: ${v.example}`,
+                            q: (!isIelts && hasAnt)
+                                ? `TOEFL iBT 2026 Lecture (C1–C2): Manakah kata yang BERLAWANAN makna (contrast) dengan "${v.word}" dalam kutipan kuliah?`
+                                : `IELTS Section 4 Lecture (C1–C2): Konsep/padanan mana yang paling tepat mewakili "${v.word}" dalam kuliah di atas?`,
+                            options, ans,
+                            exp: `Kutipan kuliah: "${v.example}" — "${v.word}" (${v.meaning})${(!isIelts && hasAnt) ? ', sehingga lawan katanya adalah "' + targetChoice + '"' : ', padanannya adalah "' + targetChoice + '"'}.`,
+                            ref: `${strictExam} Listening • ${lv}`
+                        });
+                    }
                 }
             }
 
@@ -11560,12 +11649,80 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         showToast(`${cfg.label} (${pool.length} soal • ${Math.round(cfg.sec/60)} mnt) dimulai!`, 'brand');
     }
 
+    function matchesSkillFilter(q) {
+        const ef = quizState.examFilter || 'ALL';
+        const lf = quizState.levelFilter || 'ALL';
+        const eg = q.examGroup || 'IELTS & TOEFL';
+        const okE = ef === 'ALL' || eg === ef || (ef === 'IELTS' && eg.includes('IELTS')) || (ef === 'TOEFL' && eg.includes('TOEFL'));
+        const okL = lf === 'ALL' || (q.level || 'Menengah (B2)') === lf;
+        return okE && okL;
+    }
+
+    function getSkillFilteredPool(catName) {
+        const ef = quizState.examFilter || 'ALL';
+        const allCat = QUESTIONS.filter(q => q.cat === catName);
+        if (ef === 'ALL' && (quizState.levelFilter || 'ALL') === 'ALL') return allCat;
+
+        // Prioritaskan soal eksklusif untuk ujian terpilih (mis. examGroup === 'IELTS' saja, bukan campuran) bila tersedia!
+        const strictExamOnly = ef !== 'ALL'
+            ? allCat.filter(q => q.examGroup === ef && (quizState.levelFilter === 'ALL' || (q.level || 'Menengah (B2)') === quizState.levelFilter))
+            : [];
+        if (strictExamOnly.length > 0) return strictExamOnly;
+
+        return allCat.filter(matchesSkillFilter);
+    }
+
+    function getSkillFormatSummary(catName) {
+        const ef = quizState.examFilter || 'ALL';
+        const lf = quizState.levelFilter || 'ALL';
+        if (catName === 'Listening') {
+            if (ef === 'IELTS' && lf === 'Dasar (A2–B1)') return 'IELTS Sec 1 (UK): Booking, angka, ejaan & detail harian.';
+            if (ef === 'IELTS' && lf === 'Menengah (B2)') return 'IELTS Sec 2–3 (UK): Map, distractor, diskusi & parafrase.';
+            if (ef === 'IELTS' && lf === 'Lanjut (C1–C2)') return 'IELTS Sec 4 (UK): Academic lecture, signposting & inferensi.';
+            if (ef === 'TOEFL' && lf === 'Dasar (A2–B1)') return 'TOEFL ITP Part A (US): Dialog singkat, idiom & pembicara kedua.';
+            if (ef === 'TOEFL' && lf === 'Menengah (B2)') return 'TOEFL iBT 2026 (US): Campus conversation, problem-solution & cloze.';
+            if (ef === 'TOEFL' && lf === 'Lanjut (C1–C2)') return 'TOEFL iBT 2026 (US): Academic lecture, tone/attitude & contrast.';
+            if (ef === 'IELTS') return 'Semua level IELTS Listening (UK): Sec 1 Form → Sec 4 Lecture.';
+            if (ef === 'TOEFL') return 'Semua level TOEFL Listening (US): ITP Part A → iBT 2026 Lecture.';
+            return 'Audio Native US/UK: Cambridge IELTS, TOEFL iBT 2026 & ITP.';
+        }
+        if (catName === 'Reading') {
+            if (ef === 'IELTS' && lf === 'Dasar (A2–B1)') return 'IELTS Dasar: Short-Answer, Word Limit & detail faktual.';
+            if (ef === 'IELTS' && lf === 'Menengah (B2)') return 'IELTS Menengah: TRUE / FALSE / NOT GIVEN & Matching.';
+            if (ef === 'IELTS' && lf === 'Lanjut (C1–C2)') return 'IELTS Lanjut: YES / NO / NOT GIVEN (opini) & sintesis.';
+            if (ef === 'TOEFL' && lf === 'Dasar (A2–B1)') return 'TOEFL Dasar: Main Idea, Factual Detail & Pronoun Reference.';
+            if (ef === 'TOEFL' && lf === 'Menengah (B2)') return 'TOEFL Menengah: Negative Factual (EXCEPT) & Vocab in Context.';
+            if (ef === 'TOEFL' && lf === 'Lanjut (C1–C2)') return 'TOEFL Lanjut: Inference, Author Purpose & Prose Summary.';
+            return 'Bacaan autentik IELTS (T/F/NG) & TOEFL (Reference, EXCEPT, Inference).';
+        }
+        if (catName === 'Grammar') {
+            if (ef === 'IELTS' && lf === 'Dasar (A2–B1)') return 'IELTS Dasar: Countable/Uncountable, Articles & Present/Past.';
+            if (ef === 'IELTS' && lf === 'Menengah (B2)') return 'IELTS Menengah: Cohesion B1–B8, Non-Defining Relative & Passive.';
+            if (ef === 'IELTS' && lf === 'Lanjut (C1–C2)') return 'IELTS Lanjut: Mixed Conditionals, Participles & C1–C2 Accuracy.';
+            if (ef === 'TOEFL' && lf === 'Dasar (A2–B1)') return 'TOEFL Dasar: Transitive/Intransitive, Core Tenses & Basic Clauses.';
+            if (ef === 'TOEFL' && lf === 'Menengah (B2)') return 'TOEFL Menengah: The 5 Principle (SVA), Parallelism & Written Exp.';
+            if (ef === 'TOEFL' && lf === 'Lanjut (C1–C2)') return 'TOEFL Lanjut: Delayed Inversion, Subjunctive & Dangling Modifiers.';
+            return 'TOEFL Structure, IELTS Cohesion, TBI & Verb Forms sesuai level.';
+        }
+        if (catName === 'Writing') {
+            if (ef === 'IELTS' && lf === 'Dasar (A2–B1)') return 'IELTS Dasar: GT Letter Tone, Salutations & struktur dasar.';
+            if (ef === 'IELTS' && lf === 'Menengah (B2)') return 'IELTS Menengah: Task 1 Academic Overview & bahasa tren grafik.';
+            if (ef === 'IELTS' && lf === 'Lanjut (C1–C2)') return 'IELTS Lanjut: Band 8–9 Task 2 Hedging, Simon Method & Cohesion.';
+            if (ef === 'TOEFL' && lf === 'Dasar (A2–B1)') return 'TOEFL iBT 2026 Dasar: Write an Email (nada sopan & tujuan jelas).';
+            if (ef === 'TOEFL' && lf === 'Menengah (B2)') return 'TOEFL iBT 2026 Menengah: Academic Discussion & Predictor Thesis.';
+            if (ef === 'TOEFL' && lf === 'Lanjut (C1–C2)') return 'TOEFL iBT 2026 Lanjut: Counter-Argument Rebuttal & Sintesis C1–C2.';
+            return 'Soal objektif IELTS Task 1/2 & TOEFL iBT 2026 + AI Tutor Esai.';
+        }
+        return `Meaning, Synonym, Antonym & Context Cloze (${ef === 'ALL' ? 'IELTS & TOEFL' : ef} • ${lf === 'ALL' ? 'Semua Level' : lf}).`;
+    }
+
     function renderQuizMenu(container) {
-        const acadCount = QUESTIONS.filter(q => q.cat === 'Academic').length;
-        const gramCount = QUESTIONS.filter(q => q.cat === 'Grammar').length;
-        const readCount = QUESTIONS.filter(q => q.cat === 'Reading').length;
-        const listCount = QUESTIONS.filter(q => q.cat === 'Listening').length;
-        const writCount = QUESTIONS.filter(q => q.cat === 'Writing').length;
+        const listPool = getSkillFilteredPool('Listening');
+        const readPool = getSkillFilteredPool('Reading');
+        const gramPool = getSkillFilteredPool('Grammar');
+        const acadPool = getSkillFilteredPool('Academic');
+        const writPool = getSkillFilteredPool('Writing');
+        const activeFilterLabel = `${quizState.examFilter === 'ALL' ? 'Semua Ujian' : quizState.examFilter} • ${quizState.levelFilter === 'ALL' ? 'Semua Level' : quizState.levelFilter}`;
         const weakMods = getWeakModulesSummary();
         const tabs = [
             { id: 'real', label: 'Simulasi Nyata (Waktu & Soal Asli)', icon: 'fa-stopwatch' },
@@ -11576,7 +11733,7 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         container.innerHTML = `
             <div class="mb-4">
                 <h2 class="font-display text-2xl font-extrabold text-slate-900">Mock Test &amp; Bank Soal (${QUESTIONS.length.toLocaleString('id-ID')} Soal)</h2>
-                <p class="text-sm text-slate-500 mt-1">Pilih Simulasi Ujian Nyata (IELTS, TOEFL iBT 2026, TOEFL ITP) dengan waktu &amp; jumlah soal resmi, atau latihan cepat per skill.</p>
+                <p class="text-sm text-slate-500 mt-1">Pilih Simulasi Ujian Nyata (IELTS, TOEFL iBT 2026, TOEFL ITP) dengan waktu &amp; jumlah soal resmi, atau latihan per skill sesuai ujian &amp; level.</p>
             </div>
 
             <div class="flex flex-wrap gap-2 mb-5">
@@ -11609,8 +11766,8 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                             <div class="space-y-2">
                                 <button onclick="launchRealExam('ibt_reading')" class="w-full p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 flex justify-between items-center text-xs"><span class="font-bold text-emerald-900"><i class="fa-solid fa-book-open mr-1.5"></i>Reading Adaptive</span><span class="font-mono font-bold text-emerald-700">35 Soal • 30m</span></button>
                                 <button onclick="launchRealExam('ibt_listening')" class="w-full p-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 flex justify-between items-center text-xs"><span class="font-bold text-sky-900"><i class="fa-solid fa-headphones mr-1.5"></i>Listening (US)</span><span class="font-mono font-bold text-sky-700">35 Soal • 29m</span></button>
-                                <button onclick="startTimedWritingExam('toefl_disc', 1380, 'Simulasi TOEFL iBT 2026 Writing (23 Mnt)')" class="w-full p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 flex justify-between items-center text-xs"><span class="font-bold text-amber-900"><i class="fa-solid fa-pen-nib mr-1.5"></i>Writing (Email+Disc)</span><span class="font-mono font-bold text-amber-800">2 Task • 23m</span></button>
-                                <button onclick="startTimedSpeakingExam('spk_toefl_int', 480, 'Simulasi TOEFL iBT 2026 Speaking (8 Mnt)')" class="w-full p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 flex justify-between items-center text-xs"><span class="font-bold text-rose-900"><i class="fa-solid fa-microphone mr-1.5"></i>Speaking (2026)</span><span class="font-mono font-bold text-rose-700">Repeat+Int • 8m</span></button>
+                                <button onclick="startTimedWritingExam('toefl_disc', 1380, 'Simulasi TOEFL iBT 2026 Writing — 23 Mnt')" class="w-full p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 flex justify-between items-center text-xs"><span class="font-bold text-amber-900"><i class="fa-solid fa-pen-nib mr-1.5"></i>Writing (Email+Disc)</span><span class="font-mono font-bold text-amber-800">2 Task • 23m</span></button>
+                                <button onclick="startTimedSpeakingExam('spk_toefl_int', 480, 'Simulasi TOEFL iBT 2026 Speaking — 8 Mnt')" class="w-full p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 flex justify-between items-center text-xs"><span class="font-bold text-rose-900"><i class="fa-solid fa-microphone mr-1.5"></i>Speaking (2026)</span><span class="font-mono font-bold text-rose-700">Repeat+Int • 8m</span></button>
                             </div>
                         </div>
                         <button onclick="launchRealExam('ibt_full')" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">Full iBT Objective (70 Soal • 60m)</button>
@@ -11632,39 +11789,87 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                     </div>
                 </div>
             ` : quizMenuTab === 'skills' ? `
-                <!-- Filter Ringkas -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm mb-4 flex flex-wrap items-center justify-between gap-2.5">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        ${['ALL', 'IELTS', 'TOEFL'].map(e => `<button onclick="quizState.examFilter='${e}'; renderCurrentView();" class="px-3 py-1 rounded-lg text-xs font-bold ${quizState.examFilter===e?'bg-brand-600 text-white':'bg-slate-100 text-slate-600'}">${e==='ALL'?'Semua Ujian':e}</button>`).join('')}
-                        ${['ALL', 'Dasar (A2–B1)', 'Menengah (B2)', 'Lanjut (C1–C2)'].map(l => `<button onclick="quizState.levelFilter='${l}'; renderCurrentView();" class="px-2.5 py-1 rounded-lg text-xs font-bold ${quizState.levelFilter===l?'bg-amber-500 text-white':'bg-slate-100 text-slate-600'}">${l==='ALL'?'Semua Level':l}</button>`).join('')}
+                <!-- Filter Ujian, Level & Jumlah Soal (Mengubah Bentuk & Bank Soal Secara Nyata!) -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm mb-4 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${['ALL', 'IELTS', 'TOEFL'].map(e => `<button onclick="quizState.examFilter='${e}'; renderCurrentView();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${quizState.examFilter===e?'bg-brand-600 text-white shadow-sm':'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${e==='ALL'?'Semua Ujian':e}</button>`).join('')}
+                            <span class="text-slate-300 mx-0.5 hidden sm:inline">|</span>
+                            ${['ALL', 'Dasar (A2–B1)', 'Menengah (B2)', 'Lanjut (C1–C2)'].map(l => `<button onclick="quizState.levelFilter='${l}'; renderCurrentView();" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition ${quizState.levelFilter===l?'bg-amber-500 text-white shadow-sm':'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${l==='ALL'?'Semua Level':l}</button>`).join('')}
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] font-bold text-slate-500">Jumlah:</span>
+                            <select onchange="quizState.batchSize=parseInt(this.value,10); renderCurrentView();" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold">
+                                <option value="10" ${quizState.batchSize===10?'selected':''}>10 Soal</option>
+                                <option value="15" ${quizState.batchSize===15?'selected':''}>15 Soal</option>
+                                <option value="25" ${quizState.batchSize===25?'selected':''}>25 Soal</option>
+                                <option value="40" ${quizState.batchSize===40?'selected':''}>40 Soal</option>
+                                <option value="60" ${quizState.batchSize===60?'selected':''}>60 Soal</option>
+                                <option value="100" ${quizState.batchSize===100?'selected':''}>100 Soal</option>
+                                <option value="0" ${quizState.batchSize===0?'selected':''}>Semua Soal (Tanpa Batas)</option>
+                            </select>
+                        </div>
                     </div>
-                    <select onchange="quizState.batchSize=parseInt(this.value,10)||15; renderCurrentView();" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold">
-                        <option value="10" ${quizState.batchSize===10?'selected':''}>10 Soal</option>
-                        <option value="15" ${quizState.batchSize===15?'selected':''}>15 Soal</option>
-                        <option value="25" ${quizState.batchSize===25?'selected':''}>25 Soal</option>
-                        <option value="40" ${quizState.batchSize===40?'selected':''}>40 Soal</option>
-                    </select>
+                    <div class="text-[11px] font-semibold text-slate-500 flex flex-wrap items-center gap-2 pt-1.5 border-t border-slate-100">
+                        <span class="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 font-bold">Filter Aktif: ${activeFilterLabel}</span>
+                        <span>Bentuk soal &amp; jumlah soal di tiap kartu otomatis menyesuaikan ujian &amp; level pilihan Anda.</span>
+                    </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
-                        <div><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">AUDIO US/UK</span><h3 class="font-display font-bold text-base text-slate-900 mt-1.5">Listening Comprehension</h3><p class="text-xs text-slate-500 mt-1 mb-4">${listCount} soal audio Cambridge IELTS, TOEFL iBT 2026 &amp; ITP.</p></div>
-                        <button onclick="launchQuiz('listening')" class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">Latihan Listening</button>
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">${quizState.examFilter==='IELTS'?'UK NATIVE':quizState.examFilter==='TOEFL'?'US NATIVE':'AUDIO US/UK'}</span>
+                                <span class="text-[11px] font-extrabold text-sky-700">${listPool.length} soal cocok</span>
+                            </div>
+                            <h3 class="font-display font-bold text-base text-slate-900 mt-1.5">Listening Comprehension</h3>
+                            <p class="text-xs text-slate-500 mt-1 mb-4">${getSkillFormatSummary('Listening')}</p>
+                        </div>
+                        <button onclick="launchQuiz('listening')" class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">Latihan Listening (${quizState.batchSize===0 ? listPool.length : Math.min(quizState.batchSize||15, listPool.length)} Soal)</button>
                     </div>
                     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
-                        <div><span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-bold">6 PASSAGES</span><h3 class="font-display font-bold text-base text-slate-900 mt-1.5">Reading Comprehension</h3><p class="text-xs text-slate-500 mt-1 mb-4">${readCount} soal bacaan autentik Cambridge IELTS 8, TOEFL Handout &amp; Akademik.</p></div>
-                        <button onclick="launchQuiz('reading')" class="w-full py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Latihan Reading</button>
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-bold">${quizState.examFilter==='ALL'?'READING':quizState.examFilter+' READING'}</span>
+                                <span class="text-[11px] font-extrabold text-teal-700">${readPool.length} soal cocok</span>
+                            </div>
+                            <h3 class="font-display font-bold text-base text-slate-900 mt-1.5">Reading Comprehension</h3>
+                            <p class="text-xs text-slate-500 mt-1 mb-4">${getSkillFormatSummary('Reading')}</p>
+                        </div>
+                        <button onclick="launchQuiz('reading')" class="w-full py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Latihan Reading (${quizState.batchSize===0 ? readPool.length : Math.min(quizState.batchSize||15, readPool.length)} Soal)</button>
                     </div>
                     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
-                        <div><span class="px-2 py-0.5 rounded bg-brand-100 text-brand-800 text-[10px] font-bold">STRUCTURE</span><h3 class="font-display font-bold text-base text-slate-900 mt-1.5">Grammar &amp; Structure</h3><p class="text-xs text-slate-500 mt-1 mb-4">${gramCount} soal TOEFL ITP Structure, TBI &amp; Verb Forms.</p></div>
-                        <button onclick="launchQuiz('grammar')" class="w-full py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">Latihan Grammar</button>
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2 py-0.5 rounded bg-brand-100 text-brand-800 text-[10px] font-bold">${quizState.examFilter==='ALL'?'STRUCTURE':quizState.examFilter+' GRAMMAR'}</span>
+                                <span class="text-[11px] font-extrabold text-brand-700">${gramPool.length} soal cocok</span>
+                            </div>
+                            <h3 class="font-display font-bold text-base text-slate-900 mt-1.5">Grammar &amp; Structure</h3>
+                            <p class="text-xs text-slate-500 mt-1 mb-4">${getSkillFormatSummary('Grammar')}</p>
+                        </div>
+                        <button onclick="launchQuiz('grammar')" class="w-full py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">Latihan Grammar (${quizState.batchSize===0 ? gramPool.length : Math.min(quizState.batchSize||15, gramPool.length)} Soal)</button>
                     </div>
                     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
-                        <div><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">RIBUAN SOAL</span><h3 class="font-display font-bold text-base text-slate-900 mt-1.5">Academic Vocabulary</h3><p class="text-xs text-slate-500 mt-1 mb-4">${acadCount.toLocaleString('id-ID')} soal Meaning, Synonym, Antonym &amp; Cloze dari seluruh e-book Drive.</p></div>
-                        <button onclick="launchQuiz('academic')" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Latihan Vocabulary</button>
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">RIBUAN SOAL</span>
+                                <span class="text-[11px] font-extrabold text-emerald-700">${acadPool.length.toLocaleString('id-ID')} soal cocok</span>
+                            </div>
+                            <h3 class="font-display font-bold text-base text-slate-900 mt-1.5">Academic Vocabulary</h3>
+                            <p class="text-xs text-slate-500 mt-1 mb-4">${getSkillFormatSummary('Academic')}</p>
+                        </div>
+                        <button onclick="launchQuiz('academic')" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Latihan Vocabulary (${quizState.batchSize===0 ? acadPool.length : Math.min(quizState.batchSize||15, acadPool.length)} Soal)</button>
                     </div>
                     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
-                        <div><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">WRITING</span><h3 class="font-display font-bold text-base text-slate-900 mt-1.5">Writing &amp; Cohesion</h3><p class="text-xs text-slate-500 mt-1 mb-4">${writCount} soal objektif + Evaluasi Esai AI Tutor tanpa API Key.</p></div>
-                        <div class="flex gap-1.5"><button onclick="launchQuiz('writing')" class="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Kuis</button><button onclick="aiTutorTab='writing'; navigateTo('aitutor');" class="flex-1 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Tulis Esai</button></div>
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">${quizState.examFilter==='ALL'?'WRITING':quizState.examFilter+' WRITING'}</span>
+                                <span class="text-[11px] font-extrabold text-amber-700">${writPool.length} soal cocok</span>
+                            </div>
+                            <h3 class="font-display font-bold text-base text-slate-900 mt-1.5">Writing &amp; Cohesion</h3>
+                            <p class="text-xs text-slate-500 mt-1 mb-4">${getSkillFormatSummary('Writing')}</p>
+                        </div>
+                        <div class="flex gap-1.5"><button onclick="launchQuiz('writing')" class="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Kuis (${quizState.batchSize===0 ? writPool.length : Math.min(quizState.batchSize||15, writPool.length)})</button><button onclick="aiTutorTab='writing'; navigateTo('aitutor');" class="flex-1 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Tulis Esai</button></div>
                     </div>
                     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
                         <div><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">SPEAKING</span><h3 class="font-display font-bold text-base text-slate-900 mt-1.5">Speaking Coach</h3><p class="text-xs text-slate-500 mt-1 mb-4">IELTS Part 1–3 &amp; TOEFL iBT 2026 Listen &amp; Repeat / Interview.</p></div>
@@ -11699,41 +11904,36 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
     }
 
     function launchQuiz(subMode) {
-        const matchEL = q => {
-            const eg = q.examGroup || 'TOEFL & IELTS';
-            const okE = quizState.examFilter === 'ALL' || eg.includes(quizState.examFilter);
-            const okL = quizState.levelFilter === 'ALL' || (q.level || 'Menengah (B2)') === quizState.levelFilter;
-            return okE && okL;
-        };
-        const limit = quizState.batchSize || 15;
+        const limit = quizState.batchSize === 0 ? 99999 : (quizState.batchSize || 15);
         let pool = [];
         quizState.realExamType = null;
         quizState.realExamLabel = '';
 
-        if (subMode === 'academic') {
-            pool = QUESTIONS.filter(q => q.cat === 'Academic' && matchEL(q));
-            if (!pool.length) pool = QUESTIONS.filter(q => q.cat === 'Academic');
-            pool = shuffle(pool).slice(0, limit);
-        } else if (subMode === 'grammar') {
-            pool = QUESTIONS.filter(q => q.cat === 'Grammar' && matchEL(q));
-            if (!pool.length) pool = QUESTIONS.filter(q => q.cat === 'Grammar');
-            pool = shuffle(pool).slice(0, limit);
-        } else if (subMode === 'reading') {
-            pool = QUESTIONS.filter(q => q.cat === 'Reading');
-        } else if (subMode === 'listening') {
-            const curated = QUESTIONS.filter(q => q.cat === 'Listening' && q.id < 10000);
-            const gen = shuffle(QUESTIONS.filter(q => q.cat === 'Listening' && q.id >= 10000));
-            pool = [...curated, ...gen].slice(0, limit);
-        } else if (subMode === 'writing') {
-            pool = shuffle(QUESTIONS.filter(q => q.cat === 'Writing'));
-        } else if (subMode === 'tryout') {
-            const filtered = QUESTIONS.filter(matchEL);
-            pool = shuffle(filtered.length >= 10 ? filtered : QUESTIONS).slice(0, 25);
+        const pickFiltered = (catName) => {
+            const matched = getSkillFilteredPool(catName);
+            if (!matched.length) return [];
+            // Dahulukan soal kurasi autentik (id < 10000) yang cocok filter, diacak agar variatif, lalu soal generator yang cocok filter
+            const curated = shuffle(matched.filter(q => q.id < 10000));
+            const generated = shuffle(matched.filter(q => q.id >= 10000));
+            return [...curated, ...generated].slice(0, limit);
+        };
+
+        if (subMode === 'academic') pool = pickFiltered('Academic');
+        else if (subMode === 'grammar') pool = pickFiltered('Grammar');
+        else if (subMode === 'reading') pool = pickFiltered('Reading');
+        else if (subMode === 'listening') pool = pickFiltered('Listening');
+        else if (subMode === 'writing') pool = pickFiltered('Writing');
+        else if (subMode === 'tryout') {
+            const filtered = QUESTIONS.filter(matchesSkillFilter);
+            pool = shuffle(filtered.length >= 10 ? filtered : QUESTIONS).slice(0, Math.min(limit, 25));
         } else if (subMode === 'mistakes') {
             pool = shuffle(QUESTIONS.filter(q => state.mistakeBank.includes(q.id)));
         }
 
-        if (!pool.length) { showToast("Tidak ada soal pada kategori ini.", "amber"); return; }
+        if (!pool.length) {
+            showToast(`Belum ada soal untuk filter ${quizState.examFilter} • ${quizState.levelFilter}. Coba pilih Semua Level.`, 'amber');
+            return;
+        }
         quizState.subMode = subMode; quizState.questions = pool; quizState.currentIndex = 0;
         quizState.answers = {}; quizState.flags = {}; quizState.mode = 'running'; quizState.startTime = Date.now();
 
@@ -11762,6 +11962,7 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <button onclick="openModal('Keluar Latihan?','Progres sesi ini tidak disimpan.',()=>{if(quizState.timerInterval)clearInterval(quizState.timerInterval);quizState.mode='menu';renderCurrentView();})" class="text-sm font-semibold text-slate-500 hover:text-rose-600"><i class="fa-solid fa-xmark mr-1"></i> Keluar</button>
                 <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-extrabold">${escapeHtml(q.examGroup || 'IELTS & TOEFL')} • ${escapeHtml(q.level || 'Menengah (B2)')}</span>
                     <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">Soal ${quizState.currentIndex + 1} / ${quizState.questions.length}</span>
                     ${isTryout ? `<span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold"><i class="fa-solid fa-clock mr-1"></i><span id="tryout-timer-el">${formatTime(quizState.timerSeconds)}</span></span>` : ''}
                 </div>
@@ -13931,4 +14132,4 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
     });
     </script>
 </body>
-</html>
+</html>                                        <input id="gate-login-pass" type="${gateShowLoginPass ? 'text' : 'password'}" autocomplete="current-password" required value="${escapeHtml(prefillPass)}" placeholder="••••••••" class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white
