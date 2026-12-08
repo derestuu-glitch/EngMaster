@@ -8881,43 +8881,139 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
 
 
     const AI_WRITING_PROMPTS = [
-        {
-            id: 'ielts_t2', label: 'IELTS Writing Task 2 (Esai ≥250 kata)', minWords: 120, targetWords: 250,
-            prompt: 'Some people believe that artificial intelligence will eventually replace most human teachers in schools. To what extent do you agree or disagree?',
-            sampleDraft: 'Nowadays technology is very big in education. Many people think AI can replace teachers because it is more faster and can give many informations to students. However, I disagree with this idea. Despite of the advantages of AI, teachers are still very important because they give emotional support and moral guidance. Moreover, students look forward to interact with human mentors who understand their feelings. In conclusion, although AI is a useful tool, it cannot completely replace teachers.',
-            modelBand8: 'While artificial intelligence has transformed modern classrooms by offering personalized feedback and instant access to data, I strongly disagree that it will ever replace human teachers entirely. Firstly, education extends far beyond transmitting factual information; teachers cultivate critical thinking, empathy, and ethical judgment through authentic human interaction. For instance, a mentor can discern when a student feels discouraged and adapt their encouragement accordingly—a nuanced social skill algorithms cannot replicate. Furthermore, although digital platforms facilitate independent practice, classroom collaboration led by skilled educators fosters communication and teamwork. Therefore, AI should be integrated as a complementary assistant rather than a substitute for human teachers.'
-        },
-        {
-            id: 'ielts_t1', label: 'IELTS Academic Task 1 (Grafik ≥150 kata)', minWords: 90, targetWords: 150,
-            prompt: 'The chart compares the percentage of renewable energy consumption in four countries (Germany, Japan, Indonesia, and the UK) between 2010 and 2025. Summarize the main features and make relevant comparisons.',
-            sampleDraft: 'The chart shows renewable energy use in four countries from 2010 to 2025. Overall, all countries experienced an upward trend, with Germany leading the group. In 2010, Germany stood at 18 percent and increased dramatically to 48 percent in 2025. Meanwhile, the UK also rose steadily from 10 percent to 38 percent. By contrast, Indonesia and Japan grew more gradually over the same period.',
-            modelBand8: 'The chart illustrates changes in the proportion of renewable energy consumption across Germany, the UK, Japan, and Indonesia from 2010 to 2025. Overall, all four nations recorded substantial growth over the fifteen-year period, with European countries consistently outpacing their Asian counterparts. Specifically, Germany maintained the highest share throughout, surging from 18% in 2010 to nearly half of its total energy mix (48%) by 2025. Similarly, the UK experienced a marked expansion, nearly quadrupling from 10% to 38%. In contrast, Japan and Indonesia showed more gradual progress, rising steadily yet remaining below 25% by the end of the period.'
-        },
-        {
-            id: 'toefl_disc', label: 'TOEFL iBT 2026 — Academic Discussion (≥100 kata)', minWords: 70, targetWords: 110,
-            prompt: 'Professor: Should universities require all undergraduate students to complete a mandatory course in data literacy, regardless of their major? Explain your view and respond to the discussion.',
-            sampleDraft: 'I strongly agree that universities should make data literacy mandatory for every undergraduate student. In today’s digital economy, professionals in every field—from medicine to journalism—must evaluate statistics and identify misleading claims. For example, understanding basic probability helps graduates make rational decisions instead of relying on guesswork. Although some students prefer focusing strictly on their own major, a concise foundational course equips everyone with an essential lifelong skill.',
-            modelBand8: 'I firmly support requiring a foundational data literacy course for all undergraduates. Across contemporary professions—whether healthcare, law, or education—graduates must interpret empirical evidence and discern logical fallacies in public reports. For instance, evaluating sample size and correlation prevents costly misjudgments in policy or business decisions. While critics argue that non-STEM students already face heavy workloads, integrating a practical, one-semester module ensures every graduate enters the workforce with vital analytical competence.'
-        },
-        {
-            id: 'toefl_email', label: 'TOEFL iBT 2026 — Formal Email Task (≥80 kata)', minWords: 60, targetWords: 90,
-            prompt: 'Write a concise, polite email to your academic advisor requesting a brief meeting to discuss switching one of your elective courses before the registration deadline.',
-            sampleDraft: 'Dear Dr. Carter, I hope this email finds you well. I am writing to request a short appointment this week to discuss changing one of my elective courses before Friday’s registration deadline. After reviewing my career goals, I realized that Applied Statistics would be more pertinent to my research than my current elective. Would you be available on Wednesday afternoon or Thursday morning? I look forward to hearing from you. Sincerely yours, Alex.',
-            modelBand8: 'Dear Dr. Carter,\n\nI hope you are having a productive week. I am writing to request a brief advising appointment before Friday’s registration deadline to discuss switching one of my elective courses. After evaluating my postgraduate goals, I believe Applied Statistics would align much more closely with my thesis methodology than my current selection. Could we meet for fifteen minutes on Wednesday afternoon or Thursday morning at your convenience? Thank you for your time, and I look forward to hearing from you.\n\nSincerely yours,\nAlex'
-        },
-        {
-            id: 'ielts_gt1', label: 'IELTS General Training Task 1 (Surat Formal ≥150 kata)', minWords: 90, targetWords: 150,
-            prompt: 'You recently stayed at a hotel and left an important folder in your room. Write a formal letter to the hotel manager describing the folder, explaining why it is urgent, and requesting how it can be returned.',
-            sampleDraft: 'Dear Sir or Madam, I am writing to report that I accidentally left a black leather folder in Room 412 during my stay from 2 to 4 December. The folder contains essential academic documents that I need for a conference next week. Could you please check with your housekeeping staff and let me know if it has been found? I would be grateful if you could arrange courier delivery at my expense. Yours faithfully, Nadia.',
-            modelBand8: 'Dear Sir or Madam,\n\nI am writing to inquire about an important black leather folder that I inadvertently left in Room 412 when I checked out on 4 December. The folder is A4-sized with a silver clasp and contains printed conference slides and research notes.\n\nBecause I am scheduled to present these findings at an international seminar next Tuesday, recovering the documents promptly is vital. Could you please check with your housekeeping department to ascertain whether the item has been handed in to lost property?\n\nIf it has been located, I would greatly appreciate your assistance in dispatching it via express courier to my home address, and I will gladly cover all postage expenses. Please contact me at your earliest convenience.\n\nYours faithfully,\nNadia Pratama'
-        },
-        {
-            id: 'toefl_disc2', label: 'TOEFL iBT 2026 — Academic Discussion 2 (≥100 kata)', minWords: 70, targetWords: 110,
-            prompt: 'Professor: Many cities are banning private cars from historic downtown districts to reduce air pollution. Do you think car-free city centers bring more benefits or drawbacks?',
-            sampleDraft: 'In my view, creating car-free downtown zones produces far greater long-term benefits than drawbacks. Firstly, eliminating vehicle exhaust drastically improves urban air quality and encourages walking or cycling. Secondly, pedestrian-friendly streets often boost revenue for local cafes and small shops. Although commuters initially worry about convenience, investing in reliable electric buses resolves that concern effectively.',
-            modelBand8: 'I strongly believe that establishing car-free downtown districts yields far more benefits than drawbacks. Primarily, restricting private vehicles substantially curtails urban air pollution and noise, transforming historic areas into healthier, more vibrant public spaces. Moreover, empirical evidence from European cities demonstrates that pedestrianized streets consistently attract higher foot traffic, which bolsters local small businesses. While critics contend that commuters may face initial inconvenience, expanding frequent public transit and park-and-ride hubs mitigates this transition smoothly.'
-        }
-    ];
+    {
+        "id": "ielts_t2",
+        "category": "IELTS Task 2",
+        "topic": "Technology & AI",
+        "label": "IELTS Task 2 — AI & Peran Guru (≥250 kata)",
+        "minWords": 120,
+        "targetWords": 250,
+        "prompt": "Some people believe that artificial intelligence will eventually replace most human teachers in schools. To what extent do you agree or disagree?",
+        "sampleDraft": "Nowadays technology is very big in education. Many people think AI can replace teachers because it is more faster and can give many informations to students. However, I disagree with this idea. Despite of the advantages of AI, teachers are still very important because they give emotional support and moral guidance. Moreover, students look forward to interact with human mentors who understand their feelings. In conclusion, although AI is a useful tool, it cannot completely replace teachers.",
+        "modelBand8": "While artificial intelligence has rapidly transformed modern classrooms by delivering personalized drills and instant feedback, I strongly disagree that automated systems will ever replace most human teachers. Although technology can streamline routine instruction, genuine education depends on emotional intelligence, ethical mentorship, and social collaboration that algorithms cannot replicate.\n\nFirstly, teaching extends far beyond transmitting factual knowledge or grading multiple-choice exercises. Skilled educators continuously read subtle emotional cues, recognize when a learner feels anxious or discouraged, and adapt their encouragement accordingly. For instance, a secondary school teacher who notices a normally engaged student withdrawing from class discussions can offer tailored reassurance, contact parents, and rebuild confidence. No predictive software can authentically substitute for that human empathy or serve as a living moral role model during formative years.\n\nFurthermore, schools function as vital social arenas where young people learn to debate respectfully, negotiate disagreements, and cooperate across diverse backgrounds. When a human instructor facilitates a live seminar or group project, students practice spontaneous communication, active listening, and mutual accountability. If classrooms were dominated solely by screen-based tutors, learners might absorb technical facts quickly yet struggle with teamwork and interpersonal resilience once they enter the workplace.\n\nIn conclusion, although artificial intelligence is an invaluable teaching assistant for automating grading and customizing practice materials, it should complement rather than displace human educators. Preserving dedicated human mentors at the center of schooling ensures that young learners develop not only strong academic competence and digital literacy, but also genuine empathy, ethical judgment, and collaborative character for life."
+    },
+    {
+        "id": "ielts_t2_env",
+        "category": "IELTS Task 2",
+        "topic": "Environment & Climate",
+        "label": "IELTS Task 2 — Aksi Iklim Pemerintah vs Individu (≥250 kata)",
+        "minWords": 120,
+        "targetWords": 250,
+        "prompt": "Some argue that environmental problems can only be solved by strict government regulations, while others believe individual lifestyle changes are equally vital. Discuss both views and give your own opinion.",
+        "sampleDraft": "Climate change is a serious issue today. Some people say only government can fix it because big factories make most pollution. On the other hand, individuals also play a role by recycling and saving energy. In my opinion, both are necessary because laws force companies to change while citizens create demand for green products.",
+        "modelBand8": "Addressing escalating environmental degradation has sparked debate over whether structural government legislation or everyday citizen habits carry greater weight. While state intervention is indispensable for curbing industrial emissions at scale, I firmly believe that lasting ecological progress requires binding regulations reinforced by widespread individual action.\n\nOn the one hand, proponents of government-led solutions rightly point out that large corporations and national energy grids account for the vast majority of global carbon output. Individual recycling alone cannot phase out coal-fired power stations or standardize fuel efficiency across millions of vehicles. Through decisive policies—such as carbon pricing, renewable energy subsidies, and strict bans on single-use plastics—governments can reshape entire industries within a decade. For example, European nations that paired emissions caps with investments in high-speed rail achieved steep reductions in transport pollution far faster than voluntary campaigns ever could.\n\nOn the other hand, personal lifestyle choices remain crucial because public demand directly shapes both markets and political will. When millions of households reduce food waste, choose public transit, or favor sustainably sourced goods, companies face immediate commercial pressure to innovate. Equally important, environmentally conscious voters are far more likely to support ambitious climate legislation rather than resist green taxes at the ballot box. Without public participation, even well-crafted laws struggle to gain compliance.\n\nIn conclusion, government regulation and individual responsibility are not competing alternatives, but mutually reinforcing pillars. Strict national policies provide the necessary framework to decarbonize industry, while informed citizen habits sustain the cultural and economic momentum needed for long-term environmental recovery."
+    },
+    {
+        "id": "ielts_t2_edu",
+        "category": "IELTS Task 2",
+        "topic": "Education & Online Learning",
+        "label": "IELTS Task 2 — Kuliah Daring vs Tatap Muka (≥250 kata)",
+        "minWords": 120,
+        "targetWords": 250,
+        "prompt": "University courses are increasingly offered entirely online rather than on traditional campuses. Do the advantages of this trend outweigh the disadvantages?",
+        "sampleDraft": "Online university courses are very popular nowadays. They are cheaper and flexible so working students can study from home. However, students may feel lonely and lack lab practice. Overall, I think the advantages outweigh the disadvantages if universities keep quality high.",
+        "modelBand8": "Over the past decade, higher education institutions worldwide have expanded fully online degree programs as an alternative to conventional campus study. Although remote degrees present genuine drawbacks regarding hands-on training and social isolation, I believe their overall advantages in accessibility and affordability clearly outweigh these limitations.\n\nAdmittedly, studying exclusively online cannot replicate every aspect of campus life. Disciplines such as medicine, chemistry, and mechanical engineering rely heavily on physical laboratories and supervised fieldwork that virtual simulations only partially approximate. Furthermore, without daily face-to-face interactions in lecture halls or student clubs, some undergraduates experience reduced motivation and struggle to build lasting professional networks.\n\nNevertheless, the benefits of online university education are transformative for millions of learners who were previously excluded from higher education. First, digital delivery removes geographical and financial barriers: students in rural regions or developing economies can attend courses taught by leading international scholars without paying exorbitant relocation or dormitory expenses. Second, asynchronous lectures allow working adults and caregivers to balance employment with academic advancement, fostering lifelong upskilling in a rapidly shifting job market. For instance, many mid-career professionals across Asia and Europe now complete accredited data science, education, or business management degrees online while continuing to support their families full-time.\n\nIn conclusion, while traditional campuses remain essential for laboratory-intensive fields, the flexibility, cost savings, and global inclusivity of online university courses offer far greater societal benefits than drawbacks. Adopting thoughtfully structured hybrid models where laboratory work is essential will further bridge the remaining gap without sacrificing global access or educational quality."
+    },
+    {
+        "id": "ielts_t2_health",
+        "category": "IELTS Task 2",
+        "topic": "Public Health & Nutrition",
+        "label": "IELTS Task 2 — Pajak Makanan Cepat Saji vs Edukasi (≥250 kata)",
+        "minWords": 120,
+        "targetWords": 250,
+        "prompt": "To combat rising obesity rates, some governments impose higher taxes on sugary drinks and fast food. Is this an effective measure, or are there better alternatives?",
+        "sampleDraft": "Obesity is increasing in many countries. Raising tax on fast food can stop people from buying unhealthy snacks, especially teenagers. However, poor families might suffer if healthy food is still expensive. Therefore, education and cheaper vegetables are also needed.",
+        "modelBand8": "Rising rates of obesity and diet-related chronic illnesses have prompted several governments to levy higher taxes on sugary beverages and ultra-processed fast food. While fiscal penalties can modestly curb impulse consumption, I contend that taxation alone is insufficient and works far better when paired with nutrition education and subsidies for fresh produce.\n\nThere is credible evidence that targeted health taxes yield measurable short-term gains. When the retail price of sweetened sodas increases, price-sensitive consumers—particularly teenagers—often switch to water or lower-sugar alternatives. Moreover, such levies incentivize beverage manufacturers to reformulate recipes silently to avoid higher tax brackets, as observed following the sugar levy introduced in the United Kingdom. In addition, the resulting public tax revenue can be explicitly ring-fenced to fund local school sports facilities, clean drinking fountains, and preventive community clinics.\n\nHowever, relying solely on taxation carries notable limitations. For low-income families living in urban neighborhoods with limited access to affordable supermarkets, taxing convenient meals without lowering the cost of fresh fruit and vegetables merely strains household budgets without changing dietary habits. Consequently, more comprehensive alternatives are essential. Governments should subsidize locally grown produce, enforce transparent front-of-pack nutritional labeling, and integrate practical cooking and nutrition classes into primary school curricula so young people develop healthy habits early.\n\nIn conclusion, taxing unhealthy food is a useful initial deterrent, yet it cannot resolve the obesity crisis in isolation. Combining modest levies on sugary products with accessible fresh-produce subsidies, transparent nutrition labels, and lifelong school-based dietary education offers a far more equitable and enduring public health solution."
+    },
+    {
+        "id": "ielts_t2_trans",
+        "category": "IELTS Task 2",
+        "topic": "Transport & Urban Cities",
+        "label": "IELTS Task 2 — Transportasi Umum Gratis di Kota (≥250 kata)",
+        "minWords": 120,
+        "targetWords": 250,
+        "prompt": "Some people suggest that making public transport completely free of charge is the best way to solve traffic congestion in major cities. To what extent do you agree or disagree?",
+        "sampleDraft": "Traffic jam is a major problem in big cities. Free buses and trains can attract drivers to leave their cars at home. However, if the trains are slow and crowded, rich drivers will still use cars. So service quality is more important than making it free.",
+        "modelBand8": "Traffic gridlock costs major metropolitan areas billions in lost productivity and severe air pollution each year. Although eliminating fares on buses and trains is an appealing proposal, I only partially agree that free public transport is the most effective solution, as reliability, coverage, and vehicle restrictions play an equally decisive role.\n\nAdmittedly, zero-fare transit can deliver immediate social and environmental advantages. Removing ticket costs lowers daily living expenses for students and low-income workers while encouraging occasional motorists to try municipal buses for short errands. In European cities such as Tallinn and Luxembourg, fare-free public transit policies successfully boosted daily ridership on previously underused routes, reduced ticket inspection overhead, and simplified boarding times.\n\nNevertheless, price is rarely the primary reason affluent commuters cling to private cars. Most drivers prioritize speed, punctuality, comfort, and door-to-door convenience. If a city removes fares but operates infrequent, overcrowded buses stuck in the same traffic lanes as private vehicles, car owners will remain reluctant to switch. Furthermore, sacrificing ticket revenue can deprive transit agencies of vital funding needed to expand rail networks and modernize fleets. Therefore, investing in dedicated bus rapid transit corridors, frequent metro schedules, and congestion charges for private cars in downtown zones addresses congestion far more directly.\n\nIn conclusion, while free public transport promotes social equity and modest ridership growth, it is not a silver bullet for urban gridlock. Ultimately, municipal leaders should focus first on building fast, dependable, and seamlessly connected transit networks funded by balanced fares alongside targeted congestion disincentives for private vehicles."
+    },
+    {
+        "id": "ielts_t1",
+        "category": "IELTS Task 1 Acad",
+        "topic": "Line Graph • Energy",
+        "label": "IELTS Academic Task 1 — Grafik Energi Terbarukan (≥150 kata)",
+        "minWords": 90,
+        "targetWords": 150,
+        "prompt": "The chart compares the percentage of renewable energy consumption in four countries (Germany, the UK, Japan, and Indonesia) between 2010 and 2025. Summarize the main features and make relevant comparisons.",
+        "sampleDraft": "The chart shows renewable energy use in four countries from 2010 to 2025. Overall, all countries experienced an upward trend, with Germany leading the group. In 2010, Germany stood at 18 percent and increased dramatically to 48 percent in 2025. Meanwhile, the UK also rose steadily from 10 percent to 38 percent.",
+        "modelBand8": "The line graph illustrates changes in the proportion of renewable energy consumption across four nations—Germany, the United Kingdom, Japan, and Indonesia—between 2010 and 2025.\n\nOverall, all four countries experienced a clear upward trajectory over the fifteen-year period, with European nations consistently outpacing their Asian counterparts. Notably, Germany maintained the highest share throughout, whereas Indonesia recorded the lowest figure despite steady progress.\n\nIn 2010, Germany led the group at 18%, before surging dramatically to reach nearly half of its total energy mix (48%) by 2025. The United Kingdom followed a similarly rapid path, starting at 10% in 2010 and almost quadrupling to 38% at the end of the period, narrowing the gap with Germany.\n\nBy contrast, growth in the two Asian countries was more gradual. Japan rose steadily from 9% in 2010 to 24% in 2025, while Indonesia climbed modestly from 6% to 19% over the same timeframe, remaining well below European levels."
+    },
+    {
+        "id": "ielts_t1_proc",
+        "category": "IELTS Task 1 Acad",
+        "topic": "Process Diagram • Coffee",
+        "label": "IELTS Academic Task 1 — Diagram Proses Kopi (≥150 kata)",
+        "minWords": 90,
+        "targetWords": 150,
+        "prompt": "The diagram shows the stages involved in producing instant coffee from raw coffee beans. Summarize the information by selecting and reporting the main features.",
+        "sampleDraft": "The diagram explains how instant coffee is made from coffee beans. First, beans are picked and dried under the sun. Then they are roasted and cooled quickly. Next, the beans are ground and mixed with hot water before being frozen and packed into jars.",
+        "modelBand8": "The flow diagram illustrates the linear industrial process by which raw coffee beans are transformed into packaged jars of instant coffee.\n\nOverall, the production sequence comprises eleven distinct stages, beginning with agricultural harvesting and drying, followed by thermal roasting, brewing, and freeze-drying, before culminating in commercial packaging for retail sale.\n\nInitially, ripe coffee beans are hand-picked from plantations and spread outdoors to dry naturally in the sun. Once thoroughly dried, the beans are roasted at high temperatures and then rapidly cooled to preserve their aroma. Subsequently, the cooled beans are fed into a grinder to produce fine coffee powder, which is mixed with hot water and strained to extract a concentrated liquid brew.\n\nIn the final phase, this liquid mixture is frozen into solid slabs and passed through a second grinder to create frozen granules. These granules are then placed inside a vacuum chamber, where remaining moisture evaporates without heat, leaving dry instant coffee ready to be sealed in glass jars."
+    },
+    {
+        "id": "ielts_gt1",
+        "category": "IELTS Task 1 GT",
+        "topic": "Formal Letter • Lost Item",
+        "label": "IELTS GT Task 1 — Surat Formal Barang Tertinggal (≥150 kata)",
+        "minWords": 90,
+        "targetWords": 150,
+        "prompt": "You recently stayed at a hotel and left an important folder in your room. Write a formal letter to the hotel manager describing the folder, explaining why it is urgent, and requesting how it can be returned.",
+        "sampleDraft": "Dear Sir or Madam, I am writing to report that I accidentally left a black leather folder in Room 412 during my stay from 2 to 4 December. The folder contains essential academic documents that I need for a conference next week. Could you please check with your housekeeping staff and let me know if it has been found?",
+        "modelBand8": "Dear Sir or Madam,\n\nI am writing to inquire about an important black leather folder that I inadvertently left behind in Room 412 when I checked out of your hotel on 4 December. The folder is A4-sized with a silver metal clasp and has my initials embossed on the lower right corner. Inside are printed research slides, signed reference letters, and hand-annotated notes.\n\nRecovering this folder promptly is extremely urgent because I am scheduled to present these findings at an international academic conference in Singapore next Tuesday. Unfortunately, several of the signed documents inside are originals that cannot be replaced before my departure.\n\nCould you kindly check with your housekeeping staff and lost-property department to ascertain whether the item has been found? If it is in your custody, I would be deeply grateful if you could dispatch it via express overnight courier to my home address at 18 Jalan Melati, Mataram. I will gladly reimburse all postage costs immediately upon confirmation.\n\nThank you for your prompt assistance.\n\nYours faithfully,\nNadia Pratama"
+    },
+    {
+        "id": "ielts_gt1_inf",
+        "category": "IELTS Task 1 GT",
+        "topic": "Informal Letter • Friend",
+        "label": "IELTS GT Task 1 — Surat Informal ke Teman (≥150 kata)",
+        "minWords": 90,
+        "targetWords": 150,
+        "prompt": "An English-speaking friend is visiting your city for the first time next month. Write an informal letter suggesting places to visit, recommending local food to try, and offering to meet up.",
+        "sampleDraft": "Dear Alex, I am so excited that you are visiting Bali next month! You should definitely visit Ubud rice terraces and Uluwatu Temple for the sunset. Also, don't miss trying Nasi Campur and Sate Lilit. Let me know your flight arrival time so I can pick you up!",
+        "modelBand8": "Dear Alex,\n\nI was over the moon to hear that you're finally flying over to visit my city next month! Since it's your very first trip here, I've already jotted down a few must-see spots so you can make the most of your stay.\n\nFirst, you really shouldn't miss spending a morning exploring the old cultural district and the coastal cliffs at sunset—the ocean views are breathtaking and totally different from the busy downtown streets. If you enjoy nature, we can also take a relaxed day trip up to the highland waterfall, which is only an hour away.\n\nAs for food, get ready for a real treat! You absolutely have to try our signature spiced grilled skewers and traditional slow-cooked rice platter at a lively night market near my neighborhood. Don't worry if you prefer milder spices, as I know the best stalls that adjust the heat level.\n\nSend me your flight details as soon as you book them—I'd love to pick you up from the airport and grab dinner together on your first evening!\n\nBest wishes,\nRaka"
+    },
+    {
+        "id": "toefl_email",
+        "category": "TOEFL iBT 2026",
+        "topic": "Write an Email • Advisor",
+        "label": "TOEFL iBT 2026 — Write an Email: Ganti Mata Kuliah (≥100 kata)",
+        "minWords": 60,
+        "targetWords": 100,
+        "prompt": "Write a concise, polite email to your academic advisor requesting a brief meeting to discuss switching one of your elective courses before the registration deadline.",
+        "sampleDraft": "Dear Dr. Carter, I hope this email finds you well. I am writing to request a short appointment this week to discuss changing one of my elective courses before Friday's registration deadline. After reviewing my career goals, I realized that Applied Statistics would be more pertinent to my research.",
+        "modelBand8": "Subject: Request for Advising Appointment — Elective Course Change\n\nDear Dr. Carter,\n\nI hope you are having a productive week. I am writing to request a brief advising appointment before Friday's add-drop registration deadline to discuss switching one of my spring elective courses.\n\nAfter reviewing the methodology requirements for my upcoming capstone research project, I realized that Applied Statistics would align far more closely with my analytical goals than my current elective, Media History. Before submitting the course change form online, I would greatly appreciate your guidance to ensure this adjustment still satisfies all graduation credit requirements.\n\nWould you be available for a fifteen-minute meeting on Wednesday afternoon or Thursday morning at your convenience? Thank you very much for your time, and I look forward to hearing from you.\n\nSincerely,\nAlex Wijaya"
+    },
+    {
+        "id": "toefl_disc",
+        "category": "TOEFL iBT 2026",
+        "topic": "Academic Discussion • Data Literacy",
+        "label": "TOEFL iBT 2026 — Academic Discussion: Data Literacy (≥120 kata)",
+        "minWords": 70,
+        "targetWords": 120,
+        "prompt": "Professor: Should universities require all undergraduate students to complete a mandatory course in data literacy, regardless of their major? Explain your view and respond to the discussion.",
+        "sampleDraft": "I strongly agree that universities should make data literacy mandatory for every undergraduate student. In today's digital economy, professionals in every field must evaluate statistics and identify misleading claims. Although some students prefer focusing strictly on their own major, a concise foundational course equips everyone with an essential lifelong skill.",
+        "modelBand8": "I firmly agree with Maya that universities should require a foundational data literacy course for every undergraduate, regardless of their academic major. In today's information-saturated economy, graduates across fields as diverse as journalism, public health, law, and education routinely encounter statistical reports and algorithmic recommendations. Knowing how to evaluate sample size, distinguish correlation from causation, and spot misleading charts prevents costly professional misjudgments.\n\nWhile Daniel raises a valid concern that humanities and arts students already carry demanding course loads, data literacy does not need to be an abstract calculus-heavy requirement. Instead, universities can design a practical, one-semester seminar tailored to real-world case studies—such as auditing polling surveys or interpreting public policy budgets. By making quantitative reasoning accessible rather than intimidating, institutions ensure every graduate enters the workforce as a critical, evidence-driven thinker."
+    },
+    {
+        "id": "toefl_disc2",
+        "category": "TOEFL iBT 2026",
+        "topic": "Academic Discussion • Car-Free Cities",
+        "label": "TOEFL iBT 2026 — Academic Discussion: Zona Bebas Mobil (≥120 kata)",
+        "minWords": 70,
+        "targetWords": 120,
+        "prompt": "Professor: Many cities are banning private cars from historic downtown districts to reduce air pollution. Do you think car-free city centers bring more benefits or drawbacks?",
+        "sampleDraft": "In my view, creating car-free downtown zones produces far greater long-term benefits than drawbacks. Firstly, eliminating vehicle exhaust drastically improves urban air quality and encourages walking or cycling. Secondly, pedestrian-friendly streets often boost revenue for local cafes and small shops.",
+        "modelBand8": "In my view, establishing car-free downtown districts brings far greater long-term benefits than drawbacks for both residents and local economies. First and foremost, removing private vehicle traffic dramatically reduces fine particulate pollution and street noise, turning congested historic avenues into safer, healthier public spaces where families and cyclists can move comfortably.\n\nAlthough Sofia worries that banning cars might deter suburban shoppers and hurt downtown retailers, empirical evidence from cities like Madrid and Oslo shows the exact opposite outcome: pedestrianized corridors consistently generate higher foot traffic, which boosts revenue for local cafes, bookstores, and independent shops. Of course, municipal leaders must pair these restrictions with frequent electric shuttle buses and accessible park-and-ride hubs on the city outskirts. When convenient transit alternatives are in place, car-free centers revitalize urban life rather than isolate it."
+    }
+];
 
     const AI_SPEAKING_PROMPTS = [
         {
@@ -9711,25 +9807,173 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
     // 8D. VIEW AI TUTOR (ANALISIS LOKAL TANPA API KEY + SPEAKING + ADAPTIVE PLAN + DRIVE)
     // =========================================================================
     let aiTutorTab = 'writing'; // 'writing' | 'speaking' | 'plan' | 'drive'
-    let aiWritePromptId = 'ielts_t2', aiWriteExamLabel = '', aiWriteTimerSec = 0, aiWriteTimerInt = null;
-    function startTimedWritingExam(promptId, durationSec, label) {
-        aiTutorTab = 'writing';
-        aiWritePromptId = promptId;
-        aiWriteExamLabel = label;
-        aiWriteResult = null;
-        if (aiWriteTimerInt) clearInterval(aiWriteTimerInt);
-        aiWriteTimerSec = durationSec;
-        aiWriteTimerInt = setInterval(() => {
-            aiWriteTimerSec--;
-            const el = document.getElementById('ai-w-exam-timer');
-            if (el) el.textContent = formatTime(aiWriteTimerSec);
-            if (aiWriteTimerSec <= 0) {
-                clearInterval(aiWriteTimerInt); aiWriteTimerInt = null;
-                showToast('Waktu Simulasi Writing selesai! Klik Evaluasi Jawaban.', 'amber');
+    let aiWritePromptId = 'ielts_t2', aiWriteModelCat = 'Semua', aiWriteModelOpen = {};
+    let mockWritingState = {
+        promptId: 'ielts_t2',
+        label: '',
+        packNum: 1,
+        examKey: 'ielts',
+        draft: '',
+        result: null,
+        timerSec: 0,
+        timerInt: null
+    };
+
+    function startTimedWritingExam(promptId, durationSec, label, packNum = 1, examKey = 'ielts') {
+        const pr = AI_WRITING_PROMPTS.find(p => p.id === promptId) || AI_WRITING_PROMPTS[0];
+        if (mockWritingState.timerInt) { clearInterval(mockWritingState.timerInt); mockWritingState.timerInt = null; }
+        if (quizState.timerInterval) { clearInterval(quizState.timerInterval); quizState.timerInterval = null; }
+        mockWritingState = {
+            promptId: pr.id,
+            label: label || `Simulasi Writing • Paket ${packNum}`,
+            packNum,
+            examKey,
+            draft: '',
+            result: null,
+            timerSec: durationSec || 1800,
+            timerInt: null
+        };
+        mockWritingState.timerInt = setInterval(() => {
+            mockWritingState.timerSec--;
+            const el = document.getElementById('mock-w-exam-timer');
+            if (el) el.textContent = formatTime(mockWritingState.timerSec);
+            if (mockWritingState.timerSec <= 0) {
+                clearInterval(mockWritingState.timerInt);
+                mockWritingState.timerInt = null;
+                showToast('Waktu Simulasi Writing habis! Silakan klik Kumpulkan & Nilai.', 'amber');
             }
         }, 1000);
-        navigateTo('aitutor');
-        showToast(`${label} dimulai!`, 'brand');
+        quizState.mode = 'writing_exam';
+        navigateTo('quiz');
+        showToast(`${mockWritingState.label} dimulai di Ruang Ujian Mock Test!`, 'brand');
+    }
+
+    function submitMockWritingExam() {
+        const pr = AI_WRITING_PROMPTS.find(p => p.id === mockWritingState.promptId) || AI_WRITING_PROMPTS[0];
+        const wc = mockWritingState.draft.trim() ? mockWritingState.draft.trim().split(/\s+/).length : 0;
+        if (wc < 15) {
+            showToast('Tulis minimal 15 kata sebelum mengumpulkan simulasi Writing.', 'amber');
+            return;
+        }
+        if (mockWritingState.timerInt) { clearInterval(mockWritingState.timerInt); mockWritingState.timerInt = null; }
+        mockWritingState.result = analyzeWritingLocal(mockWritingState.draft, pr);
+        if (!Array.isArray(state.aiHistory)) state.aiHistory = [];
+        state.aiHistory.unshift({
+            date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }),
+            type: 'Mock Writing',
+            task: `${mockWritingState.label}`,
+            ielts: mockWritingState.result.scores.overallBand.toFixed(1),
+            toefl: mockWritingState.result.scores.toefl2026Band.toFixed(1)
+        });
+        state.aiHistory = state.aiHistory.slice(0, 20);
+        if (!state.completedMockPacks || typeof state.completedMockPacks !== 'object') state.completedMockPacks = {};
+        state.completedMockPacks[`${mockWritingState.examKey}_p${mockWritingState.packNum}_writing`] = mockWritingState.result.scores.overallBand.toFixed(1);
+        saveState();
+        showToast('Simulasi Writing selesai & skor resmi tersimpan!', 'emerald');
+        renderCurrentView();
+    }
+
+    function exitMockWritingExam() {
+        if (mockWritingState.timerInt) { clearInterval(mockWritingState.timerInt); mockWritingState.timerInt = null; }
+        quizState.mode = 'menu';
+        renderCurrentView();
+    }
+
+    function renderMockWritingExam(container) {
+        const pr = AI_WRITING_PROMPTS.find(p => p.id === mockWritingState.promptId) || AI_WRITING_PROMPTS[0];
+        const r = mockWritingState.result;
+        const wc = mockWritingState.draft.trim() ? mockWritingState.draft.trim().split(/\s+/).length : 0;
+        const pct = Math.min(100, Math.round((wc / Math.max(1, pr.targetWords)) * 100));
+
+        container.innerHTML = `
+            <div class="mb-4 p-4 rounded-2xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 shadow-md">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-900 text-[10px] font-extrabold uppercase shrink-0">Ruang Ujian Mock Test</span>
+                    <div class="min-w-0">
+                        <div class="font-display font-extrabold text-sm sm:text-base truncate">${escapeHtml(mockWritingState.label)}</div>
+                        <div class="text-[11px] text-slate-300">Mode Ujian Terpisah • Tanpa contoh jawaban selama pengerjaan</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="px-3 py-1.5 rounded-xl bg-white/10 font-mono text-sm font-extrabold text-emerald-300"><i class="fa-solid fa-clock mr-1.5"></i><span id="mock-w-exam-timer">${formatTime(mockWritingState.timerSec)}</span></span>
+                    <button type="button" onclick="openModal('Keluar Simulasi Writing?','Timer akan dihentikan dan Anda kembali ke menu Mock Test.', exitMockWritingExam)" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Keluar</button>
+                </div>
+            </div>
+
+            ${!r ? `
+                <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+                    <div class="p-4 rounded-2xl bg-brand-50 border border-brand-200 text-xs sm:text-sm text-brand-950 leading-relaxed">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="font-extrabold text-brand-700 uppercase text-[10px]"><i class="fa-solid fa-file-pen mr-1"></i> Soal Resmi (${escapeHtml(pr.category)} • Paket ${mockWritingState.packNum})</span>
+                            <span class="px-2 py-0.5 rounded-md bg-white text-brand-700 text-[10px] font-extrabold">Target Minimal: ${pr.targetWords} Kata</span>
+                        </div>
+                        ${escapeHtml(pr.prompt)}
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-xs font-bold">
+                            <span class="text-slate-600">Lembar Jawaban Ujian (<span id="mock-w-count">${wc}</span> / ${pr.targetWords} kata)</span>
+                            <span id="mock-w-status" class="${wc >= pr.targetWords ? 'text-emerald-600' : 'text-amber-600'}">${wc >= pr.targetWords ? '✓ Target kata tercapai' : `Kurang ${Math.max(0, pr.targetWords - wc)} kata`}</span>
+                        </div>
+                        <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden"><div id="mock-w-bar" class="h-full ${wc >= pr.targetWords ? 'bg-emerald-500' : 'bg-brand-600'} transition-all" style="width:${pct}%"></div></div>
+                        <textarea id="mock-write-ta" rows="11" oninput="mockWritingState.draft=this.value; const n=this.value.trim()?this.value.trim().split(/\s+/).length:0; const c=document.getElementById('mock-w-count'); if(c) c.textContent=n; const s=document.getElementById('mock-w-status'); if(s){s.textContent=n>=${pr.targetWords}?'✓ Target kata tercapai':'Kurang '+Math.max(0,${pr.targetWords}-n)+' kata'; s.className=n>=${pr.targetWords}?'text-emerald-600':'text-amber-600';} const b=document.getElementById('mock-w-bar'); if(b){b.style.width=Math.min(100,Math.round((n/${pr.targetWords})*100))+'%';}" placeholder="Ketik esai atau surat ujian Anda dalam Bahasa Inggris di sini..." class="w-full p-4 rounded-2xl border border-slate-200 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-500">${escapeHtml(mockWritingState.draft)}</textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                        <span class="text-[11px] text-slate-400"><i class="fa-solid fa-shield-halved mr-1"></i>Hasil evaluasi &amp; model jawaban akan tampil setelah Anda mengumpulkan ujian.</span>
+                        <button type="button" onclick="submitMockWritingExam()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition"><i class="fa-solid fa-paper-plane mr-1.5"></i> Kumpulkan &amp; Nilai Ujian</button>
+                    </div>
+                </div>
+            ` : `
+                <div class="space-y-4 fade-in">
+                    <div class="bg-white rounded-3xl border border-emerald-200 p-5 sm:p-6 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">HASIL RESMI SIMULASI WRITING</span>
+                                <h3 class="font-display text-lg font-extrabold text-slate-900 mt-1">${escapeHtml(mockWritingState.label)}</h3>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="exitMockWritingExam()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">Kembali ke Mock Test</button>
+                                <button type="button" onclick="aiTutorTab='writing'; aiWritePromptId='${pr.id}'; aiWriteDraft=mockWritingState.draft; aiWriteResult=mockWritingState.result; exitMockWritingExam(); navigateTo('aitutor');" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Latih Ulang di AI Tutor →</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-center">
+                            <div class="p-3 rounded-2xl bg-brand-600 text-white"><div class="text-[10px] font-bold opacity-85">IELTS Band</div><div class="font-display text-2xl font-extrabold">${r.scores.overallBand.toFixed(1)}</div></div>
+                            <div class="p-3 rounded-2xl bg-sky-600 text-white"><div class="text-[10px] font-bold opacity-85">TOEFL 2026</div><div class="font-display text-2xl font-extrabold">${r.scores.toefl2026Band.toFixed(1)}/6</div></div>
+                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-[10px] font-bold text-slate-500">Task Resp.</div><div class="font-display text-lg font-extrabold text-slate-900">${r.scores.tr.toFixed(1)}</div></div>
+                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-[10px] font-bold text-slate-500">Cohesion</div><div class="font-display text-lg font-extrabold text-slate-900">${r.scores.cc.toFixed(1)}</div></div>
+                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-[10px] font-bold text-slate-500">Lexical</div><div class="font-display text-lg font-extrabold text-slate-900">${r.scores.lr.toFixed(1)}</div></div>
+                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-[10px] font-bold text-slate-500">Grammar</div><div class="font-display text-lg font-extrabold text-slate-900">${r.scores.gr.toFixed(1)}</div></div>
+                        </div>
+                        <div class="mt-3 flex flex-wrap gap-2 text-[11px] text-slate-600">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-semibold">${r.wordCount} kata (target ≥${pr.targetWords}) • ${r.sentenceCount} kalimat</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-semibold">Academic Vocab: ${r.acadHits.length} kata</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 font-semibold">Cohesive Markers: ${r.cohesionHits.length}</span>
+                        </div>
+                    </div>
+
+                    ${r.corrections.length ? `
+                        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-2">
+                            <h4 class="font-display font-bold text-sm text-slate-900">Catatan Koreksi (${r.corrections.length})</h4>
+                            ${r.corrections.map(c => `
+                                <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200 text-xs">
+                                    <div><span class="line-through text-rose-700 font-bold">${escapeHtml(c.found)}</span> → <span class="text-emerald-700 font-extrabold">${escapeHtml(c.fix)}</span></div>
+                                    <p class="text-slate-700 mt-0.5">${escapeHtml(c.exp)}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+
+                    <div class="bg-white rounded-3xl border border-emerald-200 p-5 shadow-sm space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="font-display font-bold text-sm text-emerald-900">Contoh Jawaban Lengkap Band 8.5–9.0 (${pr.modelBand8.split(/\s+/).length} kata)</h4>
+                            <button type="button" onclick="speakText(${JSON.stringify(pr.modelBand8).replace(/"/g, '&quot;')})" class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold"><i class="fa-solid fa-volume-high mr-1"></i>Dengar</button>
+                        </div>
+                        <div class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(pr.modelBand8)}</div>
+                    </div>
+                </div>
+            `}
+        `;
     }
     function startTimedSpeakingExam(promptId, durationSec, label) {
         aiTutorTab = 'speaking';
@@ -9787,16 +10031,16 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
     function renderAiWritingTab(el) {
         const pr = AI_WRITING_PROMPTS.find(p => p.id === aiWritePromptId) || AI_WRITING_PROMPTS[0];
         const r = aiWriteResult;
+        const modelCats = ['Semua', 'IELTS Task 2', 'IELTS Task 1 Acad', 'IELTS Task 1 GT', 'TOEFL iBT 2026'];
+        const filteredModels = aiWriteModelCat === 'Semua'
+            ? AI_WRITING_PROMPTS
+            : AI_WRITING_PROMPTS.filter(p => p.category === aiWriteModelCat);
+
         el.innerHTML = `
-            ${aiWriteTimerInt ? `
-                <div class="mb-4 p-3.5 rounded-2xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2 shadow-sm">
-                    <div class="text-xs font-bold"><i class="fa-solid fa-stopwatch text-amber-400 mr-1.5"></i> ${escapeHtml(aiWriteExamLabel || 'Simulasi Writing Aktif')}</div>
-                    <div class="flex items-center gap-2">
-                        <span id="ai-w-exam-timer" class="font-mono text-base font-extrabold text-emerald-300">${formatTime(aiWriteTimerSec)}</span>
-                        <button onclick="clearInterval(aiWriteTimerInt); aiWriteTimerInt=null; renderCurrentView();" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold">Hentikan Timer</button>
-                    </div>
-                </div>
-            ` : ''}
+            <div class="mb-4 p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="font-bold text-indigo-900"><i class="fa-solid fa-graduation-cap text-indigo-600 mr-1.5"></i> Mode Latihan Mandiri AI Tutor — Bebas eksplorasi contoh esai lengkap &amp; revisi tanpa batas waktu.</div>
+                <button type="button" onclick="quizMenuTab='real'; quizState.mode='menu'; navigateTo('quiz');" class="px-3 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-700 font-bold hover:bg-indigo-100">Butuh Ujian Berwaktu? Buka Mock Test →</button>
+            </div>
             <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm mb-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <label class="text-xs font-bold text-slate-700">Pilih Format Soal Writing:</label>
@@ -9885,6 +10129,56 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                     </div>
                 </div>
             ` : ''}
+
+            <!-- PUSTAKA CONTOH TOPIK ESAI & JAWABAN LENGKAP SESUAI TARGET KATA -->
+            <div class="mt-6 bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold"><i class="fa-solid fa-book-open mr-1"></i> PUSTAKA CONTOH ESAI LENGKAP (${AI_WRITING_PROMPTS.length} TOPIK)</span>
+                        <h3 class="font-display text-lg font-extrabold text-slate-900 mt-1">Contoh Berbagai Jenis Topik &amp; Jawaban Lengkap Sesuai Target Kata</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Pelajari struktur paragraf, kolokasi akademik, dan jumlah kata resmi Band 8.5–9.0 IELTS &amp; Band 6.0 CEFR TOEFL iBT 2026.</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    ${modelCats.map(c => `<button type="button" onclick="aiWriteModelCat='${c}'; renderCurrentView();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${aiWriteModelCat===c?'bg-brand-600 text-white shadow-sm':'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${c}</button>`).join('')}
+                </div>
+                <div class="space-y-3">
+                    ${filteredModels.map(item => {
+                        const wc = item.modelBand8.trim().split(/\s+/).length;
+                        const isOpen = !!aiWriteModelOpen[item.id];
+                        return `
+                            <div class="rounded-2xl border ${isOpen ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200 bg-slate-50/50'} p-4 space-y-2.5">
+                                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+                                    <div class="min-w-0">
+                                        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                            <span class="px-2 py-0.5 rounded-md bg-brand-100 text-brand-800 text-[10px] font-extrabold">${escapeHtml(item.category)}</span>
+                                            <span class="px-2 py-0.5 rounded-md bg-violet-100 text-violet-800 text-[10px] font-bold">${escapeHtml(item.topic || 'Akademik')}</span>
+                                            <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-extrabold"><i class="fa-solid fa-check mr-0.5"></i>${wc} kata (Target ≥${item.targetWords})</span>
+                                        </div>
+                                        <h4 class="font-display font-bold text-sm text-slate-900">${escapeHtml(item.label)}</h4>
+                                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(item.prompt)}</p>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5 shrink-0">
+                                        <button type="button" onclick="aiWriteModelOpen['${item.id}']=!aiWriteModelOpen['${item.id}']; renderCurrentView();" class="px-3 py-1.5 rounded-xl text-xs font-bold ${isOpen ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'}">
+                                            <i class="fa-solid ${isOpen ? 'fa-chevron-up' : 'fa-book-open-reader'} mr-1"></i>${isOpen ? 'Tutup Jawaban' : 'Baca Jawaban Lengkap'}
+                                        </button>
+                                        <button type="button" onclick="aiWritePromptId='${item.id}'; aiWriteDraft=''; aiWriteResult=null; renderCurrentView(); window.scrollTo({top:0,behavior:'smooth'});" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">Latih Topik Ini</button>
+                                    </div>
+                                </div>
+                                ${isOpen ? `
+                                    <div class="pt-3 border-t border-emerald-200/80 space-y-2.5 fade-in">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <span class="text-[11px] font-extrabold text-emerald-800"><i class="fa-solid fa-award mr-1"></i>Model Jawaban Lengkap (${wc} kata • Sesuai Target Resmi)</span>
+                                            <button type="button" onclick="speakText(${JSON.stringify(item.modelBand8).replace(/"/g, '&quot;')})" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold"><i class="fa-solid fa-volume-high mr-1"></i>Dengar Audio Native</button>
+                                        </div>
+                                        <div class="p-4 rounded-2xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(item.modelBand8)}</div>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            </div>
         `;
     }
 
@@ -11584,11 +11878,38 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
 
     function renderQuizView(container) {
         if (quizState.mode === 'menu') renderQuizMenu(container);
+        else if (quizState.mode === 'writing_exam') renderMockWritingExam(container);
         else if (quizState.mode === 'running') renderQuizRunner(container);
         else renderQuizResult(container);
     }
 
     let quizMenuTab = 'real'; // 'real' | 'skills' | 'mistakes'
+    const mockPackSel = { ielts: 1, ibt2026: 1, itp: 1 };
+
+    const MOCK_PACKAGES_META = {
+        ielts: [
+            { pack: 1, title: 'Paket 1 • Cambridge Core & AI Education', writeId: 'ielts_t2', speakId: 'spk_ielts1' },
+            { pack: 2, title: 'Paket 2 • Climate, Energy & Environment', writeId: 'ielts_t2_env', speakId: 'spk_ielts2' },
+            { pack: 3, title: 'Paket 3 • Higher Education & Online Study', writeId: 'ielts_t2_edu', speakId: 'spk_ielts1' },
+            { pack: 4, title: 'Paket 4 • Public Health & Nutrition Policy', writeId: 'ielts_t2_health', speakId: 'spk_ielts2' },
+            { pack: 5, title: 'Paket 5 • Urban Transit & Band 8–9 Challenge', writeId: 'ielts_t2_trans', speakId: 'spk_ielts2' }
+        ],
+        ibt2026: [
+            { pack: 1, title: 'Paket 1 • ETS 2026 Set 1 (Data Literacy)', writeId: 'toefl_disc', speakId: 'spk_toefl_int' },
+            { pack: 2, title: 'Paket 2 • ETS 2026 Set 2 (Car-Free Cities)', writeId: 'toefl_disc2', speakId: 'spk_toefl_rep' },
+            { pack: 3, title: 'Paket 3 • ETS 2026 Set 3 (Campus Email)', writeId: 'toefl_email', speakId: 'spk_toefl_int' },
+            { pack: 4, title: 'Paket 4 • ETS 2026 Set 4 (Tech & Education)', writeId: 'ielts_t2_edu', speakId: 'spk_toefl_rep' },
+            { pack: 5, title: 'Paket 5 • ETS 2026 Set 5 (Band 6 Mastery)', writeId: 'toefl_disc', speakId: 'spk_toefl_int' }
+        ],
+        itp: [
+            { pack: 1, title: 'Paket 1 • Cliffs Practice Test 1 (Core)', ref: 'Cliffs TOEFL' },
+            { pack: 2, title: 'Paket 2 • Cliffs Practice Test 2 (SVA & Science)', ref: 'Cliffs TOEFL' },
+            { pack: 3, title: 'Paket 3 • Cliffs Practice Test 3 (Inversion)', ref: 'Cliffs TOEFL' },
+            { pack: 4, title: 'Paket 4 • TOEFL Survivors Set 4 (5 Principle)', ref: 'TOEFL Survivors' },
+            { pack: 5, title: 'Paket 5 • Full Institutional Mastery (600+)', ref: 'ETS ITP Standard' }
+        ]
+    };
+
     const REAL_EXAM_PRESETS = {
         ielts_listening: { label: 'IELTS Listening Simulation', examType: 'ielts', count: 40, sec: 1800, pool: 'Listening' },
         ielts_reading:   { label: 'IELTS Reading Simulation', examType: 'ielts', count: 40, sec: 3600, pool: 'ReadingMix' },
@@ -11601,36 +11922,57 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         itp_full:        { label: 'Full TOEFL ITP (Level 1)', examType: 'itp', count: 140, sec: 6900, pool: 'ITPMix' }
     };
 
-    function launchRealExam(presetKey) {
+    function pickPackQuestions(arr, count, packNum, salt = 1) {
+        if (!arr.length) return [];
+        // Deterministik seeded order + offset per paket (Paket 1..5 mendapat variasi soal berbeda!)
+        const seeded = [...arr].sort((a, b) => {
+            const ha = ((a.id * 2654435761 + salt * 97) >>> 0) % 100003;
+            const hb = ((b.id * 2654435761 + salt * 97) >>> 0) % 100003;
+            return ha - hb;
+        });
+        const start = ((packNum - 1) * count) % seeded.length;
+        const out = [];
+        for (let i = 0; i < Math.min(count, seeded.length); i++) {
+            out.push(seeded[(start + i) % seeded.length]);
+        }
+        return out;
+    }
+
+    function launchRealExam(presetKey, packNum = null) {
         const cfg = REAL_EXAM_PRESETS[presetKey];
         if (!cfg) return;
+        const pNum = packNum || mockPackSel[cfg.examType] || 1;
+        const preferExam = cfg.examType === 'ielts' ? 'IELTS' : 'TOEFL';
+        const getByCat = (catName) => {
+            const strict = QUESTIONS.filter(q => q.cat === catName && (q.examGroup === preferExam || (q.examGroup || '').includes(preferExam)));
+            return strict.length >= 20 ? strict : QUESTIONS.filter(q => q.cat === catName);
+        };
+
         let pool = [];
         if (cfg.pool === 'Listening') {
-            const curatedL = QUESTIONS.filter(q => q.cat === 'Listening' && q.id < 10000);
-            const genL = shuffle(QUESTIONS.filter(q => q.cat === 'Listening' && q.id >= 10000));
-            pool = [...curatedL, ...genL].slice(0, cfg.count);
+            pool = pickPackQuestions(getByCat('Listening'), cfg.count, pNum, 11 + (cfg.examType === 'ielts' ? 1 : 2));
         } else if (cfg.pool === 'Grammar') {
-            const curatedG = shuffle(QUESTIONS.filter(q => q.cat === 'Grammar' && q.id < 10000));
-            const genG = shuffle(QUESTIONS.filter(q => q.cat === 'Grammar' && q.id >= 10000));
-            pool = [...curatedG, ...genG].slice(0, cfg.count);
+            pool = pickPackQuestions(getByCat('Grammar'), cfg.count, pNum, 23);
         } else if (cfg.pool === 'ReadingMix') {
-            const curatedR = QUESTIONS.filter(q => q.cat === 'Reading');
-            const acadR = shuffle(QUESTIONS.filter(q => q.cat === 'Academic'));
-            pool = [...curatedR, ...acadR].slice(0, cfg.count);
+            const curR = pickPackQuestions(getByCat('Reading'), Math.min(8, getByCat('Reading').length), pNum, 31);
+            const acadR = pickPackQuestions(getByCat('Academic'), Math.max(0, cfg.count - curR.length), pNum, 37);
+            pool = [...curR, ...acadR].slice(0, cfg.count);
         } else if (cfg.pool === 'ITPMix') {
-            const lPart = [...QUESTIONS.filter(q => q.cat === 'Listening' && q.id < 10000), ...shuffle(QUESTIONS.filter(q => q.cat === 'Listening' && q.id >= 10000))].slice(0, 50);
-            const gPart = [...shuffle(QUESTIONS.filter(q => q.cat === 'Grammar' && q.id < 10000)), ...shuffle(QUESTIONS.filter(q => q.cat === 'Grammar' && q.id >= 10000))].slice(0, 40);
-            const rPart = [...QUESTIONS.filter(q => q.cat === 'Reading'), ...shuffle(QUESTIONS.filter(q => q.cat === 'Academic'))].slice(0, 50);
-            pool = [...lPart, ...gPart, ...rPart];
+            const lPart = pickPackQuestions(getByCat('Listening'), 50, pNum, 41);
+            const gPart = pickPackQuestions(getByCat('Grammar'), 40, pNum, 43);
+            const curR = pickPackQuestions(getByCat('Reading'), Math.min(8, getByCat('Reading').length), pNum, 47);
+            const acadR = pickPackQuestions(getByCat('Academic'), 50 - curR.length, pNum, 53);
+            pool = [...lPart, ...gPart, ...curR, ...acadR];
         } else {
-            const lPart = shuffle(QUESTIONS.filter(q => q.cat === 'Listening')).slice(0, 35);
-            const rPart = [...QUESTIONS.filter(q => q.cat === 'Reading'), ...shuffle(QUESTIONS.filter(q => q.cat === 'Academic'))].slice(0, 35);
-            pool = [...rPart, ...lPart];
+            const curR = pickPackQuestions(getByCat('Reading'), Math.min(8, getByCat('Reading').length), pNum, 59);
+            const acadR = pickPackQuestions(getByCat('Academic'), 35 - curR.length, pNum, 61);
+            const lPart = pickPackQuestions(getByCat('Listening'), 35, pNum, 67);
+            pool = [...curR, ...acadR, ...lPart];
         }
 
         quizState.subMode = 'tryout';
         quizState.realExamType = cfg.examType;
-        quizState.realExamLabel = cfg.label;
+        quizState.realExamLabel = `${cfg.label} • Paket ${pNum}`;
         quizState.questions = pool;
         quizState.currentIndex = 0;
         quizState.answers = {};
@@ -11646,7 +11988,7 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             if (quizState.timerSeconds <= 0) { clearInterval(quizState.timerInterval); finishQuiz(); }
         }, 1000);
         navigateTo('quiz');
-        showToast(`${cfg.label} (${pool.length} soal • ${Math.round(cfg.sec/60)} mnt) dimulai!`, 'brand');
+        showToast(`${cfg.label} Paket ${pNum} (${pool.length} soal • ${Math.round(cfg.sec/60)} mnt) dimulai!`, 'brand');
     }
 
     function matchesSkillFilter(q) {
@@ -11740,55 +12082,82 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                 ${tabs.map(t => `<button onclick="quizMenuTab='${t.id}'; renderCurrentView();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${quizMenuTab===t.id?'bg-brand-600 text-white shadow-sm':'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}"><i class="fa-solid ${t.icon} mr-1.5"></i>${t.label}</button>`).join('')}
             </div>
 
-            ${quizMenuTab === 'real' ? `
+            ${quizMenuTab === 'real' ? (() => {
+                const ieltsMeta = MOCK_PACKAGES_META.ielts[mockPackSel.ielts - 1] || MOCK_PACKAGES_META.ielts[0];
+                const ibtMeta = MOCK_PACKAGES_META.ibt2026[mockPackSel.ibt2026 - 1] || MOCK_PACKAGES_META.ibt2026[0];
+                const itpMeta = MOCK_PACKAGES_META.itp[mockPackSel.itp - 1] || MOCK_PACKAGES_META.itp[0];
+                const renderPackPills = (examKey, activeClr) => `
+                    <div class="grid grid-cols-5 gap-1 mb-2.5">
+                        ${[1,2,3,4,5].map(n => `
+                            <button type="button" onclick="mockPackSel['${examKey}']=${n}; renderCurrentView();" class="py-1.5 rounded-lg text-[11px] font-extrabold transition ${mockPackSel[examKey]===n ? activeClr + ' text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">P${n}</button>
+                        `).join('')}
+                    </div>
+                `;
+                return `
+                <div class="mb-4 p-3 rounded-2xl bg-brand-50 border border-brand-200 text-xs text-brand-900 flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-bold"><i class="fa-solid fa-layer-group text-brand-600 mr-1.5"></i> Tersedia <strong>15 Paket Simulasi</strong> (5 Paket IELTS • 5 Paket TOEFL iBT 2026 • 5 Paket TOEFL ITP) dengan soal &amp; topik berbeda di setiap paket.</span>
+                    <span class="text-[11px] font-semibold text-brand-700">Simulasi Writing kini berjalan terpisah di Ruang Ujian Mock Test.</span>
+                </div>
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                    <!-- SIMULASI NYATA IELTS -->
+                    <!-- SIMULASI NYATA IELTS (5 PAKET) -->
                     <div class="bg-white rounded-3xl border border-indigo-200 p-5 shadow-sm flex flex-col justify-between space-y-3">
                         <div>
-                            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold">IELTS • BAND 0–9</span>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold">IELTS • 5 PAKET</span>
+                                <span class="text-[10px] font-bold text-indigo-600">Band 0–9</span>
+                            </div>
                             <h3 class="font-display font-extrabold text-base text-slate-900 mt-2 mb-1">Simulasi Nyata IELTS</h3>
-                            <p class="text-xs text-slate-500 mb-3">Durasi &amp; jumlah soal mengikuti format resmi IELTS Official.</p>
+                            <p class="text-[11px] font-semibold text-indigo-700 mb-2.5 truncate">${escapeHtml(ieltsMeta.title)}</p>
+                            ${renderPackPills('ielts', 'bg-indigo-600')}
                             <div class="space-y-2">
-                                <button onclick="launchRealExam('ielts_listening')" class="w-full p-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 flex justify-between items-center text-xs"><span class="font-bold text-sky-900"><i class="fa-solid fa-headphones mr-1.5"></i>Listening (UK)</span><span class="font-mono font-bold text-sky-700">40 Soal • 30m</span></button>
-                                <button onclick="launchRealExam('ielts_reading')" class="w-full p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 flex justify-between items-center text-xs"><span class="font-bold text-emerald-900"><i class="fa-solid fa-book-open mr-1.5"></i>Reading</span><span class="font-mono font-bold text-emerald-700">40 Soal • 60m</span></button>
-                                <button onclick="startTimedWritingExam('ielts_t2', 3600, 'Simulasi IELTS Writing — 60 Mnt')" class="w-full p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 flex justify-between items-center text-xs"><span class="font-bold text-amber-900"><i class="fa-solid fa-pen-nib mr-1.5"></i>Writing (T1+T2)</span><span class="font-mono font-bold text-amber-800">2 Task • 60m</span></button>
-                                <button onclick="startTimedSpeakingExam('spk_ielts1', 840, 'Simulasi IELTS Speaking — 14 Mnt')" class="w-full p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 flex justify-between items-center text-xs"><span class="font-bold text-rose-900"><i class="fa-solid fa-microphone mr-1.5"></i>Speaking (P1–3)</span><span class="font-mono font-bold text-rose-700">3 Part • 14m</span></button>
+                                <button onclick="launchRealExam('ielts_listening', ${ieltsMeta.pack})" class="w-full p-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 flex justify-between items-center text-xs"><span class="font-bold text-sky-900"><i class="fa-solid fa-headphones mr-1.5"></i>Listening P${ieltsMeta.pack} (UK)</span><span class="font-mono font-bold text-sky-700">40 Soal • 30m</span></button>
+                                <button onclick="launchRealExam('ielts_reading', ${ieltsMeta.pack})" class="w-full p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 flex justify-between items-center text-xs"><span class="font-bold text-emerald-900"><i class="fa-solid fa-book-open mr-1.5"></i>Reading P${ieltsMeta.pack}</span><span class="font-mono font-bold text-emerald-700">40 Soal • 60m</span></button>
+                                <button onclick="startTimedWritingExam('${ieltsMeta.writeId}', 3600, 'Simulasi IELTS Writing • Paket ${ieltsMeta.pack}', ${ieltsMeta.pack}, 'ielts')" class="w-full p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 flex justify-between items-center text-xs"><span class="font-bold text-amber-900"><i class="fa-solid fa-pen-nib mr-1.5"></i>Writing P${ieltsMeta.pack} (Ujian)</span><span class="font-mono font-bold text-amber-800">2 Task • 60m</span></button>
+                                <button onclick="startTimedSpeakingExam('${ieltsMeta.speakId}', 840, 'Simulasi IELTS Speaking • Paket ${ieltsMeta.pack}')" class="w-full p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 flex justify-between items-center text-xs"><span class="font-bold text-rose-900"><i class="fa-solid fa-microphone mr-1.5"></i>Speaking P${ieltsMeta.pack}</span><span class="font-mono font-bold text-rose-700">3 Part • 14m</span></button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- SIMULASI NYATA TOEFL iBT 2026 -->
+                    <!-- SIMULASI NYATA TOEFL iBT 2026 (5 PAKET) -->
                     <div class="bg-white rounded-3xl border border-sky-200 p-5 shadow-sm flex flex-col justify-between space-y-3">
                         <div>
-                            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-extrabold">TOEFL iBT 2026 • BAND 1–6 CEFR</span>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-extrabold">TOEFL iBT 2026 • 5 PAKET</span>
+                                <span class="text-[10px] font-bold text-sky-600">Band 1–6 CEFR</span>
+                            </div>
                             <h3 class="font-display font-extrabold text-base text-slate-900 mt-2 mb-1">Simulasi TOEFL iBT 2026</h3>
-                            <p class="text-xs text-slate-500 mb-3">Format baru ETS (~90 mnt total) + konversi skor 0–120.</p>
+                            <p class="text-[11px] font-semibold text-sky-700 mb-2.5 truncate">${escapeHtml(ibtMeta.title)}</p>
+                            ${renderPackPills('ibt2026', 'bg-sky-600')}
                             <div class="space-y-2">
-                                <button onclick="launchRealExam('ibt_reading')" class="w-full p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 flex justify-between items-center text-xs"><span class="font-bold text-emerald-900"><i class="fa-solid fa-book-open mr-1.5"></i>Reading Adaptive</span><span class="font-mono font-bold text-emerald-700">35 Soal • 30m</span></button>
-                                <button onclick="launchRealExam('ibt_listening')" class="w-full p-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 flex justify-between items-center text-xs"><span class="font-bold text-sky-900"><i class="fa-solid fa-headphones mr-1.5"></i>Listening (US)</span><span class="font-mono font-bold text-sky-700">35 Soal • 29m</span></button>
-                                <button onclick="startTimedWritingExam('toefl_disc', 1380, 'Simulasi TOEFL iBT 2026 Writing — 23 Mnt')" class="w-full p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 flex justify-between items-center text-xs"><span class="font-bold text-amber-900"><i class="fa-solid fa-pen-nib mr-1.5"></i>Writing (Email+Disc)</span><span class="font-mono font-bold text-amber-800">2 Task • 23m</span></button>
-                                <button onclick="startTimedSpeakingExam('spk_toefl_int', 480, 'Simulasi TOEFL iBT 2026 Speaking — 8 Mnt')" class="w-full p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 flex justify-between items-center text-xs"><span class="font-bold text-rose-900"><i class="fa-solid fa-microphone mr-1.5"></i>Speaking (2026)</span><span class="font-mono font-bold text-rose-700">Repeat+Int • 8m</span></button>
+                                <button onclick="launchRealExam('ibt_reading', ${ibtMeta.pack})" class="w-full p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 flex justify-between items-center text-xs"><span class="font-bold text-emerald-900"><i class="fa-solid fa-book-open mr-1.5"></i>Reading P${ibtMeta.pack} Adaptive</span><span class="font-mono font-bold text-emerald-700">35 Soal • 30m</span></button>
+                                <button onclick="launchRealExam('ibt_listening', ${ibtMeta.pack})" class="w-full p-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 flex justify-between items-center text-xs"><span class="font-bold text-sky-900"><i class="fa-solid fa-headphones mr-1.5"></i>Listening P${ibtMeta.pack} (US)</span><span class="font-mono font-bold text-sky-700">35 Soal • 29m</span></button>
+                                <button onclick="startTimedWritingExam('${ibtMeta.writeId}', 1380, 'Simulasi TOEFL iBT 2026 Writing • Paket ${ibtMeta.pack}', ${ibtMeta.pack}, 'ibt2026')" class="w-full p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 flex justify-between items-center text-xs"><span class="font-bold text-amber-900"><i class="fa-solid fa-pen-nib mr-1.5"></i>Writing P${ibtMeta.pack} (Ujian)</span><span class="font-mono font-bold text-amber-800">2 Task • 23m</span></button>
+                                <button onclick="startTimedSpeakingExam('${ibtMeta.speakId}', 480, 'Simulasi TOEFL iBT 2026 Speaking • Paket ${ibtMeta.pack}')" class="w-full p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 flex justify-between items-center text-xs"><span class="font-bold text-rose-900"><i class="fa-solid fa-microphone mr-1.5"></i>Speaking P${ibtMeta.pack} (2026)</span><span class="font-mono font-bold text-rose-700">Repeat+Int • 8m</span></button>
                             </div>
                         </div>
-                        <button onclick="launchRealExam('ibt_full')" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">Full iBT Objective (70 Soal • 60m)</button>
+                        <button onclick="launchRealExam('ibt_full', ${ibtMeta.pack})" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">Full iBT Paket ${ibtMeta.pack} (70 Soal • 60m)</button>
                     </div>
 
-                    <!-- SIMULASI NYATA TOEFL ITP -->
+                    <!-- SIMULASI NYATA TOEFL ITP (5 PAKET) -->
                     <div class="bg-white rounded-3xl border border-brand-200 p-5 shadow-sm flex flex-col justify-between space-y-3">
                         <div>
-                            <span class="px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-800 text-[10px] font-extrabold">TOEFL ITP • SKALA 310–677</span>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-800 text-[10px] font-extrabold">TOEFL ITP • 5 PAKET</span>
+                                <span class="text-[10px] font-bold text-brand-600">Skala 310–677</span>
+                            </div>
                             <h3 class="font-display font-extrabold text-base text-slate-900 mt-2 mb-1">Simulasi TOEFL ITP Level 1</h3>
-                            <p class="text-xs text-slate-500 mb-3">3 seksi institusional resmi lengkap dengan skor 310–677.</p>
+                            <p class="text-[11px] font-semibold text-brand-700 mb-2.5 truncate">${escapeHtml(itpMeta.title)}</p>
+                            ${renderPackPills('itp', 'bg-brand-600')}
                             <div class="space-y-2">
-                                <button onclick="launchRealExam('itp_listening')" class="w-full p-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 flex justify-between items-center text-xs"><span class="font-bold text-sky-900"><i class="fa-solid fa-headphones mr-1.5"></i>Sec 1: Listening</span><span class="font-mono font-bold text-sky-700">50 Soal • 35m</span></button>
-                                <button onclick="launchRealExam('itp_structure')" class="w-full p-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 flex justify-between items-center text-xs"><span class="font-bold text-brand-900"><i class="fa-solid fa-spell-check mr-1.5"></i>Sec 2: Structure</span><span class="font-mono font-bold text-brand-700">40 Soal • 25m</span></button>
-                                <button onclick="launchRealExam('itp_reading')" class="w-full p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 flex justify-between items-center text-xs"><span class="font-bold text-emerald-900"><i class="fa-solid fa-book-open mr-1.5"></i>Sec 3: Reading</span><span class="font-mono font-bold text-emerald-700">50 Soal • 55m</span></button>
+                                <button onclick="launchRealExam('itp_listening', ${itpMeta.pack})" class="w-full p-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 flex justify-between items-center text-xs"><span class="font-bold text-sky-900"><i class="fa-solid fa-headphones mr-1.5"></i>Sec 1: Listening P${itpMeta.pack}</span><span class="font-mono font-bold text-sky-700">50 Soal • 35m</span></button>
+                                <button onclick="launchRealExam('itp_structure', ${itpMeta.pack})" class="w-full p-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 flex justify-between items-center text-xs"><span class="font-bold text-brand-900"><i class="fa-solid fa-spell-check mr-1.5"></i>Sec 2: Structure P${itpMeta.pack}</span><span class="font-mono font-bold text-brand-700">40 Soal • 25m</span></button>
+                                <button onclick="launchRealExam('itp_reading', ${itpMeta.pack})" class="w-full p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 flex justify-between items-center text-xs"><span class="font-bold text-emerald-900"><i class="fa-solid fa-book-open mr-1.5"></i>Sec 3: Reading P${itpMeta.pack}</span><span class="font-mono font-bold text-emerald-700">50 Soal • 55m</span></button>
                             </div>
                         </div>
-                        <button onclick="launchRealExam('itp_full')" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">Full TOEFL ITP (140 Soal • 115m)</button>
+                        <button onclick="launchRealExam('itp_full', ${itpMeta.pack})" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">Full TOEFL ITP Paket ${itpMeta.pack} (140 Soal • 115m)</button>
                     </div>
-                </div>
-            ` : quizMenuTab === 'skills' ? `
+                </div>`;
+            })() : quizMenuTab === 'skills' ? `
                 <!-- Filter Ujian, Level & Jumlah Soal (Mengubah Bentuk & Bank Soal Secara Nyata!) -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm mb-4 space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2.5">
@@ -14132,4 +14501,4 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
     });
     </script>
 </body>
-</html>                                        <input id="gate-login-pass" type="${gateShowLoginPass ? 'text' : 'password'}" autocomplete="current-password" required value="${escapeHtml(prefillPass)}" placeholder="••••••••" class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white
+</html>                const
