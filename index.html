@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>EngMaster Pro — Smart English Mastery</title>
     <!-- Meta Status Bar HP & PWA (Satu theme-color tanpa atribut media agar selalu sinkron real-time) -->
     <meta name="theme-color" id="meta-theme-color" content="#4f46e5">
@@ -125,11 +125,49 @@
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-        /* Cegah auto-zoom input pada iOS Safari & Chrome Mobile */
-        @media (max-width: 767px) {
+        /* Kompatibilitas lintas perangkat (HP, Tablet, PC) & browser (Safari, Chrome, Edge, Firefox) */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            overflow-x: clip;
+        }
+        #app-shell, #app-main-area {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+        .backdrop-blur-sm {
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+        }
+        .backdrop-blur {
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+        }
+        /* Cegah auto-zoom input pada iOS Safari & Chrome Mobile/Tablet */
+        @media (max-width: 1023px) {
             input, textarea, select {
                 font-size: 16px !important;
             }
+        }
+        /* Dukungan Safari lama yang belum mendukung dvh */
+        .h-screen-safe {
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+        #auth-gate-screen {
+            height: 100vh;
+            height: 100dvh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        html.dark #formula-term-modal > div {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+        html.dark #mobile-drawer-panel {
+            background-color: #0f172a !important;
+            border-color: #1e293b !important;
         }
         button, a, label {
             touch-action: manipulation;
@@ -372,15 +410,15 @@
     <div id="status-bar-backdrop" class="fixed top-0 inset-x-0 z-40 pointer-events-none"></div>
 
     <!-- HALAMAN AWAL: LOGIN & BUAT AKUN (1 LAYAR PENUH TANPA SLIDE/SCROLL) -->
-    <div id="auth-gate-screen" class="fixed inset-0 h-[100dvh] w-full flex items-center justify-center px-3.5 sm:px-6 auth-bg-grid overflow-hidden">
+    <div id="auth-gate-screen" class="fixed inset-0 h-screen-safe w-full flex items-center justify-center px-3.5 sm:px-6 py-4 auth-bg-grid overflow-y-auto">
         <!-- Diisi dinamis oleh renderAuthGate() -->
     </div>
 
     <!-- SHELL UTAMA APLIKASI (MUNCUL SETELAH LOGIN) -->
-    <div id="app-shell" class="hidden min-h-screen w-full flex-col md:flex-row bg-slate-50">
+    <div id="app-shell" class="hidden min-h-screen w-full flex-col lg:flex-row bg-slate-50">
 
-    <!-- DESKTOP SIDEBAR -->
-    <aside class="hidden md:flex md:flex-col w-64 bg-white border-r border-slate-200 fixed inset-y-0 left-0 z-30 shadow-sm">
+    <!-- DESKTOP SIDEBAR (PC & Tablet Landscape 1024px+) -->
+    <aside class="hidden lg:flex lg:flex-col w-64 bg-white border-r border-slate-200 fixed inset-y-0 left-0 z-30 shadow-sm">
         <div class="p-5 border-b border-slate-100 flex items-center gap-3">
             <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-brand-200 shrink-0">
                 <i class="fa-solid fa-graduation-cap text-lg"></i>
@@ -414,10 +452,39 @@
         <div id="sidebar-auth-box" class="p-3.5 pt-1.5"></div>
     </aside>
 
-    <!-- MOBILE TOP HEADER (SOLID bg-white DI MODE TERANG, #0f172a DI MODE GELAP) -->
-    <header id="mobile-top-header" class="md:hidden sticky top-0 z-30 bg-white border-b border-slate-200 px-3.5 pb-2.5 safe-top-header flex items-center justify-between shadow-sm">
-        <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+    <!-- MOBILE & TABLET SLIDE-OVER DRAWER (AKSES SEMUA 10 MENU DI HP & TABLET) -->
+    <div id="mobile-drawer" onclick="if(event.target===this) closeMobileDrawer()" class="lg:hidden fixed inset-0 z-50 hidden bg-slate-900/55 backdrop-blur-sm">
+        <div id="mobile-drawer-panel" class="w-72 max-w-[84vw] h-full bg-white border-r border-slate-200 shadow-2xl flex flex-col">
+            <div class="p-4 border-b border-slate-100 flex items-center justify-between gap-2 safe-top-header">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                        <i class="fa-solid fa-graduation-cap text-base"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="font-display font-extrabold text-sm text-slate-900 leading-tight truncate">EngMaster Pro</div>
+                        <div class="text-[9px] font-bold text-brand-600 tracking-wider truncate">SMART ENGLISH MASTERY</div>
+                    </div>
+                </div>
+                <button type="button" onclick="closeMobileDrawer()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0" aria-label="Tutup Menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <nav id="drawer-nav" class="flex-1 p-3 space-y-1 overflow-y-auto"></nav>
+            <div class="p-3 border-t border-slate-100 space-y-2 safe-bottom-nav">
+                <button type="button" onclick="toggleAppTheme()" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-half-stroke"></i> Ganti Mode Gelap / Terang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE & TABLET TOP HEADER (SOLID bg-white DI MODE TERANG, #0f172a DI MODE GELAP) -->
+    <header id="mobile-top-header" class="lg:hidden sticky top-0 z-30 bg-white border-b border-slate-200 px-3 sm:px-5 pb-2.5 safe-top-header flex items-center justify-between gap-2 shadow-sm">
+        <div class="flex items-center gap-2 min-w-0">
+            <button type="button" onclick="openMobileDrawer()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center justify-center shrink-0" aria-label="Buka Menu">
+                <i class="fa-solid fa-bars text-sm"></i>
+            </button>
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white hidden sm:flex items-center justify-center shadow-sm shrink-0">
                 <i class="fa-solid fa-graduation-cap text-sm"></i>
             </div>
             <div class="min-w-0">
@@ -426,19 +493,22 @@
             </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="toggleQuickAccent()" id="mobile-accent-btn" class="text-[10px] font-extrabold px-2 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1 transition" title="Ganti Aksen Native Speaker US / UK">US</button>
-            <button onclick="toggleDailyTimer()" class="text-[11px] font-mono font-bold px-2.5 py-1.5 rounded-lg bg-slate-900 text-emerald-300 flex items-center gap-1.5 shadow-sm" title="Timer Harian 15 Menit">
+            <button type="button" onclick="toggleQuickAccent()" id="mobile-accent-btn" class="text-[10px] font-extrabold px-2 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1 transition" title="Ganti Aksen Native Speaker US / UK">US</button>
+            <button type="button" onclick="toggleDailyTimer()" class="text-[11px] font-mono font-bold px-2 sm:px-2.5 py-1.5 rounded-lg bg-slate-900 text-emerald-300 flex items-center gap-1.5 shadow-sm" title="Timer Harian 15 Menit">
                 <i class="fa-solid fa-stopwatch text-[10px]"></i>
                 <span id="mobile-timer-display">15:00</span>
             </button>
-            <button onclick="openAuthModal('profile')" id="mobile-auth-btn" class="text-xs font-semibold px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center gap-1.5"></button>
+            <button type="button" onclick="toggleAppTheme()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 hidden sm:flex items-center justify-center transition" title="Ganti Tema">
+                <i class="fa-solid fa-circle-half-stroke text-xs"></i>
+            </button>
+            <button type="button" onclick="openAuthModal('profile')" id="mobile-auth-btn" class="text-xs font-semibold px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center gap-1.5"></button>
         </div>
     </header>
 
     <!-- MAIN CONTENT AREA -->
-    <main id="app-main-area" class="flex-1 md:ml-64 pb-24 md:pb-10 min-h-screen">
+    <main id="app-main-area" class="flex-1 lg:ml-64 pb-24 lg:pb-10 min-h-screen min-w-0">
         <!-- DESKTOP TOP BAR (TOMBOL TEMA & LOGO AKUN DI POJOK KANAN ATAS) -->
-        <div id="desktop-top-header" class="hidden md:flex sticky top-0 z-20 bg-white border-b border-slate-200 px-6 lg:px-8 py-3 items-center justify-between">
+        <div id="desktop-top-header" class="hidden lg:flex sticky top-0 z-20 bg-white border-b border-slate-200 px-6 lg:px-8 py-3 items-center justify-between">
             <div class="flex items-center gap-2 text-xs font-semibold text-slate-500">
                 <span id="desktop-page-label" class="font-display font-bold text-sm text-slate-900">Dashboard</span>
                 <span class="text-slate-300">•</span>
@@ -461,8 +531,8 @@
     <!-- INDIKATOR DRAG-TO-SLIDE MOUSE -->
     <div id="slide-nav-indicator" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-40 hidden items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow-xl backdrop-blur pointer-events-none"></div>
 
-    <!-- MOBILE BOTTOM NAVIGATION -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 px-1 pt-1.5 safe-bottom-nav grid grid-cols-7 gap-0.5 items-center shadow-[0_-6px_20px_rgba(15,23,42,0.06)]" id="mobile-nav"></nav>
+    <!-- MOBILE & TABLET BOTTOM NAVIGATION -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 px-1 sm:px-4 pt-1.5 safe-bottom-nav grid grid-cols-7 gap-0.5 sm:gap-1.5 items-center shadow-[0_-6px_20px_rgba(15,23,42,0.06)]" id="mobile-nav"></nav>
 
     </div><!-- END #app-shell -->
 
@@ -487,6 +557,13 @@
     </div>
 
     <!-- POP-UP MODAL DETAIL KOSAKATA MENYELURUH (BERANTAI) -->
+    <!-- POP-UP PENJELASAN KATA PADA RUMUS GRAMMAR -->
+    <div id="formula-term-modal" onclick="if(event.target===this) closeFormulaTermPopup()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 animate-fade-in">
+            <div id="formula-term-modal-body"></div>
+        </div>
+    </div>
+
     <div id="vocab-popup-modal" onclick="if(event.target===this) closeVocabPopup()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-5">
         <div id="vocab-popup-dialog" class="bg-white rounded-3xl max-w-2xl w-full max-h-[88dvh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
             <!-- Diisi dinamis oleh renderVocabPopup() -->
@@ -7078,74 +7155,210 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         return loadPermanentApprovedEmails().includes(norm);
     }
 
+    const AUTH_APPROVED_STAMP = 'https://engmaster-pro.web.app/approved';
+    let cloudSyncState = { ok: null, lastSync: '', error: '' };
+
     async function syncUserRecordToCloud(userObj) {
-        if (!fbDb || !userObj || !userObj.email) return;
+        if (!fbDb || !userObj || !userObj.email) return false;
+        const normEmail = userObj.email.trim().toLowerCase();
+        const key = emailToDocKey(normEmail);
+        const nowIso = new Date().toISOString();
+        const isApproved = userObj.status === 'approved' || isEmailPermanentlyApproved(normEmail);
         try {
-            const key = emailToDocKey(userObj.email);
             await fbDb.collection('engmaster_users').doc(key).set({
                 uid: userObj.uid || '',
-                name: userObj.name || userObj.email.split('@')[0],
-                email: userObj.email.toLowerCase(),
+                name: userObj.name || normEmail.split('@')[0],
+                email: normEmail,
                 role: userObj.role || 'user',
-                status: userObj.status || 'pending',
-                approvedAt: userObj.status === 'approved' ? (userObj.approvedAt || new Date().toISOString()) : null,
-                updatedAt: new Date().toISOString()
+                status: isApproved ? 'approved' : (userObj.status || 'pending'),
+                approvedAt: isApproved ? (userObj.approvedAt || nowIso) : null,
+                updatedAt: nowIso
             }, { merge: true });
+
+            if (isApproved) {
+                await fbDb.collection('engmaster_approved_emails').doc(key).set({
+                    email: normEmail,
+                    name: userObj.name || normEmail.split('@')[0],
+                    approved: true,
+                    approvedAt: userObj.approvedAt || nowIso,
+                    updatedAt: nowIso
+                }, { merge: true });
+            } else if (userObj.status === 'rejected') {
+                try { await fbDb.collection('engmaster_approved_emails').doc(key).delete(); } catch {}
+            }
+            cloudSyncState = { ok: true, lastSync: new Date().toLocaleTimeString('id-ID'), error: '' };
+            return true;
         } catch (e) {
-            // Fallback diam-diam ke localStorage bila Firestore rules belum dibuka
+            cloudSyncState = { ok: false, lastSync: new Date().toLocaleTimeString('id-ID'), error: e?.code || 'offline/rules' };
+            return false;
         }
     }
 
     async function fetchCloudUserStatus(email) {
         if (!fbDb || !email) return null;
+        const normEmail = email.trim().toLowerCase();
+        const key = emailToDocKey(normEmail);
+        let merged = null;
         try {
-            const doc = await fbDb.collection('engmaster_users').doc(emailToDocKey(email)).get();
-            if (doc && doc.exists) return doc.data();
-        } catch {}
-        return null;
+            const [userDoc, approvedDoc] = await Promise.all([
+                fbDb.collection('engmaster_users').doc(key).get().catch(() => null),
+                fbDb.collection('engmaster_approved_emails').doc(key).get().catch(() => null)
+            ]);
+            if (userDoc && userDoc.exists) {
+                merged = { ...userDoc.data() };
+                cloudSyncState = { ok: true, lastSync: new Date().toLocaleTimeString('id-ID'), error: '' };
+            }
+            if (approvedDoc && approvedDoc.exists && approvedDoc.data()?.approved) {
+                const ad = approvedDoc.data();
+                merged = {
+                    ...(merged || {}),
+                    email: normEmail,
+                    name: (merged && merged.name) || ad.name || normEmail.split('@')[0],
+                    status: 'approved',
+                    approvedAt: (merged && merged.approvedAt) || ad.approvedAt || new Date().toISOString()
+                };
+                markEmailPermanentlyApproved(normEmail);
+                cloudSyncState = { ok: true, lastSync: new Date().toLocaleTimeString('id-ID'), error: '' };
+            }
+        } catch (e) {
+            cloudSyncState = { ok: false, lastSync: new Date().toLocaleTimeString('id-ID'), error: e?.code || 'offline' };
+        }
+        return merged;
     }
 
     async function syncAllUsersFromCloud() {
-        if (!fbDb) return;
+        if (!fbDb) return false;
         try {
-            const snap = await fbDb.collection('engmaster_users').get();
-            if (!snap || snap.empty) return;
+            const [userSnap, approvedSnap] = await Promise.all([
+                fbDb.collection('engmaster_users').get().catch(() => null),
+                fbDb.collection('engmaster_approved_emails').get().catch(() => null)
+            ]);
             const localList = loadUsersRegistry();
             let changed = false;
-            snap.forEach(doc => {
-                const d = doc.data();
-                if (!d || !d.email) return;
-                const norm = d.email.toLowerCase();
+
+            const approvedMap = new Map();
+            if (approvedSnap && !approvedSnap.empty) {
+                approvedSnap.forEach(doc => {
+                    const d = doc.data();
+                    if (d && d.email && d.approved) {
+                        const norm = d.email.trim().toLowerCase();
+                        approvedMap.set(norm, d);
+                        markEmailPermanentlyApproved(norm);
+                    }
+                });
+            }
+
+            if (userSnap && !userSnap.empty) {
+                userSnap.forEach(doc => {
+                    const d = doc.data();
+                    if (!d || !d.email) return;
+                    const norm = d.email.trim().toLowerCase();
+                    const isApp = d.status === 'approved' || approvedMap.has(norm) || isEmailPermanentlyApproved(norm);
+                    const idx = localList.findIndex(u => u.email.toLowerCase() === norm);
+                    if (idx === -1) {
+                        localList.push({
+                            uid: d.uid || ('usr_' + Date.now()),
+                            name: d.name || norm.split('@')[0],
+                            email: norm,
+                            password: '',
+                            role: d.role || 'user',
+                            status: isApp ? 'approved' : (d.status || 'pending'),
+                            approvedAt: d.approvedAt || (isApp ? new Date().toISOString() : null),
+                            createdAt: d.createdAt || new Date().toISOString()
+                        });
+                        if (isApp) markEmailPermanentlyApproved(norm);
+                        changed = true;
+                    } else {
+                        if (isApp || localList[idx].status === 'approved') {
+                            if (localList[idx].status !== 'approved') {
+                                localList[idx].status = 'approved';
+                                localList[idx].approvedAt = d.approvedAt || new Date().toISOString();
+                                changed = true;
+                            }
+                            markEmailPermanentlyApproved(norm);
+                        } else if (d.status && localList[idx].status !== d.status) {
+                            localList[idx].status = d.status;
+                            changed = true;
+                        }
+                    }
+                });
+            }
+
+            // Tambahkan email dari engmaster_approved_emails yang belum ada di registry lokal
+            approvedMap.forEach((d, norm) => {
                 const idx = localList.findIndex(u => u.email.toLowerCase() === norm);
                 if (idx === -1) {
                     localList.push({
-                        uid: d.uid || ('usr_' + Date.now()),
+                        uid: 'cloud_' + emailToDocKey(norm),
                         name: d.name || norm.split('@')[0],
                         email: norm,
                         password: '',
-                        role: d.role || 'user',
-                        status: isEmailPermanentlyApproved(norm) ? 'approved' : (d.status || 'pending'),
-                        approvedAt: d.approvedAt || null,
-                        createdAt: d.createdAt || new Date().toISOString()
+                        role: 'user',
+                        status: 'approved',
+                        approvedAt: d.approvedAt || new Date().toISOString(),
+                        createdAt: d.approvedAt || new Date().toISOString()
                     });
-                    if (d.status === 'approved') markEmailPermanentlyApproved(norm);
                     changed = true;
-                } else {
-                    // Jika sudah pernah di-ACC, jangan pernah turun lagi ke pending!
-                    if (d.status === 'approved' || localList[idx].status === 'approved' || isEmailPermanentlyApproved(norm)) {
-                        if (localList[idx].status !== 'approved') {
-                            localList[idx].status = 'approved';
-                            changed = true;
-                        }
-                        markEmailPermanentlyApproved(norm);
-                    } else if (d.status && localList[idx].status !== d.status) {
-                        localList[idx].status = d.status;
-                        changed = true;
-                    }
+                } else if (localList[idx].status !== 'approved') {
+                    localList[idx].status = 'approved';
+                    changed = true;
                 }
             });
+
             if (changed) saveUsersRegistry(localList);
-        } catch {}
+            cloudSyncState = { ok: true, lastSync: new Date().toLocaleTimeString('id-ID'), error: '' };
+            return true;
+        } catch (e) {
+            cloudSyncState = { ok: false, lastSync: new Date().toLocaleTimeString('id-ID'), error: e?.code || 'offline' };
+            return false;
+        }
+    }
+
+    async function pushAllApprovedToCloud() {
+        const list = loadUsersRegistry().filter(u => u.role !== 'admin');
+        let okCount = 0;
+        for (const u of list) {
+            const ok = await syncUserRecordToCloud(u);
+            if (ok) okCount++;
+        }
+        showToast(okCount > 0 ? `${okCount} akun berhasil disinkronkan ke Cloud Online!` : 'Gagal sinkronisasi ke Cloud. Pastikan koneksi & aturan Firestore aktif.', okCount > 0 ? 'emerald' : 'amber');
+        renderAuthModal();
+    }
+
+    async function adminPreApproveEmailOnline() {
+        const emailInp = document.getElementById('admin-preacc-email');
+        const nameInp = document.getElementById('admin-preacc-name');
+        const email = (emailInp?.value || '').trim().toLowerCase();
+        const name = (nameInp?.value || '').trim() || email.split('@')[0];
+        if (!email || !email.includes('@')) {
+            showToast('Masukkan alamat email yang valid.', 'amber');
+            return;
+        }
+        const list = loadUsersRegistry();
+        const idx = list.findIndex(u => u.email.toLowerCase() === email);
+        const nowIso = new Date().toISOString();
+        let targetObj;
+        if (idx === -1) {
+            targetObj = { uid: 'preacc_' + Date.now(), name, email, password: '', role: 'user', status: 'approved', approvedAt: nowIso, createdAt: nowIso };
+            list.push(targetObj);
+        } else {
+            list[idx].status = 'approved';
+            list[idx].approvedAt = list[idx].approvedAt || nowIso;
+            if (nameInp?.value.trim()) list[idx].name = name;
+            targetObj = list[idx];
+        }
+        markEmailPermanentlyApproved(email);
+        saveUsersRegistry(list);
+        const synced = await syncUserRecordToCloud(targetObj);
+        if (emailInp) emailInp.value = '';
+        if (nameInp) nameInp.value = '';
+        showToast(
+            synced
+                ? `Email ${email} resmi tersimpan ONLINE (ACC Permanen di semua perangkat)!`
+                : `Email ${email} di-ACC lokal (sinkronisasi cloud tertunda).`,
+            synced ? 'emerald' : 'amber'
+        );
+        renderAuthModal();
     }
 
     function loadUsersRegistry() {
@@ -7549,7 +7762,7 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             const endPunct = /[.!?]$/.test(trimmed) ? trimmed.slice(-1) : '';
             // Jika kalimat panjang (>110 karakter), pecah halus pada koma/titik koma agar ada jeda napas
             if (trimmed.length > 110 && /[,;:]/.test(trimmed)) {
-                const parts = trimmed.split(/(?<=[,;:])\s+/);
+                const parts = trimmed.replace(/([,;:])\s+/g, '$1\n').split('\n');
                 parts.forEach((part, pIdx) => {
                     const pText = part.trim();
                     if (!pText) return;
@@ -8733,15 +8946,41 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                 <div class="space-y-0.5">${toolItems.map(renderBtn).join('')}</div>
             `;
         }
+        const drawerNav = document.getElementById('drawer-nav');
+        if (drawerNav) {
+            const primaryItems = NAV_ITEMS.slice(0, 7);
+            const toolItems = NAV_ITEMS.slice(7);
+            const renderDrawerBtn = item => `
+                <button type="button" onclick="closeMobileDrawer(); navigateTo('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${currentView === item.id ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100'}">
+                    <i class="fa-solid ${item.icon} w-4 text-center"></i>
+                    <span class="truncate">${item.label}</span>
+                </button>
+            `;
+            drawerNav.innerHTML = `
+                <div class="px-3 pt-1 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Menu Utama</div>
+                <div class="space-y-1 mb-3">${primaryItems.map(renderDrawerBtn).join('')}</div>
+                <div class="px-3 pt-2 pb-1 border-t border-slate-100 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Alat Belajar</div>
+                <div class="space-y-1">${toolItems.map(renderDrawerBtn).join('')}</div>
+            `;
+        }
         if (mNav) {
             const mobileCore = NAV_ITEMS.slice(0, 7);
             mNav.innerHTML = mobileCore.map(item => `
-                <button onclick="navigateTo('${item.id}')" class="flex flex-col items-center justify-center px-1 py-1 rounded-xl text-[10px] font-bold transition ${currentView === item.id ? 'text-brand-600 bg-brand-50' : 'text-slate-500'}">
+                <button type="button" onclick="navigateTo('${item.id}')" class="flex flex-col items-center justify-center px-1 py-1.5 min-h-[44px] rounded-xl text-[10px] sm:text-[11px] font-bold transition ${currentView === item.id ? 'text-brand-600 bg-brand-50' : 'text-slate-500'}">
                     <i class="fa-solid ${item.icon} text-sm mb-0.5"></i>
                     <span class="truncate max-w-full">${item.short}</span>
                 </button>
             `).join('');
         }
+    }
+
+    function openMobileDrawer() {
+        const dr = document.getElementById('mobile-drawer');
+        if (dr) dr.classList.remove('hidden');
+    }
+    function closeMobileDrawer() {
+        const dr = document.getElementById('mobile-drawer');
+        if (dr) dr.classList.add('hidden');
     }
 
     function navigateTo(view, modId = null, slideDir = null) {
@@ -9611,6 +9850,165 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
     let modSearch = '', modStageFilter = 'ALL', modSmartFilter = 'Semua';
     const modExTransOpen = {}, modExOrderOpen = {};
 
+    const FORMULA_TERM_GLOSSARY = [{"keys": ["S", "Subject", "Subjek"], "term": "S / Subject (Subjek)", "cat": "Unsur Kalimat", "meaning": "Pelaku aksi atau pokok pembicaraan yang berada di depan kata kerja utama. Bisa berupa kata benda (The students), kata ganti (She, They), Gerund (Reading), atau Noun Clause (What he said).", "en": "The students study diligently every morning.", "id": "'The students' adalah Subjek (pelaku) dari kata kerja 'study'.", "tip": "Dalam 1 klausa utama bahasa Inggris, Subjek wajib ada (kecuali kalimat perintah/Imperative) dan tidak boleh ganda (Double Subject)."}, {"keys": ["Verb", "V", "Main Verb"], "term": "Verb / V (Kata Kerja)", "cat": "Unsur Kalimat", "meaning": "Kata yang menyatakan aksi (study, write, run), proses (grow, change), atau keadaan (know, seem, be). Verb adalah jantung kalimat yang menentukan tense (waktu).", "en": "She analyzes the survey data carefully.", "id": "'analyzes' adalah Verb (kata kerja utama) dalam kalimat ini.", "tip": "Pastikan setiap kalimat memiliki minimal 1 Finite Verb (kata kerja ber-tense) yang sesuai dengan jumlah Subjeknya."}, {"keys": ["Finite Verb"], "term": "Finite Verb (Kata Kerja Utama Ber-Tense)", "cat": "Struktur Ujian", "meaning": "Kata kerja utama yang berubah mengikuti Subjek (tunggal/jamak) dan Tense (Present/Past). Berbeda dengan V-ing tanpa 'to be' atau to-V1 yang bukan Finite Verb.", "en": "The report shows a clear upward trend.", "id": "'shows' adalah Finite Verb (Present, tunggal mengikuti 'report').", "tip": "Rumus 10-detik TOEFL: Jumlah Finite Verb dalam kalimat harus selalu = Jumlah Conjunction + 1."}, {"keys": ["Object", "Obj"], "term": "Object / Obj (Objek)", "cat": "Unsur Kalimat", "meaning": "Orang atau benda yang dikenai tindakan langsung dari kata kerja transitif (Transitive Verb). Letaknya tepat setelah Verb (tanpa disela keterangan waktu).", "en": "The committee reviewed the proposal yesterday.", "id": "'the proposal' adalah Objek dari kata kerja 'reviewed'.", "tip": "Jika memakai kata ganti sebagai Objek, wajib gunakan Object Pronoun (me, him, her, us, them), bukan I/he/she/we/they."}, {"keys": ["Manner"], "term": "Manner (Keterangan Cara)", "cat": "Keterangan (M-P-T)", "meaning": "Kata keterangan yang menjawab pertanyaan 'BAGAIMANA?' suatu aksi dilakukan (biasanya Adverb berakhiran -ly seperti carefully, fluently, rapidly, atau frasa 'with ease').", "en": "She spoke fluently during the IELTS interview.", "id": "'fluently' adalah Manner (menjelaskan cara dia berbicara).", "tip": "Dalam urutan M-P-T di akhir kalimat, Manner selalu diletakkan PALING DEPAN sebelum Place dan Time."}, {"keys": ["Place"], "term": "Place (Keterangan Tempat)", "cat": "Keterangan (M-P-T)", "meaning": "Frasa atau kata keterangan yang menjawab pertanyaan 'DI MANA?' atau 'KE MANA?' kejadian berlangsung (in the library, at home, in London, abroad).", "en": "They practiced speaking fluently in the classroom every afternoon.", "id": "'in the classroom' adalah Place (di antara Manner dan Time).", "tip": "Urutan standar bahasa Inggris adalah Manner → Place → Time (bukan Time di depan Place)."}, {"keys": ["Time"], "term": "Time (Keterangan Waktu)", "cat": "Keterangan (M-P-T)", "meaning": "Kata atau frasa yang menjawab pertanyaan 'KAPAN?' atau 'BERAPA LAMA?' (every morning, yesterday, in 2026, for two hours, since Monday).", "en": "He studies quietly at his desk every evening.", "id": "'every evening' adalah Time (berada di posisi paling akhir M-P-T).", "tip": "Keterangan waktu juga boleh ditaruh di awal kalimat dengan koma untuk penekanan ('Every evening, he studies...')."}, {"keys": ["to be", "BE", "is/am/are", "was/were", "is", "am", "are", "was", "were"], "term": "To Be (is, am, are, was, were, be, been)", "cat": "Kata Kerja Bantu", "meaning": "Kata kerja penghubung wajib pada kalimat nominal (tanpa kata kerja aksi), pembentuk Continuous (be + V-ing), dan pembentuk Passive Voice (be + V3).", "en": "The data is accurate, and the charts are being updated.", "id": "'is' menghubungkan subjek dengan sifat 'accurate'; 'are being' membentuk Passive Continuous.", "tip": "Pilih bentuk to be sesuai Subjek & Tense: Present (am/is/are), Past (was/were), setelah modal (be), setelah have/has/had (been)."}, {"keys": ["Adj", "Adjective"], "term": "Adjective / Adj (Kata Sifat)", "cat": "Kelas Kata", "meaning": "Kata yang menjelaskan sifat, ciri, atau keadaan dari Kata Benda (Noun). Diletakkan sebelum Noun ('a clear plan') atau setelah to be / linking verb ('looks clear').", "en": "Consistent practice produces remarkable improvement.", "id": "'Consistent' dan 'remarkable' adalah Adjective yang menjelaskan Noun.", "tip": "Setelah linking verbs (seem, feel, look, sound, become, remain), wajib gunakan Adjective, bukan Adverb (-ly)."}, {"keys": ["Noun", "N"], "term": "Noun / N (Kata Benda)", "cat": "Kelas Kata", "meaning": "Kata yang menamai orang, tempat, benda, konsep, atau ide (student, city, research, policy, growth). Berfungsi sebagai Subjek, Objek, atau setelah Preposisi.", "en": "Education empowers communities across the nation.", "id": "'Education', 'communities', dan 'nation' adalah Noun.", "tip": "Cek selalu apakah Noun tersebut Countable (bisa jamak -s) atau Uncountable (information, advice, research — tanpa -s)."}, {"keys": ["Adv", "Adverb"], "term": "Adverb / Adv (Kata Keterangan)", "cat": "Kelas Kata", "meaning": "Kata yang menjelaskan Verb ('grow rapidly'), Adjective ('extremely useful'), Adverb lain ('very quickly'), atau keseluruhan kalimat ('Fortunately, ...').", "en": "Renewable energy adoption is expanding rapidly.", "id": "'rapidly' adalah Adverb yang menjelaskan kata kerja 'expanding'.", "tip": "Hati-hati: friendly, costly, likely, dan elderly berakhiran -ly tetapi tetap ADJECTIVE, bukan Adverb!"}, {"keys": ["V1", "(-s/-es)"], "term": "V1 / Base Verb (+ -s/-es)", "cat": "Bentuk Kata Kerja", "meaning": "Kata kerja bentuk pertama (dasar) seperti go, study, write. Pada Simple Present kalimat positif, subjek tunggal orang ketiga (He/She/It) wajib ditambah -s/-es (goes, studies).", "en": "She reads a journal daily, and we read together on Sundays.", "id": "'reads' (V1+s untuk She) dan 'read' (V1 murni untuk we).", "tip": "Setelah do/does/did dan semua Modals (will, can, must, should), kata kerja WAJIB kembali ke V1 murni tanpa -s/-es atau 'to'."}, {"keys": ["V2"], "term": "V2 (Past Simple Verb)", "cat": "Bentuk Kata Kerja", "meaning": "Kata kerja bentuk kedua untuk menyatakan kejadian yang sudah selesai di masa lalu (Simple Past) atau pengandaian masa kini (2nd Conditional). Regular +ed (worked), Irregular berubah bentuk (went, wrote).", "en": "The team submitted the final report yesterday.", "id": "'submitted' adalah V2 (kejadian lampau selesai 'yesterday').", "tip": "V2 HANYA dipakai pada kalimat positif Simple Past. Pada kalimat negatif/tanya ('didn't + V1'), kembalikan ke V1!"}, {"keys": ["V3"], "term": "V3 (Past Participle)", "cat": "Bentuk Kata Kerja", "meaning": "Kata kerja bentuk ketiga (written, taken, completed). Dipakai untuk: (1) Perfect Tenses (have/has/had + V3), (2) Passive Voice (be + V3), dan (3) Past Participle bermakna pasif ('Built in 1990...').", "en": "The bridge has been renovated and reopened to traffic.", "id": "'renovated' dan 'reopened' adalah V3 dalam struktur Present Perfect Passive.", "tip": "V3 TIDAK pernah bisa menjadi Finite Verb sendirian tanpa bantuan have/has/had atau to be!"}, {"keys": ["V-ing"], "term": "V-ing (Present Participle / Gerund)", "cat": "Bentuk Kata Kerja", "meaning": "Kata kerja berakhiran -ing (studying, writing). Punya 3 peran: (1) Continuous Tense (be + V-ing), (2) Gerund sebagai kata benda ('Swimming is healthy'), dan (3) Participle aktif ('Facing high costs...').", "en": "She is analyzing the chart while preparing her summary.", "id": "'is analyzing' (Continuous) dan 'preparing' (Participle aktif).", "tip": "V-ing tanpa 'to be' di depannya BUKAN Finite Verb utama!"}, {"keys": ["Transitive"], "term": "Transitive Verb (Kata Kerja Transitif)", "cat": "Jenis Kata Kerja", "meaning": "Kata kerja yang WAJIB memiliki Objek agar maknanya lengkap (contoh: raise, lay, set, discuss, affect, buy). Hanya Transitive Verb yang bisa diubah ke Passive Voice.", "en": "The central bank raised interest rates last week.", "id": "'raised' wajib diikuti objek 'interest rates'.", "tip": "Bedakan pasangan jebakan TOEFL: raise (transitif) vs rise (intransitif); lay vs lie; set vs sit."}, {"keys": ["Intransitive"], "term": "Intransitive Verb (Kata Kerja Intransitif)", "cat": "Jenis Kata Kerja", "meaning": "Kata kerja yang berdiri utuh TANPA Objek (contoh: rise, lie, sit, happen, occur, arrive, sleep). TIDAK BISA diubah menjadi kalimat pasif!", "en": "Global temperatures rose sharply over the past decade.", "id": "'rose' tidak membutuhkan objek (langsung diikuti adverb 'sharply').", "tip": "Jangan pernah menulis 'was happened' atau 'was occurred'—keduanya intransitif sehingga selalu aktif!"}, {"keys": ["Don't", "Don't be"], "term": "Don't + V1 / Don't be + Adj (Larangan)", "cat": "Imperative", "meaning": "Bentuk negatif kalimat perintah (larangan). Gunakan 'Don't + V1' untuk melarang aksi, dan 'Don't be + Adj/Noun' untuk melarang keadaan.", "en": "Don't skip the overview, and don't be afraid to paraphrase.", "id": "'Don't skip' (aksi V1) dan 'don't be afraid' (keadaan Adj).", "tip": "Jangan lupa menyertakan 'be' sebelum kata sifat (Salah: 'Don't late' → Benar: 'Don't be late')."}, {"keys": ["do/does", "did", "Auxiliary", "Aux"], "term": "Auxiliary / Aux (Kata Kerja Bantu)", "cat": "Kata Kerja Bantu", "meaning": "Kata bantu (do/does/did, is/am/are/was/were, have/has/had, will/can/should/must) yang membantu membentuk kalimat negatif, tanya, tense, pasif, question tags, inversi, dan ellipsis.", "en": "Rarely does this species appear near crowded beaches.", "id": "'does' adalah Auxiliary yang maju ke depan Subjek pada kalimat inversi.", "tip": "Setelah do/does/did, kata kerja utamanya SELALU kembali ke bentuk dasar V1 tanpa -s atau -ed."}, {"keys": ["Countable"], "term": "Countable Noun (Benda Dapat Dihitung)", "cat": "Kata Benda", "meaning": "Kata benda yang bisa dihitung satu per satu (1 book, 2 books; 1 student, many students). Memiliki bentuk tunggal (wajib artikel a/an/the/my) dan jamak (-s/-es).", "en": "Several candidates submitted impressive portfolios.", "id": "'candidates' dan 'portfolios' adalah Countable plural.", "tip": "Dipasangkan dengan: many, a few, few, fewer, several, a number of."}, {"keys": ["Uncountable"], "term": "Uncountable Noun (Benda Tak Dapat Dihitung)", "cat": "Kata Benda", "meaning": "Kata benda massa/abstrak yang tidak bisa dihitung langsung dan TIDAK boleh diberi 'a/an' atau akhiran '-s' (information, advice, equipment, research, water, traffic, progress).", "en": "This study provides valuable information and clear evidence.", "id": "'information' dan 'evidence' selalu tunggal tanpa '-s'.", "tip": "Dipasangkan dengan: much, a little, little, less, amount of, serta Verb TUNGGAL."}, {"keys": ["Plural", "Plural N", "PLURAL Verb"], "term": "Plural (Bentuk Jamak)", "cat": "Kesesuaian Jumlah", "meaning": "Menunjukkan jumlah lebih dari satu (students, criteria, phenomena). Subjek jamak wajib berpasangan dengan Plural Verb (are, were, have, V1 tanpa -s).", "en": "The criteria for admission are clearly stated online.", "id": "'criteria' adalah bentuk jamak dari 'criterion', sehingga memakai 'are'.", "tip": "Waspadai jamak tidak beraturan akademik: datum→data, phenomenon→phenomena, analysis→analyses."}, {"keys": ["Singular", "SINGULAR Verb"], "term": "Singular (Bentuk Tunggal)", "cat": "Kesesuaian Jumlah", "meaning": "Menunjukkan jumlah satu atau benda tak dapat dihitung. Subjek tunggal wajib memakai Singular Verb (is, was, has, V1 + -s/-es).", "en": "The number of electric cars is growing every year.", "id": "'The number of...' bermakna tunggal → memakai 'is'.", "tip": "Indefinite pronouns (each, every, everyone, nobody) dan Gerund sebagai subjek SELALU dianggap Singular."}, {"keys": ["many", "much", "fewer", "several", "less", "amount of"], "term": "Quantifiers (Penanda Jumlah)", "cat": "Quantifier", "meaning": "Kata penentu jumlah sebelum Noun. Countable: many, fewer, several. Uncountable: much, less, amount of.", "en": "We made fewer mistakes and wasted less time this round.", "id": "'fewer' + countable jamak (mistakes); 'less' + uncountable (time).", "tip": "Jangan tertukar 'less' vs 'fewer' dan 'amount of' (uncountable) vs 'number of' (countable)."}, {"keys": ["A few", "a few", "A little", "a little", "Few", "Little"], "term": "A Few / A Little vs Few / Little", "cat": "Quantifier", "meaning": "Dengan 'a' (a few / a little) bernuansa POSITIF (= beberapa/cukup). Tanpa 'a' (few / little) bernuansa NEGATIF (= sangat sedikit / hampir tidak ada).", "en": "A few students stayed to help, while few understood the extra task.", "id": "'A few' (ada cukup siswa) vs 'few' (hampir tidak ada siswa).", "tip": "Ingat: few/a few untuk Countable; little/a little untuk Uncountable."}, {"keys": ["Another", "Other", "The other(s)", "Others"], "term": "Another / Other / The Other / Others", "cat": "Determiner & Pronoun", "meaning": "Another = satu lagi (+ singular). Other = lainnya (+ plural/uncountable). The other(s) = sisa spesifik. Others = pronoun jamak (TANPA noun sesudahnya).", "en": "Some prefer tea, while others choose coffee or another drink.", "id": "'others' berdiri sendiri tanpa noun; 'another' diikuti singular 'drink'.", "tip": "Kesalahan klasik: menulis 'others people' — SALAH! Yang benar 'other people' atau 'others' saja."}, {"keys": ["Possessive Adj", "Reflexive", "Pronoun"], "term": "Pronoun (Kata Ganti)", "cat": "Kelas Kata", "meaning": "Kata pengganti benda agar tidak berulang: Subject (I/they), Object (me/them), Possessive Adj (my/their + Noun), Reflexive (myself/themselves saat subjek = objek).", "en": "They prepared the slides themselves for their presentation.", "id": "'They' (subject), 'themselves' (reflexive), 'their' (possessive adj + Noun).", "tip": "Pastikan Pronoun selalu cocok jumlahnya dengan kata benda yang dirujuk (singular → it/his/her; plural → they/their)."}, {"keys": ["A", "An", "The", "Ø"], "term": "Articles (A, An, The, Zero Article Ø)", "cat": "Artikel", "meaning": "'A' sebelum bunyi konsonan (a university), 'An' sebelum bunyi vokal (an hour), 'The' untuk benda spesifik/unik/superlatif, dan 'Ø' (tanpa artikel) untuk generalisasi jamak/uncountable.", "en": "An honest leader builds a strong team for the future.", "id": "'An' (bunyi vokal 'onest'), 'a' (bunyi konsonan), 'the' (spesifik).", "tip": "Penentu a vs an adalah BUNYI pelafalan, bukan huruf tulisannya (a European, an MBA)."}, {"keys": ["AT", "ON", "IN"], "term": "Piramida Preposisi AT – ON – IN", "cat": "Preposisi", "meaning": "AT = paling spesifik (jam 7 PM, titik lokasi at the gate). ON = menengah (hari Monday, tanggal May 5, permukaan on the desk). IN = paling luas (bulan, tahun 2026, ruangan/kota/negara).", "en": "The seminar starts at 9 AM on Tuesday in Jakarta.", "id": "AT (jam) → ON (hari) → IN (kota).", "tip": "Hafalkan pengecualian: 'in the morning/afternoon/evening', tetapi 'at night' dan 'on Monday morning'."}, {"keys": ["have/has", "had", "been"], "term": "Have / Has / Had (+ Been)", "cat": "Kata Kerja Bantu Perfect", "meaning": "Penanda Perfect Tense! Present Perfect: have (I/you/we/they) atau has (he/she/it) + V3. Past Perfect: had + V3 (untuk semua subjek). Tambahkan 'been' sebelum V-ing (Perfect Continuous) atau V3 (Passive).", "en": "She has been studying for hours, and he had finished earlier.", "id": "'has been studying' (Present Perfect Cont.) & 'had finished' (Past Perfect).", "tip": "Jangan pernah memakai V2 setelah have/has/had—wajib V3 (Salah: 'have went' → Benar: 'have gone')."}, {"keys": ["While", "When", "before", "by the time"], "term": "Time Connectors (While, When, Before, By the time)", "cat": "Penanda Waktu", "meaning": "'While' diikuti proses panjang (Past Continuous). 'When' sering diikuti aksi singkat (Simple Past). 'Before / By the time + V2' berpasangan dengan Past Perfect (had + V3).", "en": "By the time the train arrived, we had waited for forty minutes.", "id": "'By the time + V2' menunjukkan aksi 'had waited' terjadi lebih dulu.", "tip": "Dalam Time Clause untuk masa depan ('when I arrive'), gunakan Simple Present—JANGAN pakai 'will'!"}, {"keys": ["Used to", "Would", "Be/Get used to"], "term": "Used to vs Would vs Be/Get Used to", "cat": "Kebiasaan Lampau", "meaning": "'Used to + V1' = kebiasaan/keadaan lampau yang sudah berhenti. 'Would + V1' = kebiasaan aksi berulang lampau (bukan state). 'Be/Get used to + V-ing/Noun' = terbiasa / mulai terbiasa.", "en": "I used to live in a village, and now I am used to commuting by rail.", "id": "'used to + V1' (keadaan lampau) vs 'am used to + V-ing' (terbiasa).", "tip": "Pada 'be/get used to', kata 'to' adalah preposisi sehingga WAJIB diikuti V-ing atau Noun!"}, {"keys": ["Will", "Be going to", "Be about to", "Be due to", "Will have"], "term": "Future Expressions (Will / Going to / About to / Due to)", "cat": "Bentuk Masa Depan", "meaning": "Will = spontan/janji/prediksi opini. Be going to = niat/bukti nyata. Be about to = segera detik ini. Be due to = terjadwal resmi. Will have + V3 = akan sudah selesai sebelum waktu tertentu.", "en": "The plane is due to land at 6 PM and is about to descend.", "id": "'is due to' (jadwal resmi) dan 'is about to' (segera terjadi).", "tip": "Jika ada 'By + waktu masa depan' (By 2030), gunakan Future Perfect (will have + V3)."}, {"keys": ["Could", "Was able to", "Managed to"], "term": "Could vs Was Able to / Managed to", "cat": "Modals Kemampuan", "meaning": "'Could' untuk kemampuan umum di masa lalu. 'Was/were able to' atau 'Managed to' WAJIB dipakai untuk keberhasilan dalam SATU kejadian spesifik yang sulit (kalimat positif).", "en": "Even with heavy traffic, we managed to reach the hall on time.", "id": "Keberhasilan 1 peristiwa spesifik lampau → pakai 'managed to', bukan 'could'.", "tip": "Untuk kalimat negatif lampau, 'couldn't' bebas dipakai di segala situasi."}, {"keys": ["Must", "Should", "Might", "Must have V3", "Should have V3", "Might/Could have V3"], "term": "Modals & Modals Perfective (Modal + have + V3)", "cat": "Modals", "meaning": "Modals diikuti V1 (kini/depan) atau 'have + V3' (masa lalu). Must have V3 = pasti sudah; Should have V3 = seharusnya dulu dilakukan (penyesalan); Might/Could have V3 = mungkin sudah.", "en": "The streets are flooded; it must have rained heavily last night.", "id": "'must have rained' = kesimpulan logis pasti sudah terjadi.", "tip": "Setelah Modal, jangan pernah tambah 'to' atau '-s' (Salah: 'must to go', 'shoulds')."}, {"keys": ["A number of", "The number of"], "term": "A Number of vs The Number of", "cat": "Subject-Verb Agreement", "meaning": "'A number of + Plural N' berarti 'sejumlah/banyak' → pakai PLURAL Verb. 'The number of + Plural N' berarti 'jumlah total' → pakai SINGULAR Verb.", "en": "A number of essays are strong, while the number of errors is low.", "id": "'A number of' → are; 'The number of' → is.", "tip": "Hanya beda artikel 'A' vs 'The', tetapi langsung membalik bentuk Verb-nya!"}, {"keys": ["by Agent"], "term": "by + Agent (Pelaku pada Passive Voice)", "cat": "Passive Voice", "meaning": "Menyebutkan siapa pelaku aksi dalam kalimat pasif. Boleh dihilangkan jika pelakunya tidak penting, sudah jelas, atau tidak diketahui (sangat lazim di teks ilmiah/diagram proses).", "en": "The vaccine was developed by an international team.", "id": "'by an international team' menunjukkan pelaku aksi pasif.", "tip": "Di IELTS Writing Task 1 Diagram Proses, biasanya 'by + Agent' tidak perlu ditulis agar fokus pada prosesnya."}, {"keys": ["It is believed/said that"], "term": "Impersonal Passive (It is believed/said that...)", "cat": "Passive Akademik", "meaning": "Struktur pasif formal untuk menyampaikan pendapat umum atau temuan riset secara objektif tanpa menyebut 'I think' atau 'People say'.", "en": "It is widely argued that early reading boosts lifelong learning.", "id": "Gaya penulisan akademis yang langsung menaikkan kesan objektif di IELTS Writing.", "tip": "Bisa juga diubah ke bentuk personal: 'Early reading is widely argued to boost lifelong learning.'"}, {"keys": ["have/make/let", "get", "Person", "Thing"], "term": "Causative Verbs (Have, Make, Let, Get)", "cat": "Causative", "meaning": "Menyatakan menyuruh/meminta orang lain melakukan sesuatu. Aktif (+ Person): have/make/let + Person + V1, sedangkan get + Person + TO V1. Pasif (+ Thing): have/get + Thing + V3.", "en": "I had the mechanic check the brakes and got the oil changed.", "id": "Aktif: 'had + mechanic + check (V1)'; Pasif: 'got + oil + changed (V3)'.", "tip": "Ingat satu-satunya yang pakai 'to' di Causative Aktif adalah GET ('get someone to do something')."}, {"keys": ["Kalimat (+)", "Kalimat (-)"], "term": "Pola Balik Question Tags (+ / -)", "cat": "Question Tags", "meaning": "Aturan dasar Question Tags: jika kalimat utama POSITIF (+), tag-nya NEGATIF (-); jika kalimat utama NEGATIF (-), tag-nya POSITIF (+).", "en": "You have finished the mock test, haven't you?", "id": "Kalimat positif ('have') → tag negatif ('haven't you?').", "tip": "Kata 'never, rarely, seldom, hardly' membuat kalimat utama sudah NEGATIF, sehingga tag-nya wajib POSITIF!"}, {"keys": ["Positive", "Comparative", "Superlative", "-er", "more", "than", "-est", "most"], "term": "Tingkat Perbandingan (Positive / Comparative / Superlative)", "cat": "Perbandingan", "meaning": "Positive (as...as) = setara. Comparative (-er / more + than) = lebih dari 2 hal. Superlative (the -est / the most) = paling di antara 3+ hal.", "en": "Trains are faster than buses, and high-speed rail is the fastest option.", "id": "'faster than' (Comparative) dan 'the fastest' (Superlative).", "tip": "Jangan pernah menggabungkan 'more' + '-er' ('more faster' SALAH) atau 'very' + Comparative (pakai 'much/far')."}, {"keys": ["Too", "Too much/many", "Enough", "ENOUGH"], "term": "Too vs Enough", "cat": "Modifier", "meaning": "'Too' (+ Adj/Adv) = berlebihan/negatif. 'Enough' = mencukupi, posisinya SETELAH Adjective ('strong enough') tetapi SEBELUM Noun ('enough time').", "en": "The room is bright enough, and we have enough chairs for everyone.", "id": "'bright enough' (Adj + enough) vs 'enough chairs' (enough + Noun).", "tip": "Untuk kata benda berlebihan, gunakan 'too many + Countable' atau 'too much + Uncountable'."}, {"keys": ["Determiner", "Opinion", "Size", "Age", "Shape", "Color", "Origin", "Material", "Purpose"], "term": "Urutan Adjective (DISUMUR TUWAN / OSASCOMP)", "cat": "Urutan Kata Sifat", "meaning": "Urutan baku saat menumpuk beberapa kata sifat di depan Noun: Determiner (a/the) → Opinion (nice) → Size (small) → Age (old) → Shape (round) → Color (brown) → Origin (wooden/Japanese) → Material → Purpose (writing) + Noun.", "en": "She carried a lovely small vintage brown leather travel bag.", "id": "Urutan alami penutur asli dari Opini sampai Tujuan sebelum 'bag'.", "tip": "Opinion (pendapat subjektif) SELALU diletakkan di depan fakta objektif (ukuran, umur, warna, bahan)."}, {"keys": ["Gerund", "Preposisi"], "term": "Gerund (V-ing sebagai Noun) & Preposisi", "cat": "Gerund & Infinitive", "meaning": "Kata kerja berbentuk V-ing yang berfungsi seperti Kata Benda (Subjek kalimat, Objek kata kerja seperti enjoy/avoid/suggest, atau WAJIB setelah semua Preposisi seperti in, on, of, without, before, look forward to).", "en": "Before submitting your essay, avoid repeating the same words.", "id": "'submitting' setelah preposisi 'Before'; 'repeating' setelah 'avoid'.", "tip": "Jika kata kerja muncul tepat setelah PREPOSISI apa pun, bentuknya 100% WAJIB V-ing!"}, {"keys": ["to V1", "in order to", "so as to"], "term": "To-Infinitive (to + V1) & Tujuan", "cat": "Gerund & Infinitive", "meaning": "'to + V1' dipakai setelah Adjective ('easy to learn'), untuk menyatakan tujuan ('in order to pass'), atau setelah kata kerja seperti decide, agree, manage, plan, refuse, afford.", "en": "She studied daily in order to achieve Band 8.0.", "id": "'in order to achieve' menyatakan tujuan secara formal.", "tip": "Bedakan 'to' infinitive (+ V1) vs 'to' preposisi (+ V-ing pada look forward to, be used to, object to)."}, {"keys": ["Separable", "Inseparable", "3-Word"], "term": "Phrasal Verbs (Separable / Inseparable / 3-Word)", "cat": "Multi-Word Verbs", "meaning": "Separable (bisa dipisah: turn off the TV / turn it off). Inseparable (tidak bisa dipisah: look after the child). 3-Word (selalu tak terpisah: put up with, come up with, cut down on).", "en": "The lights are still on—please turn them off before leaving.", "id": "Jika objek adalah PRONOUN (it/them) pada Separable verb, WAJIB di tengah ('turn them off').", "tip": "Salah: 'turn off it' → Benar: 'turn it off'."}, {"keys": ["Although", "Even though", "Whereas", "Despite", "In spite of", "the fact that"], "term": "Contrast: Although/Whereas vs Despite/In spite of", "cat": "Conjunction & Preposisi", "meaning": "Although, Even though, dan Whereas adalah Conjunction → WAJIB diikuti S + V. Despite dan In spite of adalah Preposisi → diikuti Noun / V-ing (atau tambah 'the fact that + S + V').", "en": "Despite facing delays, the team finished on schedule.", "id": "'Despite' diikuti V-ing ('facing'), bukan klausa S+V langsung.", "tip": "Jangan pernah menulis 'Despite of' atau menggabungkan 'Although..., but...' dalam satu kalimat!"}, {"keys": ["Because", "Since", "As", "Because of", "Due to", "Owing to", "Therefore", "Consequently"], "term": "Reason & Result (Sebab & Akibat)", "cat": "Linking Words B3–B4", "meaning": "Because/Since/As + S + V. Because of/Due to/Owing to + Noun/V-ing. Therefore/Consequently = Conjunctive Adverb penanda akibat (pakai titik atau titik koma sebelumnya).", "en": "Costs surged due to inflation; consequently, budgets were tightened.", "id": "'due to' + Noun; '; consequently,' menyambung akibat antar-klausa.", "tip": "Jangan gabungkan 'Because..., so...' dalam satu kalimat—pilih salah satu saja!"}, {"keys": ["Both", "Not only", "but also", "Either", "Neither", "so that", "in order that"], "term": "Correlative & Purpose Conjunctions", "cat": "Conjunction", "meaning": "Pasangan tetap yang tidak boleh ditukar: Both A and B, Not only A but also B, Either A or B, Neither A nor B. Untuk tujuan + klausa lengkap, pakai 'so that / in order that + S + modal + V1'.", "en": "Speak clearly so that every listener can follow your argument.", "id": "'so that' diikuti klausa lengkap (S + can + V1).", "tip": "Pastikan unsur A dan B pada Correlative Conjunction selalu sejajar kelas katanya (Parallel Structure)."}, {"keys": ["Zero", "1st", "2nd", "3rd", "If", "would/could", "Should", "Were", "Had", "recommend/insist/vital"], "term": "Conditionals, Inversi & Subjunctive", "cat": "Pengandaian & Subjunctive", "meaning": "Zero (fakta: V1, V1), 1st (nyata: V1, will V1), 2nd (khayalan kini: V2/were, would V1), 3rd (khayalan lampau: had V3, would have V3). Inversi menghapus 'If' dengan memajukan Should/Were/Had ke depan. Subjunctive (recommend/vital that + S + V1 murni).", "en": "Had we known earlier, we would have adjusted the plan.", "id": "'Had we known' = bentuk inversi formal dari 'If we had known'.", "tip": "Jangan pernah menaruh 'would' di dalam klausa 'If' pada Conditional standar!"}, {"keys": ["if/whether", "Whether", "wh-word", "Wh-word", "that", "What"], "term": "Clause Connectors (That / What / If / Whether / Wh-word)", "cat": "Klausa Kompleks", "meaning": "Penghubung Reported Questions dan Noun Clauses. Setelah kata-kata ini, urutan kalimat WAJIB kembali normal (S + V), bukan urutan kalimat tanya!", "en": "She asked whether the exam center had enough parking.", "id": "'whether' + S ('the exam center') + V ('had') — tanpa inversi.", "tip": "Dalam Noun Clause, 'What' = 'the thing that' (klausa kurang S/O), sedangkan 'That' diikuti klausa lengkap S+V+O."}, {"keys": ["who", "whom", "whose", "which", "where/when/why", "Defining", "Non-Defining"], "term": "Relative Pronouns & Defining vs Non-Defining", "cat": "Relative Clauses", "meaning": "who (S orang), whom (O orang), whose (milik + Noun), which (benda/klausa), where (tempat), when (waktu). Defining = tanpa koma (boleh 'that'). Non-Defining = diapit koma (DILARANG pakai 'that').", "en": "The library, which opened in 2020, offers quiet study rooms.", "id": "Diapit koma (Non-Defining) → wajib pakai 'which', tidak boleh 'that'.", "tip": "Setelah preposisi (in, on, with, by), hanya boleh pakai 'which' atau 'whom'."}, {"keys": ["Having", "Having been", "Aktif", "Pasif"], "term": "Participle Clauses (Aktif V-ing / Pasif V3 / Perfect Having V3)", "cat": "Participles", "meaning": "V-ing = subjek melakukan aksi (aktif). V3 = subjek dikenai aksi (pasif). Having + V3 / Having been + V3 = aksi pertama sudah tuntas SEBELUM aksi utama.", "en": "Having reviewed all modules, she felt confident on test day.", "id": "'Having reviewed' menunjukkan aksi meninjau sudah selesai lebih dulu.", "tip": "Aturan anti-dangling: pelaku di awal kalimat WAJIB sama persis dengan Subjek tepat setelah koma!"}, {"keys": ["Negative/Restrictive Adverb", "prefer", "would rather", "like", "so", "too", "neither", "either"], "term": "Inversion, Preference & Ellipsis", "cat": "Struktur Lanjut C1–C2", "meaning": "Negative Adverb di awal (Never, Rarely, Not only) memicu inversi Aux + S + V. Preference: prefer A TO B; would rather V1 THAN V1. Ellipsis: so/too (setuju positif), neither/either (setuju negatif).", "en": "I prefer tea to coffee, and so does my sister.", "id": "'prefer...to' + ellipsis positif 'so does'.", "tip": "Jangan tambahkan 'not' setelah 'neither' ('neither does he', BUKAN 'neither doesn't he')."}, {"keys": ["Skim", "Scan", "TRUE", "FALSE", "NOT GIVEN", "Inference", "Main Idea", "Negative Factual", "Vocab in Context", "Reference", "Sentence Insertion", "Prose Summary"], "term": "Istilah & Strategi Reading Mastery", "cat": "Reading Mastery", "meaning": "Skim = baca cepat ide pokok (judul & kalimat pertama). Scan = pindai kata kunci/sinonim. TRUE = sesuai teks; FALSE = bertentangan tegas; NOT GIVEN = tidak dibahas. Inference = kesimpulan logis pasti dari teks.", "en": "Skim the headings first, then scan for synonyms of the question keywords.", "id": "Kombinasi Skimming + Scanning menghemat 40% waktu di IELTS & TOEFL Reading.", "tip": "Jawaban Reading hampir selalu berbentuk PARAFRASE/sinonim, bukan kata persis sama."}, {"keys": ["Word Limit", "Distractor", "Self-Correction", "Pembicara Kedua", "Sikap/Tone Dosen"], "term": "Kunci Strategi Listening Mastery", "cat": "Listening Mastery", "meaning": "Word Limit = batas kata mutlak IELTS (mis. NO MORE THAN TWO WORDS). Distractor = jawaban jebakan yang diralat pembicara ('Actually...', 'Sorry, I meant...'). Di TOEFL ITP Part A, fokus 70% pada pembicara kedua.", "en": "Wait—he changed the date from the 12th to the 15th!", "id": "Tetap dengarkan 2–3 detik setelah jawaban disebut untuk menangkap ralat.", "tip": "Jika terlewat 1 nomor, langsung lompat ke nomor berikutnya agar tidak kehilangan poin beruntun."}, {"keys": ["Paraphrase", "OVERVIEW", "P1", "P2", "P3", "P4", "Body 1", "Body 2", "Conclusion", "Write an Email", "Academic Discussion"], "term": "Struktur Wajib Writing Mastery", "cat": "Writing Mastery", "meaning": "P1 Paraphrase = tulis ulang topik soal dengan kata sendiri. OVERVIEW (IELTS Academic Task 1) = ringkasan tren utama tanpa angka rinci (wajib Band 7+). Body 1–2 = paragraf argumen PEEL. TOEFL iBT 2026: Email + Academic Discussion.", "en": "Overall, solar generation grew fastest while coal usage dropped steadily.", "id": "Contoh kalimat Overview yang langsung memenuhi kriteria Band 7–8.", "tip": "Selalu sisakan 3 menit terakhir untuk proofreading SVA, Articles, dan Tenses."}, {"keys": ["Answer", "Reason", "Example", "Point", "Explanation", "Contrast", "Listen and Repeat", "Take an Interview"], "term": "Rumus Respons Speaking Mastery", "cat": "Speaking Mastery", "meaning": "Part 1 (A-R-E): Answer langsung + Reason + Example (3–4 kalimat). Part 3 (P-E-E-C): Point isu umum + Explanation + Example + Contrast. TOEFL iBT 2026 Speaking (~8 mnt): Listen & Repeat + Take an Interview.", "en": "Yes, I enjoy hiking because it relieves stress; last month I climbed Mount Rinjani.", "id": "Pola A-R-E membuat jawaban natural, padat, dan bebas jeda canggung.", "tip": "Fokus pada kelancaran, intonasi, dan kejelasan artikulasi—bukan menghafal skrip."}];
+
+    const FORMULA_TERM_LOOKUP = (() => {
+        const map = new Map();
+        const phrases = [];
+        FORMULA_TERM_GLOSSARY.forEach(entry => {
+            entry.keys.forEach(k => {
+                map.set(k.toLowerCase(), entry);
+                phrases.push(k);
+            });
+        });
+        phrases.sort((a, b) => b.length - a.length);
+        return { map, phrases };
+    })();
+
+    function lookupFormulaTerm(rawToken, formulaName, formulaNote) {
+        const clean = String(rawToken || '').trim();
+        const key = clean.toLowerCase();
+        if (FORMULA_TERM_LOOKUP.map.has(key)) {
+            return FORMULA_TERM_LOOKUP.map.get(key);
+        }
+        // Coba cocokkan tanpa tanda kurung atau akhiran tanda baca
+        const stripped = key.replace(/^[('"]+|[)'".,!?]+$/g, '');
+        if (FORMULA_TERM_LOOKUP.map.has(stripped)) {
+            return FORMULA_TERM_LOOKUP.map.get(stripped);
+        }
+        // Coba cari di Vocabulary Bank jika kata bahasa Inggris
+        const vocabMatch = typeof BASE_VOCAB !== 'undefined'
+            ? BASE_VOCAB.find(v => v.word && v.word.toLowerCase() === stripped)
+            : null;
+        if (vocabMatch) {
+            return {
+                term: `${vocabMatch.word} (${vocabMatch.pos || 'Vocabulary'})`,
+                cat: 'Kosakata & Unsur Rumus',
+                meaning: vocabMatch.meaning || `Bagian dari pola "${formulaName || 'Rumus Grammar'}".`,
+                en: vocabMatch.example || `Used in: ${formulaName || 'this grammar pattern'}.`,
+                id: vocabMatch.ctx || formulaNote || 'Perhatikan posisi kata ini di dalam struktur kalimat.',
+                tip: formulaNote || 'Klik kata lain pada kotak rumus untuk mempelajari fungsi tiap unsurnya.'
+            };
+        }
+        return {
+            term: clean,
+            cat: 'Unsur Rumus',
+            meaning: `Kata/unsur "${clean}" merupakan bagian penting dari pola "${formulaName || 'Rumus ini'}". ${formulaNote || ''}`,
+            en: '',
+            id: '',
+            tip: 'Perhatikan posisi dan pasangan kata ini pada contoh kalimat langsung di bawah kotak rumus.'
+        };
+    }
+
+    function renderInteractiveFormulaRule(ruleText, formulaName, formulaNote) {
+        const text = String(ruleText || '');
+        const escRegex = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        // Tokenizer 100% kompatibel semua browser termasuk Safari iOS lama (tanpa lookbehind regex)
+        const phrasePattern = FORMULA_TERM_LOOKUP.phrases.map(escRegex).join('|');
+        const tokenRe = new RegExp(`(${phrasePattern})|([A-Za-zÀ-ÿ0-9Ø][A-Za-zÀ-ÿ0-9'’\-]*|-s\/-es|-er|-est)`, 'gi');
+        const isWordChar = ch => !!ch && /[A-Za-z0-9_]/.test(ch);
+
+        let out = '';
+        let lastIdx = 0;
+        let m;
+        while ((m = tokenRe.exec(text)) !== null) {
+            if (m[1]) {
+                const before = m.index > 0 ? text[m.index - 1] : '';
+                const after = text[m.index + m[0].length] || '';
+                if ((isWordChar(before) && isWordChar(m[0][0])) || (isWordChar(after) && isWordChar(m[0][m[0].length - 1]))) {
+                    continue;
+                }
+            }
+            if (m.index > lastIdx) {
+                out += `<span class="text-slate-400">${escapeHtml(text.slice(lastIdx, m.index))}</span>`;
+            }
+            const tok = m[0];
+            // Abaikan angka murni pendek kecuali 1st/2nd/3rd/P1-P4/V1-V3
+            if (/^\d+$/.test(tok)) {
+                out += `<span class="text-emerald-300">${escapeHtml(tok)}</span>`;
+            } else {
+                const argTok = JSON.stringify(tok).replace(/"/g, '&quot;');
+                const argName = JSON.stringify(formulaName || '').replace(/"/g, '&quot;');
+                const argNote = JSON.stringify(formulaNote || '').replace(/"/g, '&quot;');
+                out += `<button type="button" onclick="openFormulaTermPopup(${argTok}, ${argName}, ${argNote})" class="inline px-1 py-0.5 mx-0.5 my-0.5 rounded-md bg-emerald-500/15 hover:bg-emerald-400/35 text-emerald-300 hover:text-white border-b border-dotted border-emerald-400/70 transition cursor-pointer font-mono text-xs font-bold leading-snug" title="Klik untuk melihat penjelasan ${escapeHtml(tok)}">${escapeHtml(tok)}</button>`;
+            }
+            lastIdx = tokenRe.lastIndex;
+        }
+        if (lastIdx < text.length) {
+            out += `<span class="text-slate-400">${escapeHtml(text.slice(lastIdx))}</span>`;
+        }
+        return out;
+    }
+
+    function openFormulaTermPopup(termText, formulaName = '', formulaNote = '') {
+        const info = lookupFormulaTerm(termText, formulaName, formulaNote);
+        const modal = document.getElementById('formula-term-modal');
+        const body = document.getElementById('formula-term-modal-body');
+        if (!modal || !body) return;
+
+        body.innerHTML = `
+            <div class="flex items-start justify-between gap-3 mb-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-700 text-[10px] font-extrabold uppercase tracking-wide">${escapeHtml(info.cat || 'Unsur Rumus')}</span>
+                        ${formulaName ? `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">Rumus: ${escapeHtml(formulaName)}</span>` : ''}
+                    </div>
+                    <h3 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">${escapeHtml(info.term)}</h3>
+                </div>
+                <button type="button" onclick="closeFormulaTermPopup()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0" title="Tutup">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3.5">
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wide text-brand-700 mb-1"><i class="fa-solid fa-circle-info mr-1"></i> Penjelasan</div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(info.meaning)}</p>
+                </div>
+
+                ${info.en ? `
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="text-[11px] font-extrabold uppercase tracking-wide text-emerald-700 mb-0.5"><i class="fa-solid fa-quote-left mr-1"></i> Contoh Kalimat</div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">"${escapeHtml(info.en)}"</p>
+                            </div>
+                            <button type="button" onclick="speakText(${JSON.stringify(info.en).replace(/"/g, '&quot;')})" class="w-8 h-8 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-sm" title="Dengar Pelafalan Native">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                        </div>
+                        ${info.id ? `<p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(info.id)}</p>` : ''}
+                    </div>
+                ` : ''}
+
+                ${info.tip ? `
+                    <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wide text-amber-800 mb-1"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Tips Penting</div>
+                        <p class="text-xs text-amber-950 leading-relaxed">${escapeHtml(info.tip)}</p>
+                    </div>
+                ` : ''}
+            </div>
+
+            <div class="mt-5 flex justify-end">
+                <button type="button" onclick="closeFormulaTermPopup()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">Paham, Tutup</button>
+            </div>
+        `;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeFormulaTermPopup() {
+        const modal = document.getElementById('formula-term-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeFormulaTermPopup();
+    });
+
     function getModuleQuestionCount(modId) {
         const targetId = resolveModuleId(modId);
         return QUESTIONS.filter(q => resolveModuleId(q.moduleId) === targetId).length;
@@ -9819,13 +10217,16 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
 
             <!-- Kartu Rumus -->
             <div class="mb-6">
-                <h3 class="font-display font-bold text-base text-slate-900 mb-3"><i class="fa-solid fa-square-root-variable text-brand-600 mr-1.5"></i> Rumus &amp; Pola Utama</h3>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="font-display font-bold text-base text-slate-900"><i class="fa-solid fa-square-root-variable text-brand-600 mr-1.5"></i> Rumus &amp; Pola Utama</h3>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold"><i class="fa-solid fa-hand-pointer"></i> Klik kata pada rumus untuk melihat penjelasan pop-up</span>
+                </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                     ${m.formulas.map(f => `
                         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-2.5">
                             <div>
                                 <div class="text-xs font-extrabold text-brand-700 mb-1">${escapeHtml(f.name)}</div>
-                                <div class="p-2.5 rounded-xl bg-slate-900 text-emerald-300 font-mono text-xs font-bold mb-2 leading-relaxed">${escapeHtml(f.rule)}</div>
+                                <div class="p-2.5 rounded-xl bg-slate-900 text-emerald-300 font-mono text-xs font-bold mb-2 leading-loose flex flex-wrap items-center">${renderInteractiveFormulaRule(f.rule, f.name, f.note)}</div>
                                 <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(f.note)}</p>
                             </div>
                             ${f.example ? `
@@ -12550,15 +12951,24 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
 
         const registry = loadUsersRegistry();
         let regUser = registry.find(u => u.email.toLowerCase() === email);
-        const cloudRecord = await fetchCloudUserStatus(email);
-        const alreadyApproved = isEmailPermanentlyApproved(email) || regUser?.status === 'approved' || cloudRecord?.status === 'approved';
+        let cloudRecord = await fetchCloudUserStatus(email);
+        let alreadyApproved = isEmailPermanentlyApproved(email) || regUser?.status === 'approved' || cloudRecord?.status === 'approved';
         if (alreadyApproved) markEmailPermanentlyApproved(email);
 
         let firebaseVerified = false;
+        let fbUserObj = null;
         if (fbAuth && (!regUser || regUser.uid !== 'admin_engmaster_default')) {
             try {
                 const res = await fbAuth.signInWithEmailAndPassword(email, pass);
                 firebaseVerified = true;
+                fbUserObj = res.user;
+                // PENTING: Baca ulang Firestore SETELAH login Firebase berhasil agar lolos aturan request.auth != null di perangkat baru!
+                const authedCloudRecord = await fetchCloudUserStatus(email);
+                if (authedCloudRecord) cloudRecord = authedCloudRecord;
+                const authProfileApproved = fbUserObj?.photoURL === AUTH_APPROVED_STAMP;
+                alreadyApproved = alreadyApproved || cloudRecord?.status === 'approved' || authProfileApproved;
+                if (alreadyApproved) markEmailPermanentlyApproved(email);
+
                 if (!regUser) {
                     const resolvedStatus = alreadyApproved ? 'approved' : (cloudRecord?.status || 'pending');
                     regUser = {
@@ -12575,6 +12985,7 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                     saveUsersRegistry(registry);
                 } else {
                     regUser.password = pass;
+                    regUser.uid = res.user.uid || regUser.uid;
                     if (alreadyApproved) {
                         regUser.status = 'approved';
                         if (!regUser.approvedAt) regUser.approvedAt = cloudRecord?.approvedAt || new Date().toISOString();
@@ -12582,6 +12993,15 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                         regUser.status = cloudRecord.status;
                     }
                     saveUsersRegistry(registry);
+                }
+                // Jika sudah di-ACC, stempel permanen di Cloud Firestore + Profil Firebase Auth agar perangkat lain langsung mengenali!
+                if (regUser.status === 'approved') {
+                    await syncUserRecordToCloud(regUser);
+                    if (fbUserObj && fbUserObj.photoURL !== AUTH_APPROVED_STAMP) {
+                        try { await fbUserObj.updateProfile({ photoURL: AUTH_APPROVED_STAMP }); } catch {}
+                    }
+                } else {
+                    await syncUserRecordToCloud(regUser);
                 }
             } catch (err) {
                 const code = err?.code || '';
@@ -12670,12 +13090,13 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         gateLoading = true; gateNotice = null; renderAuthGate();
 
         let uid = 'usr_' + Date.now();
+        let createdFbUser = null;
         if (fbAuth) {
             try {
                 const res = await fbAuth.createUserWithEmailAndPassword(email, pass);
-                uid = res.user?.uid || uid;
-                if (res.user) await res.user.updateProfile({ displayName: name });
-                await fbAuth.signOut();
+                createdFbUser = res.user || null;
+                uid = createdFbUser?.uid || uid;
+                if (createdFbUser) await createdFbUser.updateProfile({ displayName: name });
             } catch (err) {
                 if (err?.code === 'auth/email-already-in-use') {
                     gateLoading = false;
@@ -12686,7 +13107,11 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             }
         }
 
-        const isPreApproved = isEmailPermanentlyApproved(email);
+        // Cek apakah email ini sudah Pre-ACC Online di Cloud Firestore SEBELUM signOut!
+        const cloudPre = await fetchCloudUserStatus(email);
+        const isPreApproved = isEmailPermanentlyApproved(email) || cloudPre?.status === 'approved';
+        if (isPreApproved) markEmailPermanentlyApproved(email);
+
         const newUserObj = {
             uid,
             name,
@@ -12694,12 +13119,19 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             password: pass,
             role: 'user',
             status: isPreApproved ? 'approved' : 'pending',
-            approvedAt: isPreApproved ? new Date().toISOString() : null,
+            approvedAt: isPreApproved ? (cloudPre?.approvedAt || new Date().toISOString()) : null,
             createdAt: new Date().toISOString()
         };
         registry.push(newUserObj);
         saveUsersRegistry(registry);
-        syncUserRecordToCloud(newUserObj);
+        // Simpan ke Cloud Firestore saat fbAuth.currentUser masih aktif agar diizinkan rules!
+        await syncUserRecordToCloud(newUserObj);
+        if (isPreApproved && createdFbUser) {
+            try { await createdFbUser.updateProfile({ photoURL: AUTH_APPROVED_STAMP }); } catch {}
+        }
+        if (fbAuth && fbAuth.currentUser && !isPreApproved) {
+            try { await fbAuth.signOut(); } catch {}
+        }
 
         if (remember) saveCredentialItem(email, pass, name);
 
@@ -12709,8 +13141,8 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         gateSelectedEmail = email;
         gateNotice = {
             type: 'success',
-            title: 'Akun Dibuat • Menunggu Persetujuan (ACC) Admin',
-            msg: ''
+            title: isPreApproved ? 'Akun Dibuat & Otomatis Aktif (Pre-ACC Online)!' : 'Akun Dibuat • Menunggu Persetujuan (ACC) Admin',
+            msg: isPreApproved ? 'Email Anda sudah terdaftar ACC Online. Silakan langsung masuk.' : 'Data pendaftaran Anda sudah dikirim ke Cloud Admin.'
         };
         renderAuthGate();
     }
@@ -12909,7 +13341,7 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         m.classList.remove('flex');
     }
 
-    function setUserApprovalStatus(email, newStatus) {
+    async function setUserApprovalStatus(email, newStatus) {
         const list = loadUsersRegistry();
         const idx = list.findIndex(u => u.email.toLowerCase() === email.toLowerCase());
         if (idx === -1) return;
@@ -12921,22 +13353,28 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             unmarkPermanentApproved(email);
         }
         saveUsersRegistry(list);
-        syncUserRecordToCloud(list[idx]);
+        const synced = await syncUserRecordToCloud(list[idx]);
         showToast(
             newStatus === 'approved'
-                ? `Akun ${email} resmi DI-ACC PERMANEN (tidak perlu ACC ulang).`
+                ? (synced ? `Akun ${email} DI-ACC PERMANEN & TERSIMPAN ONLINE (semua perangkat).` : `Akun ${email} di-ACC lokal (cek koneksi/Firestore untuk sinkronisasi online).`)
                 : `Akun ${email} ditolak.`,
-            newStatus === 'approved' ? 'emerald' : 'rose'
+            newStatus === 'approved' ? (synced ? 'emerald' : 'amber') : 'rose'
         );
         renderAuthModal();
         renderAuthUI();
         if (!getCurrentUser()) renderAuthGate();
     }
 
-    function deleteRegisteredUser(email) {
+    async function deleteRegisteredUser(email) {
         let list = loadUsersRegistry();
         list = list.filter(u => u.email.toLowerCase() !== email.toLowerCase() || u.role === 'admin');
+        unmarkPermanentApproved(email);
         saveUsersRegistry(list);
+        if (fbDb) {
+            const key = emailToDocKey(email);
+            try { await fbDb.collection('engmaster_users').doc(key).delete(); } catch {}
+            try { await fbDb.collection('engmaster_approved_emails').doc(key).delete(); } catch {}
+        }
         showToast(`Akun ${email} dihapus.`, 'amber');
         renderAuthModal();
         renderAuthUI();
@@ -13001,6 +13439,24 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
 
             <div class="p-5 overflow-y-auto space-y-4">
                 ${authModalTab === 'admin' && isAdmin ? `
+                    <!-- Status Sinkronisasi Email Online (Cloud Firestore) -->
+                    <div class="p-3.5 rounded-2xl border ${cloudSyncState.ok === false ? 'bg-amber-50 border-amber-200' : 'bg-emerald-50/70 border-emerald-200'} space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="text-xs font-extrabold ${cloudSyncState.ok === false ? 'text-amber-900' : 'text-emerald-900'} flex items-center gap-1.5">
+                                <i class="fa-solid ${cloudSyncState.ok === false ? 'fa-cloud-bolt text-amber-600' : 'fa-cloud text-emerald-600'}"></i>
+                                ${cloudSyncState.ok === false ? `Cloud Sync Tertunda (${escapeHtml(cloudSyncState.error || 'offline')})` : `Penyimpanan Email Online Aktif${cloudSyncState.lastSync ? ' • ' + cloudSyncState.lastSync : ''}`}
+                            </div>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="syncAllUsersFromCloud().then(()=>renderAuthModal())" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-rotate mr-1"></i>Tarik Cloud</button>
+                                <button type="button" onclick="pushAllApprovedToCloud()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>Simpan Semua Online</button>
+                            </div>
+                        </div>
+                        <form onsubmit="event.preventDefault(); adminPreApproveEmailOnline();" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                            <input id="admin-preacc-email" type="email" required placeholder="Email user untuk ACC Online langsung..." class="sm:col-span-6 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                            <input id="admin-preacc-name" type="text" placeholder="Nama (opsional)" class="sm:col-span-3 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                            <button type="submit" class="sm:col-span-3 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">+ ACC Online</button>
+                        </form>
+                    </div>
                     <div class="flex flex-wrap gap-1.5">
                         ${[
                             { id: 'pending', label: `Menunggu (${pendingCnt})` },
