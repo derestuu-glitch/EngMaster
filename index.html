@@ -206,6 +206,82 @@
                 -webkit-transform: translate3d(0, 0, 0);
             }
         }
+        /* Mode Portrait HP & Tablet: header atas & tab bawah sedikit diperbesar dan tab bawah dinaikkan agar nyaman dijangkau ibu jari */
+        @media (max-width: 1023px) and (orientation: portrait) {
+            #mobile-top-header {
+                padding-top: calc(env(safe-area-inset-top, 0px) + 0.85rem) !important;
+                padding-bottom: 0.85rem !important;
+                padding-left: 0.9rem !important;
+                padding-right: 0.9rem !important;
+                min-height: 64px !important;
+            }
+            #mobile-top-header h1 {
+                font-size: 1.05rem !important;
+                line-height: 1.15 !important;
+            }
+            #mobile-top-header > div:first-child span {
+                font-size: 10.5px !important;
+                margin-top: 2px !important;
+            }
+            #mobile-top-header button {
+                min-height: 40px !important;
+                padding-top: 0.45rem !important;
+                padding-bottom: 0.45rem !important;
+            }
+            #mobile-top-header button[aria-label="Buka Menu"] {
+                width: 42px !important;
+                height: 42px !important;
+            }
+            #mobile-top-header button[aria-label="Buka Menu"] i {
+                font-size: 1rem !important;
+            }
+            #mobile-accent-btn,
+            #mobile-auth-btn,
+            #mobile-top-header button[onclick="toggleDailyTimer()"] {
+                font-size: 12px !important;
+                padding-left: 0.6rem !important;
+                padding-right: 0.6rem !important;
+            }
+            #mobile-nav {
+                padding-top: 0.6rem !important;
+                padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.35rem) !important;
+                padding-left: 0.35rem !important;
+                padding-right: 0.35rem !important;
+            }
+            #mobile-nav button {
+                min-height: 54px !important;
+                padding-top: 0.45rem !important;
+                padding-bottom: 0.45rem !important;
+                font-size: 11px !important;
+                line-height: 1.15 !important;
+                border-radius: 0.85rem !important;
+            }
+            #mobile-nav button i {
+                font-size: 1.15rem !important;
+                margin-bottom: 0.2rem !important;
+            }
+        }
+        @media (max-width: 380px) and (orientation: portrait) {
+            #mobile-top-header h1 {
+                font-size: 0.95rem !important;
+            }
+            #mobile-accent-btn,
+            #mobile-auth-btn,
+            #mobile-top-header button[onclick="toggleDailyTimer()"] {
+                font-size: 11px !important;
+                padding-left: 0.45rem !important;
+                padding-right: 0.45rem !important;
+            }
+            #mobile-nav button {
+                min-height: 50px !important;
+                font-size: 10px !important;
+                padding-left: 2px !important;
+                padding-right: 2px !important;
+            }
+            #mobile-nav button i {
+                font-size: 1.05rem !important;
+            }
+        }
         /* Mode Landscape HP & Tablet: tab bawah tetap terkunci rapi & ringkas agar ruang baca lebih luas */
         @media (max-width: 1023px) and (orientation: landscape) {
             #mobile-top-header {
