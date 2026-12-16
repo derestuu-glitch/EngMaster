@@ -10458,9 +10458,20 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             `;
         }
         if (mNav) {
-            const curUser = (typeof authState !== 'undefined' && authState && authState.user) ? authState.user : null;
-            const rawName = (curUser && (curUser.displayName || curUser.name || curUser.email)) || 'E';
-            const userInitial = String(rawName).trim().charAt(0).toUpperCase() || 'E';
+            const curUser = (typeof getCurrentUser === 'function' ? getCurrentUser() : null)
+                || (typeof fbAuth !== 'undefined' && fbAuth && fbAuth.currentUser ? fbAuth.currentUser : null);
+            const fullName = String(curUser?.name || curUser?.fullName || curUser?.displayName || '').trim();
+            const emailStr = String(curUser?.email || '').trim();
+            let userInitial = 'U';
+            if (fullName) {
+                const parts = fullName.split(/\s+/).filter(Boolean);
+                userInitial = parts.length >= 2
+                    ? (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase()
+                    : parts[0].charAt(0).toUpperCase();
+            } else if (emailStr) {
+                userInitial = emailStr.charAt(0).toUpperCase();
+            }
+            const accountLabel = fullName || emailStr || 'Profil & Akun';
             const isLearnActive = ['modules', 'ielts', 'toefl', 'vocabulary'].includes(currentView);
             const isExamActive = ['quiz', 'aitutor'].includes(currentView);
             const hubOpen = !document.getElementById('quick-hub-sheet')?.classList.contains('hidden');
@@ -10478,8 +10489,8 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                 <button type="button" onclick="closeQuickHub(); navigateTo('quiz')" class="dock-icon-btn ${isExamActive ? 'is-active' : ''}" aria-label="Simulasi & Latihan" title="Simulasi & Latihan">
                     <i class="fa-solid fa-pen-to-square text-[18px]"></i>
                 </button>
-                <button type="button" onclick="closeQuickHub(); openAuthModal('profile')" class="dock-avatar-btn" aria-label="Profil & Akun" title="Profil & Akun">
-                    <span>${escapeHtml(userInitial)}</span>
+                <button type="button" onclick="closeQuickHub(); openAuthModal('profile')" class="dock-avatar-btn" aria-label="Profil & Akun" title="${escapeHtml(accountLabel)}">
+                    <span class="tracking-tight">${escapeHtml(userInitial)}</span>
                 </button>
             `;
         }
