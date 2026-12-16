@@ -14733,13 +14733,19 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
 
+    let emAdminCloudSyncStarted = false;
     async function syncEmAdminConfigFromCloud() {
-        if (!fbDb) return;
+        if (!fbDb || emAdminCloudSyncStarted) return;
+        emAdminCloudSyncStarted = true;
         try {
-            // 1. Ambil Branding Logo & Admin Config paralel langsung dari Cloud Firestore
+            // 1. Ambil Branding Logo & Admin Config langsung dari SERVER Firestore (anti-cache HP)
+            const getFreshDoc = (docId) =>
+                fbDb.collection('config').doc(docId).get({ source: 'server' })
+                    .catch(() => fbDb.collection('config').doc(docId).get().catch(() => null));
+
             const [brandDoc, adminDoc] = await Promise.all([
-                fbDb.collection('config').doc('engmaster_branding').get().catch(() => null),
-                fbDb.collection('config').doc('engmaster_admin').get().catch(() => null)
+                getFreshDoc('engmaster_branding'),
+                getFreshDoc('engmaster_admin')
             ]);
             const merged = adminDoc && adminDoc.exists && adminDoc.data() ? { ...adminDoc.data() } : { ...emAdminConfig };
             if (brandDoc && brandDoc.exists && brandDoc.data() && typeof brandDoc.data().customLogoUrl === 'string' && brandDoc.data().customLogoUrl.trim()) {
@@ -17457,6 +17463,7 @@ service cloud.firestore {
         initMainPageMouseSlide();
         updateAppAccessVisibility();
         syncGlobalEmBrandLogos();
+        syncEmAdminConfigFromCloud();
         setTimeout(checkAndShowEmUpdateNotice, 450);
     });
     </script>
