@@ -1700,9 +1700,9 @@
                                             <span>Upload Gambar Logo</span>
                                             <input id="em-cfg-logo-file" type="file" accept="image/*" onchange="handleEmLogoFileUpload(event)" class="hidden">
                                         </label>
-                                        <span class="text-[11px] text-slate-500">Otomatis dikompresi 256&times;256px agar ringan &amp; tersinkron Cloud.</span>
+                                        <span class="text-[11px] text-slate-500">Upload file langsung (PNG/JPG/WebP) atau tempel link <strong>Google Drive</strong> (pastikan akses link: <em>Siapa saja yang memiliki link</em>).</span>
                                     </div>
-                                    <input id="em-cfg-logo-url" type="text" oninput="previewEmLogoInput()" placeholder="Atau tempel URL / Data URI logo (https://...)" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs">
+                                    <input id="em-cfg-logo-url" type="text" oninput="previewEmLogoInput()" placeholder="Tempel link Google Drive (https://drive.google.com/file/d/...) atau URL gambar" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs">
                                 </div>
                             </div>
                         </div>
@@ -14873,31 +14873,31 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             </div>
 
             <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16">
-                <!-- STICKY FLOATING PILL NAVBAR (UKURAN PRESISI) -->
-                <header class="sticky top-3.5 z-30 mb-9 sm:mb-12">
-                    <div class="flex items-center justify-between gap-2.5 sm:gap-4 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-slate-900/80 dark:bg-slate-900/90 backdrop-blur-xl border border-white/20 text-white shadow-xl shadow-slate-950/30">
+                <!-- STICKY FLOATING PILL NAVBAR (RAPI, PRESISI & VALID TAILWIND) -->
+                <header class="sticky top-4 z-30 mb-10 sm:mb-12">
+                    <div class="flex items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 h-16 sm:h-[68px] rounded-full bg-slate-900/85 dark:bg-slate-900/90 backdrop-blur-xl border border-white/20 text-white shadow-2xl shadow-slate-950/35">
                         <!-- Logo dengan Hidden 3-Second Long Press untuk Dashboard Admin -->
-                        <div class="em-logo-hold-wrap flex items-center gap-2.5 shrink-0 pr-1"
+                        <div class="em-logo-hold-wrap flex items-center gap-2.5 sm:gap-3 shrink-0"
                              title="EngMaster Pro"
                              onpointerdown="startEmLogoHold(event)"
                              onpointerup="cancelEmLogoHold()"
                              onpointerleave="cancelEmLogoHold()"
                              onpointercancel="cancelEmLogoHold()"
                              oncontextmenu="event.preventDefault()">
-                            <div class="relative w-10 h-10 rounded-full bg-gradient-to-br from-brand-500 to-indigo-600 border border-white/25 flex items-center justify-center shadow-md shadow-brand-500/25">
+                            <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-brand-500 to-indigo-600 border border-white/25 flex items-center justify-center shadow-lg shadow-brand-500/25 shrink-0">
                                 <svg class="em-logo-hold-svg" viewBox="0 0 44 44">
                                     <circle class="em-logo-hold-circle" cx="22" cy="22" r="20"></circle>
                                 </svg>
-                                <span class="em-brand-logo-slot w-full h-full rounded-full flex items-center justify-center overflow-hidden">${getEmBrandLogoInnerHtml('w-full h-full object-cover', 'text-[15px]')}</span>
+                                <span class="em-brand-logo-slot w-full h-full rounded-full flex items-center justify-center overflow-hidden">${getEmBrandLogoInnerHtml('w-full h-full object-cover', 'text-base')}</span>
                             </div>
-                            <div class="leading-tight">
+                            <div class="leading-tight whitespace-nowrap">
                                 <div class="font-display font-extrabold text-[15px] sm:text-base tracking-tight">EngMaster <span class="text-emerald-300">Pro</span></div>
-                                <div class="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-widest text-indigo-200 hidden sm:block">Smart English Mastery</div>
+                                <div class="text-[10px] font-bold uppercase tracking-widest text-indigo-200/85 hidden sm:block">Smart English Mastery</div>
                             </div>
                         </div>
 
                         <!-- Nav Links (Desktop) -->
-                        <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-[13px] font-semibold text-indigo-100/95">
+                        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-indigo-100/90 whitespace-nowrap">
                             <button type="button" onclick="scrollAuthGateTo('em-sec-tracks')" class="hover:text-white transition">Jalur Ujian</button>
                             <button type="button" onclick="scrollAuthGateTo('em-sec-features')" class="hover:text-white transition">Fitur</button>
                             <button type="button" onclick="scrollAuthGateTo('em-sec-pricing')" class="hover:text-white transition">Harga</button>
@@ -14906,14 +14906,14 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                         </nav>
 
                         <!-- Actions -->
-                        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                            <button type="button" onclick="toggleAppTheme()" title="${isDark ? 'Mode Terang' : 'Mode Gelap'}" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs sm:text-sm transition">
+                        <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+                            <button type="button" onclick="toggleAppTheme()" title="${isDark ? 'Mode Terang' : 'Mode Gelap'}" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 flex items-center justify-center text-sm transition shrink-0">
                                 <i class="fa-solid ${isDark ? 'fa-sun text-amber-300' : 'fa-moon text-indigo-200'}"></i>
                             </button>
-                            <button type="button" onclick="openEmLoginModal()" class="px-4 sm:px-4.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-[13px] font-bold transition">
+                            <button type="button" onclick="openEmLoginModal()" class="h-10 px-4 sm:px-5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-bold inline-flex items-center justify-center transition">
                                 Masuk
                             </button>
-                            <button type="button" onclick="openEmRegisterPage()" class="px-4 sm:px-5 py-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 text-xs sm:text-[13px] font-extrabold shadow-md shadow-emerald-500/25 transition">
+                            <button type="button" onclick="openEmRegisterPage()" class="h-10 px-5 sm:px-6 rounded-full bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-500/25 inline-flex items-center justify-center transition">
                                 Daftar
                             </button>
                         </div>
@@ -15218,31 +15218,74 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                     </div>
                 </section>
 
-                <!-- EDITORIAL FOOTER -->
-                <footer class="mt-12 pt-8 border-t border-white/15 text-indigo-100/85">
-                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                        <div class="space-y-2">
-                            <div class="flex items-center gap-2.5">
-                                <div class="em-brand-logo-slot w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 border border-white/20 flex items-center justify-center shadow-md overflow-hidden shrink-0">${getEmBrandLogoInnerHtml('w-full h-full object-cover', 'text-sm')}</div>
-                                <div class="font-display font-extrabold text-base text-white">EngMaster <span class="text-emerald-300">Pro</span></div>
+                <!-- PRO EDITORIAL FOOTER (4 KOLOM PRESISI) -->
+                <footer class="mt-16 rounded-[2rem] bg-slate-950/55 backdrop-blur-xl border border-white/15 p-6 sm:p-8 lg:p-10 text-indigo-100/85 shadow-2xl">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-8 border-b border-white/10">
+                        <!-- Kolom 1: Brand & Sosmed -->
+                        <div class="lg:col-span-5 space-y-3.5">
+                            <div class="flex items-center gap-3">
+                                <div class="em-brand-logo-slot w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 border border-white/20 flex items-center justify-center shadow-lg overflow-hidden shrink-0">${getEmBrandLogoInnerHtml('w-full h-full object-cover', 'text-sm')}</div>
+                                <div>
+                                    <div class="font-display font-extrabold text-base text-white leading-tight">EngMaster <span class="text-emerald-300">Pro</span></div>
+                                    <div class="text-[10px] font-bold uppercase tracking-widest text-indigo-200/75">Smart English Mastery</div>
+                                </div>
                             </div>
-                            <p class="text-xs text-indigo-200/80 max-w-sm">Solusi persiapan IELTS, TOEFL, dan Grammar 52M berbasis simulasi Real-Test untuk pelajar &amp; profesional Indonesia.</p>
-                            <div class="flex flex-wrap items-center gap-3 pt-1 text-xs">
-                                <a href="mailto:${escapeHtmlEm(cfg.supportEmail || 'support@engmaster.id')}" class="hover:text-white transition"><i class="fa-regular fa-envelope mr-1"></i> ${escapeHtmlEm(cfg.supportEmail || 'support@engmaster.id')}</a>
-                                <a href="${waHref}" target="_blank" rel="noopener" class="hover:text-emerald-300 transition"><i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp Bantuan</a>
-                            </div>
-                        </div>
-                        <div class="flex flex-col sm:items-end gap-3">
+                            <p class="text-xs text-indigo-200/80 leading-relaxed max-w-sm">
+                                Platform persiapan IELTS Academic, TOEFL iBT/ITP, dan Grammar 52M dengan simulasi Real-Test berdurasi resmi serta AI Tutor Mandiri.
+                            </p>
                             ${socials.length ? `
-                                <div class="flex items-center gap-2">
-                                    ${socials.map(s => `<a href="${escapeHtmlEm(s.url)}" target="_blank" rel="noopener" title="${s.label}" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm text-white transition"><i class="fa-brands ${s.icon}"></i></a>`).join('')}
+                                <div class="flex items-center gap-2 pt-1">
+                                    ${socials.map(s => `<a href="${escapeHtmlEm(s.url)}" target="_blank" rel="noopener" title="${s.label}" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 flex items-center justify-center text-sm text-white transition"><i class="fa-brands ${s.icon}"></i></a>`).join('')}
                                 </div>
                             ` : ''}
-                            <div class="flex flex-wrap items-center gap-4 text-xs">
-                                <button type="button" onclick="openEmLegalModal('terms')" class="hover:text-white underline-offset-4 hover:underline">Syarat &amp; Ketentuan</button>
-                                <button type="button" onclick="openEmLegalModal('privacy')" class="hover:text-white underline-offset-4 hover:underline">Kebijakan Privasi</button>
+                        </div>
+
+                        <!-- Kolom 2: Navigasi -->
+                        <div class="lg:col-span-2 space-y-3">
+                            <div class="text-[11px] font-extrabold uppercase tracking-widest text-white">Navigasi</div>
+                            <ul class="space-y-2 text-xs text-indigo-200/80">
+                                <li><button type="button" onclick="scrollAuthGateTo('em-sec-tracks')" class="hover:text-white transition">Jalur Ujian</button></li>
+                                <li><button type="button" onclick="scrollAuthGateTo('em-sec-features')" class="hover:text-white transition">Fitur Unggulan</button></li>
+                                <li><button type="button" onclick="scrollAuthGateTo('em-sec-pricing')" class="hover:text-white transition">Harga All-Access</button></li>
+                                <li><button type="button" onclick="scrollAuthGateTo('em-sec-install')" class="hover:text-white transition">Pasang App</button></li>
+                                <li><button type="button" onclick="scrollAuthGateTo('em-sec-faq')" class="hover:text-white transition">FAQ</button></li>
+                            </ul>
+                        </div>
+
+                        <!-- Kolom 3: Program -->
+                        <div class="lg:col-span-2 space-y-3">
+                            <div class="text-[11px] font-extrabold uppercase tracking-widest text-white">Program</div>
+                            <ul class="space-y-2 text-xs text-indigo-200/80">
+                                <li><button type="button" onclick="openEmRegisterPage()" class="hover:text-white transition">IELTS Academic</button></li>
+                                <li><button type="button" onclick="openEmRegisterPage()" class="hover:text-white transition">TOEFL iBT &amp; ITP</button></li>
+                                <li><button type="button" onclick="openEmRegisterPage()" class="hover:text-white transition">Grammar 52M &amp; TBI</button></li>
+                                <li><button type="button" onclick="openEmRegisterPage()" class="hover:text-white transition">AI Tutor Mandiri</button></li>
+                            </ul>
+                        </div>
+
+                        <!-- Kolom 4: Bantuan & Akses -->
+                        <div class="lg:col-span-3 space-y-3">
+                            <div class="text-[11px] font-extrabold uppercase tracking-widest text-white">Dukungan &amp; Kontak</div>
+                            <div class="space-y-2.5 text-xs">
+                                <a href="mailto:${escapeHtmlEm(cfg.supportEmail || 'support@engmaster.id')}" class="flex items-center gap-2 text-indigo-200/90 hover:text-white transition break-all">
+                                    <i class="fa-regular fa-envelope text-indigo-300 shrink-0"></i>
+                                    <span>${escapeHtmlEm(cfg.supportEmail || 'support@engmaster.id')}</span>
+                                </a>
+                                <a href="${waHref}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 font-bold text-xs transition">
+                                    <i class="fa-brands fa-whatsapp text-sm text-emerald-300"></i>
+                                    <span>Chat WhatsApp Admin</span>
+                                </a>
                             </div>
-                            <div class="text-[11px] text-indigo-200/60">&copy; ${new Date().getFullYear()} EngMaster Pro. All rights reserved.</div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Bar -->
+                    <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-indigo-200/65">
+                        <div>&copy; ${new Date().getFullYear()} EngMaster Pro. All rights reserved.</div>
+                        <div class="flex items-center gap-4">
+                            <button type="button" onclick="openEmLegalModal('terms')" class="hover:text-white transition">Syarat &amp; Ketentuan</button>
+                            <span class="opacity-40">&bull;</span>
+                            <button type="button" onclick="openEmLegalModal('privacy')" class="hover:text-white transition">Kebijakan Privasi</button>
                         </div>
                     </div>
                 </footer>
@@ -16089,7 +16132,7 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         const payMode = document.querySelector('input[name="em-pay-mode"]:checked')?.value || 'both';
 
         const nextCfg = {
-            customLogoUrl: getVal('em-cfg-logo-url'),
+            customLogoUrl: normalizeEmLogoUrl(getVal('em-cfg-logo-url')),
             whatsapp: getVal('em-cfg-wa') || '6281234567890',
             supportEmail: getVal('em-cfg-email') || 'support@engmaster.id',
             social: {
@@ -17048,16 +17091,30 @@ service cloud.firestore {
         <path d="M32 10L41 14.5L32 19L23 14.5L32 10Z" fill="#34d399"/>
     </svg>`;
 
+    function normalizeEmLogoUrl(rawUrl) {
+        const s = String(rawUrl || '').trim();
+        if (!s) return '';
+        if (s.startsWith('data:image/')) return s;
+        // Auto-konversi link berbagi Google Drive -> URL gambar langsung
+        const mFile = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+        const mId = s.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*id=([a-zA-Z0-9_-]+)/i);
+        const gId = (mFile && mFile[1]) || (mId && mId[1]);
+        if (gId) {
+            return `https://lh3.googleusercontent.com/d/${gId}=w512`;
+        }
+        return s;
+    }
+
     function getEmBrandLogoInnerHtml(imgClass = 'w-full h-full object-cover', iconClass = 'text-base') {
-        const url = String(emAdminConfig?.customLogoUrl || '').trim();
+        const url = normalizeEmLogoUrl(emAdminConfig?.customLogoUrl || '');
         if (url) {
-            return `<img src="${escapeHtmlEm(url)}" alt="EngMaster Pro Logo" class="${imgClass}" onerror="this.outerHTML=DEFAULT_EM_BRAND_SVG">`;
+            return `<img src="${escapeHtmlEm(url)}" alt="EngMaster Pro Logo" class="${imgClass}" referrerpolicy="no-referrer" onerror="this.outerHTML=DEFAULT_EM_BRAND_SVG">`;
         }
         return DEFAULT_EM_BRAND_SVG;
     }
 
     function syncGlobalEmBrandLogos() {
-        const url = String(emAdminConfig?.customLogoUrl || '').trim();
+        const url = normalizeEmLogoUrl(emAdminConfig?.customLogoUrl || '');
         document.querySelectorAll('.em-brand-logo-slot').forEach(slot => {
             slot.innerHTML = getEmBrandLogoInnerHtml('w-full h-full object-cover');
         });
@@ -17075,9 +17132,9 @@ service cloud.firestore {
     function renderEmAdminLogoPreview(url) {
         const prev = document.getElementById('em-cfg-logo-preview');
         if (!prev) return;
-        const clean = String(url || '').trim();
+        const clean = normalizeEmLogoUrl(url);
         prev.innerHTML = clean
-            ? `<img src="${escapeHtmlEm(clean)}" alt="Preview Logo" class="w-full h-full object-cover" onerror="this.outerHTML=DEFAULT_EM_BRAND_SVG">`
+            ? `<img src="${escapeHtmlEm(clean)}" alt="Preview Logo" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.outerHTML=DEFAULT_EM_BRAND_SVG">`
             : DEFAULT_EM_BRAND_SVG;
     }
 
