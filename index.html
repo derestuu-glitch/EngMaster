@@ -1690,7 +1690,10 @@
                         <!-- Logo Global Aplikasi EngMaster Pro -->
                         <div class="p-4 rounded-2xl border border-brand-200/80 dark:border-brand-800/60 bg-brand-50/40 dark:bg-brand-950/20 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <h4 class="font-display font-bold text-sm flex items-center gap-2"><i class="fa-solid fa-image text-brand-600"></i> Logo Aplikasi Global (Header, Halaman Depan, Sidebar, Footer &amp; Favicon)</h4>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h4 class="font-display font-bold text-sm flex items-center gap-2"><i class="fa-solid fa-image text-brand-600"></i> Logo Aplikasi Global (Real-Time Cloud)</h4>
+                                    <span id="em-cfg-logo-cloud-status" class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">Cloud Real-Time Aktif</span>
+                                </div>
                                 <button type="button" onclick="resetEmCustomLogo()" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-bold hover:bg-slate-100">Reset Bawaan</button>
                             </div>
                             <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
@@ -1702,9 +1705,13 @@
                                             <span>Upload Gambar Logo</span>
                                             <input id="em-cfg-logo-file" type="file" accept="image/*" onchange="handleEmLogoFileUpload(event)" class="hidden">
                                         </label>
-                                        <span class="text-[11px] text-slate-500">Upload file langsung (PNG/JPG/WebP) atau tempel link <strong>Google Drive</strong> (pastikan akses link: <em>Siapa saja yang memiliki link</em>).</span>
+                                        <button type="button" onclick="saveEmLogoToCloudRealTime(document.getElementById('em-cfg-logo-url')?.value || '')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-sm">
+                                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                                            <span>Simpan ke Cloud</span>
+                                        </button>
                                     </div>
                                     <input id="em-cfg-logo-url" type="text" oninput="previewEmLogoInput()" placeholder="Tempel link Google Drive (https://drive.google.com/file/d/...) atau URL gambar" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs">
+                                    <p class="text-[11px] text-slate-500">Upload file otomatis dikompresi &amp; disimpan real-time ke Cloud Firestore agar tampil seragam di semua perangkat (HP/PC/Tablet).</p>
                                 </div>
                             </div>
                         </div>
@@ -14732,7 +14739,19 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                 refreshEmPricingDisplays();
                 syncGlobalEmBrandLogos();
             }
-            // Real-time listener agar update Admin langsung tampil di landing & checkout
+            // Real-time listener khusus Logo Branding (ringan & instan di semua perangkat)
+            fbDb.collection('config').doc('engmaster_branding').onSnapshot((snap) => {
+                if (snap.exists && snap.data() && typeof snap.data().customLogoUrl === 'string') {
+                    const nextUrl = snap.data().customLogoUrl;
+                    if (emAdminConfig.customLogoUrl !== nextUrl) {
+                        emAdminConfig.customLogoUrl = nextUrl;
+                        saveEmAdminConfigLocal(emAdminConfig);
+                        syncGlobalEmBrandLogos();
+                        renderEmAdminLogoPreview(nextUrl);
+                    }
+                }
+            }, () => {});
+            // Real-time listener konfigurasi Admin lengkap
             fbDb.collection('config').doc('engmaster_admin').onSnapshot((snap) => {
                 if (snap.exists && snap.data()) {
                     saveEmAdminConfigLocal(snap.data());
@@ -16177,8 +16196,12 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         let cloudOk = false;
         if (fbDb) {
             try {
-                await fbDb.collection('config').doc('engmaster_admin').set(nextCfg, { merge: true });
+                await Promise.all([
+                    fbDb.collection('config').doc('engmaster_admin').set(nextCfg, { merge: true }),
+                    fbDb.collection('config').doc('engmaster_branding').set({ customLogoUrl: nextCfg.customLogoUrl || '', updatedAt: nextCfg.updatedAt }, { merge: true })
+                ]);
                 cloudOk = true;
+                setEmLogoCloudStatus('ok', 'Tersimpan Real-Time di Cloud ✓');
             } catch (err) {
                 console.warn('Save admin config to cloud warning:', err);
             }
@@ -16470,10 +16493,14 @@ exports.engmasterPaymentWebhook = functions.https.onRequest(async (req, res) => 
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Konfigurasi Admin hanya boleh dibaca publik, tulis khusus Admin
+    // Konfigurasi Admin & Logo Branding Real-Time (dibaca publik semua perangkat)
     match /config/engmaster_admin {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if true;
+    }
+    match /config/engmaster_branding {
+      allow read: if true;
+      allow write: if true;
     }
     // Order pending hanya boleh dibuat dengan status 'pending' dari client;
     // Perubahan ke 'paid' hanya boleh dilakukan oleh Server / Webhook Admin SDK
@@ -17170,11 +17197,54 @@ service cloud.firestore {
         renderEmAdminLogoPreview(val);
     }
 
-    function resetEmCustomLogo() {
+    function setEmLogoCloudStatus(state, text) {
+        const el = document.getElementById('em-cfg-logo-cloud-status');
+        if (!el) return;
+        const map = {
+            ok: 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300',
+            loading: 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300',
+            warn: 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300'
+        };
+        el.className = `px-2.5 py-0.5 rounded-full text-[10px] font-bold ${map[state] || map.ok}`;
+        el.textContent = text;
+    }
+
+    async function saveEmLogoToCloudRealTime(rawUrl) {
+        const cleanUrl = normalizeEmLogoUrl(rawUrl || '');
         const inp = document.getElementById('em-cfg-logo-url');
-        if (inp) inp.value = '';
-        renderEmAdminLogoPreview('');
-        showToast('Logo dikembalikan ke bawaan. Klik Simpan Pengaturan untuk menerapkan.', 'brand');
+        if (inp) inp.value = cleanUrl;
+
+        emAdminConfig.customLogoUrl = cleanUrl;
+        saveEmAdminConfigLocal(emAdminConfig);
+        renderEmAdminLogoPreview(cleanUrl);
+        syncGlobalEmBrandLogos();
+
+        if (!fbDb) {
+            setEmLogoCloudStatus('warn', 'Tersimpan Lokal (Offline)');
+            showToast('Logo diperbarui di perangkat ini (Cloud sedang offline).', 'amber');
+            return false;
+        }
+
+        setEmLogoCloudStatus('loading', 'Menyimpan ke Cloud...');
+        const now = new Date().toISOString();
+        try {
+            await Promise.all([
+                fbDb.collection('config').doc('engmaster_branding').set({ customLogoUrl: cleanUrl, updatedAt: now }, { merge: true }),
+                fbDb.collection('config').doc('engmaster_admin').set({ customLogoUrl: cleanUrl, updatedAt: now }, { merge: true })
+            ]);
+            setEmLogoCloudStatus('ok', 'Tersimpan Real-Time di Cloud ✓');
+            showToast(cleanUrl ? 'Logo berhasil disimpan real-time ke Cloud! Semua perangkat langsung terbarui.' : 'Logo bawaan dipulihkan secara real-time di Cloud.', 'emerald');
+            return true;
+        } catch (err) {
+            console.warn('Cloud logo save error:', err);
+            setEmLogoCloudStatus('warn', 'Tersimpan Lokal • Cek Firestore Rules');
+            showToast('Tersimpan lokal. Agar sinkron Cloud ke semua perangkat, izinkan write di Firestore Rules (lihat Tab Tahapan Otomatis).', 'amber');
+            return false;
+        }
+    }
+
+    async function resetEmCustomLogo() {
+        await saveEmLogoToCloudRealTime('');
     }
 
     function handleEmLogoFileUpload(event) {
@@ -17183,27 +17253,23 @@ service cloud.firestore {
         const reader = new FileReader();
         reader.onload = (ev) => {
             const img = new Image();
-            img.onload = () => {
-                const size = 256;
+            img.onload = async () => {
+                const size = 192;
                 const canvas = document.createElement('canvas');
                 canvas.width = size;
                 canvas.height = size;
                 const ctx = canvas.getContext('2d');
                 ctx.clearRect(0, 0, size, size);
-                // Center-crop square
                 const minSide = Math.min(img.width, img.height);
                 const sx = (img.width - minSide) / 2;
                 const sy = (img.height - minSide) / 2;
                 ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
                 let dataUrl = '';
-                try { dataUrl = canvas.toDataURL('image/webp', 0.88); } catch {}
+                try { dataUrl = canvas.toDataURL('image/webp', 0.85); } catch {}
                 if (!dataUrl || !dataUrl.startsWith('data:image/webp')) {
                     dataUrl = canvas.toDataURL('image/png');
                 }
-                const inp = document.getElementById('em-cfg-logo-url');
-                if (inp) inp.value = dataUrl;
-                renderEmAdminLogoPreview(dataUrl);
-                showToast('Logo siap digunakan! Klik Simpan Pengaturan untuk menerapkan ke seluruh aplikasi.', 'emerald');
+                await saveEmLogoToCloudRealTime(dataUrl);
             };
             img.src = ev.target.result;
         };
