@@ -1709,9 +1709,13 @@
                                             <i class="fa-solid fa-cloud-arrow-up"></i>
                                             <span>Simpan ke Cloud</span>
                                         </button>
+                                        <button type="button" onclick="verifyEmLogoInCloud()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold hover:bg-slate-100 transition inline-flex items-center gap-1.5">
+                                            <i class="fa-solid fa-satellite-dish text-brand-600"></i>
+                                            <span>Cek Cloud</span>
+                                        </button>
                                     </div>
                                     <input id="em-cfg-logo-url" type="text" oninput="previewEmLogoInput()" placeholder="Tempel link Google Drive (https://drive.google.com/file/d/...) atau URL gambar" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs">
-                                    <p class="text-[11px] text-slate-500">Upload file otomatis dikompresi &amp; disimpan real-time ke Cloud Firestore agar tampil seragam di semua perangkat (HP/PC/Tablet).</p>
+                                    <p class="text-[11px] text-slate-500"><strong>Tips 100% tampil di semua perangkat:</strong> Gunakan <strong>Upload Gambar Logo</strong> (tersimpan langsung di Cloud Firestore tanpa terblokir izin Google Drive). Jika pakai link Google Drive, wajib setel akses file ke <em>Siapa saja yang memiliki link (Pelihat)</em>.</p>
                                 </div>
                             </div>
                         </div>
@@ -14732,14 +14736,21 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
     async function syncEmAdminConfigFromCloud() {
         if (!fbDb) return;
         try {
-            const doc = await fbDb.collection('config').doc('engmaster_admin').get();
-            if (doc.exists && doc.data()) {
-                saveEmAdminConfigLocal(doc.data());
-                if (!getCurrentUser()) renderAuthGate();
-                refreshEmPricingDisplays();
-                syncGlobalEmBrandLogos();
+            // 1. Ambil Branding Logo & Admin Config paralel langsung dari Cloud Firestore
+            const [brandDoc, adminDoc] = await Promise.all([
+                fbDb.collection('config').doc('engmaster_branding').get().catch(() => null),
+                fbDb.collection('config').doc('engmaster_admin').get().catch(() => null)
+            ]);
+            const merged = adminDoc && adminDoc.exists && adminDoc.data() ? { ...adminDoc.data() } : { ...emAdminConfig };
+            if (brandDoc && brandDoc.exists && brandDoc.data() && typeof brandDoc.data().customLogoUrl === 'string' && brandDoc.data().customLogoUrl.trim()) {
+                merged.customLogoUrl = brandDoc.data().customLogoUrl;
             }
-            // Real-time listener khusus Logo Branding (ringan & instan di semua perangkat)
+            saveEmAdminConfigLocal(merged);
+            if (!getCurrentUser()) renderAuthGate();
+            refreshEmPricingDisplays();
+            syncGlobalEmBrandLogos();
+
+            // 2. Real-time listener khusus Logo Branding (prioritas utama di semua perangkat)
             fbDb.collection('config').doc('engmaster_branding').onSnapshot((snap) => {
                 if (snap.exists && snap.data() && typeof snap.data().customLogoUrl === 'string') {
                     const nextUrl = snap.data().customLogoUrl;
@@ -14751,10 +14762,15 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                     }
                 }
             }, () => {});
-            // Real-time listener konfigurasi Admin lengkap
+
+            // 3. Real-time listener konfigurasi Admin (jangan timpa logo aktif dengan string kosong)
             fbDb.collection('config').doc('engmaster_admin').onSnapshot((snap) => {
                 if (snap.exists && snap.data()) {
-                    saveEmAdminConfigLocal(snap.data());
+                    const incoming = { ...snap.data() };
+                    if (!incoming.customLogoUrl && emAdminConfig.customLogoUrl) {
+                        incoming.customLogoUrl = emAdminConfig.customLogoUrl;
+                    }
+                    saveEmAdminConfigLocal(incoming);
                     if (!getCurrentUser()) renderAuthGate();
                     refreshEmPricingDisplays();
                     syncGlobalEmBrandLogos();
@@ -17120,24 +17136,48 @@ service cloud.firestore {
         <path d="M32 10L41 14.5L32 19L23 14.5L32 10Z" fill="#34d399"/>
     </svg>`;
 
+    function extractGDriveFileId(rawUrl) {
+        const s = String(rawUrl || '').trim();
+        const mFile = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+        const mId = s.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*id=([a-zA-Z0-9_-]+)/i);
+        const mLh = s.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/i);
+        return (mFile && mFile[1]) || (mId && mId[1]) || (mLh && mLh[1]) || '';
+    }
+
     function normalizeEmLogoUrl(rawUrl) {
         const s = String(rawUrl || '').trim();
         if (!s) return '';
         if (s.startsWith('data:image/')) return s;
-        // Auto-konversi link berbagi Google Drive -> URL gambar langsung
-        const mFile = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
-        const mId = s.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*id=([a-zA-Z0-9_-]+)/i);
-        const gId = (mFile && mFile[1]) || (mId && mId[1]);
+        const gId = extractGDriveFileId(s);
         if (gId) {
-            return `https://lh3.googleusercontent.com/d/${gId}=w512`;
+            return `https://drive.google.com/thumbnail?id=${gId}&sz=w512`;
         }
         return s;
     }
 
+    function handleEmLogoImgError(imgEl) {
+        if (!imgEl) return;
+        const step = Number(imgEl.getAttribute('data-fb-step') || '0');
+        const gId = imgEl.getAttribute('data-gdrive-id') || '';
+        if (gId && step === 0) {
+            imgEl.setAttribute('data-fb-step', '1');
+            imgEl.src = `https://lh3.googleusercontent.com/d/${gId}=w512`;
+            return;
+        }
+        if (gId && step === 1) {
+            imgEl.setAttribute('data-fb-step', '2');
+            imgEl.src = `https://drive.google.com/uc?export=view&id=${gId}`;
+            return;
+        }
+        imgEl.outerHTML = DEFAULT_EM_BRAND_SVG;
+    }
+
     function getEmBrandLogoInnerHtml(imgClass = 'w-full h-full object-cover', iconClass = 'text-base') {
-        const url = normalizeEmLogoUrl(emAdminConfig?.customLogoUrl || '');
+        const raw = String(emAdminConfig?.customLogoUrl || '').trim();
+        const url = normalizeEmLogoUrl(raw);
+        const gId = extractGDriveFileId(raw);
         if (url) {
-            return `<img src="${escapeHtmlEm(url)}" alt="EngMaster Pro Logo" class="${imgClass}" referrerpolicy="no-referrer" onerror="this.outerHTML=DEFAULT_EM_BRAND_SVG">`;
+            return `<img src="${escapeHtmlEm(url)}" data-gdrive-id="${escapeHtmlEm(gId)}" data-fb-step="0" alt="EngMaster Pro Logo" class="${imgClass}" referrerpolicy="no-referrer" onerror="handleEmLogoImgError(this)">`;
         }
         return DEFAULT_EM_BRAND_SVG;
     }
@@ -17187,9 +17227,36 @@ service cloud.firestore {
         const prev = document.getElementById('em-cfg-logo-preview');
         if (!prev) return;
         const clean = normalizeEmLogoUrl(url);
+        const gId = extractGDriveFileId(url);
         prev.innerHTML = clean
-            ? `<img src="${escapeHtmlEm(clean)}" alt="Preview Logo" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.outerHTML=DEFAULT_EM_BRAND_SVG">`
+            ? `<img src="${escapeHtmlEm(clean)}" data-gdrive-id="${escapeHtmlEm(gId)}" data-fb-step="0" alt="Preview Logo" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="handleEmLogoImgError(this)">`
             : DEFAULT_EM_BRAND_SVG;
+    }
+
+    async function verifyEmLogoInCloud() {
+        if (!fbDb) { showToast('Firebase Firestore tidak terhubung.', 'rose'); return; }
+        setEmLogoCloudStatus('loading', 'Mengecek server Cloud...');
+        try {
+            const snap = await fbDb.collection('config').doc('engmaster_branding').get({ source: 'server' });
+            if (snap.exists && snap.data()?.customLogoUrl) {
+                const u = snap.data().customLogoUrl;
+                const kind = u.startsWith('data:image/') ? 'File Langsung (100% Semua Perangkat)' : 'URL / Google Drive';
+                emAdminConfig.customLogoUrl = u;
+                saveEmAdminConfigLocal(emAdminConfig);
+                syncGlobalEmBrandLogos();
+                renderEmAdminLogoPreview(u);
+                const inp = document.getElementById('em-cfg-logo-url');
+                if (inp) inp.value = u;
+                setEmLogoCloudStatus('ok', `Cloud Aktif (${kind})`);
+                showToast(`Logo ditemukan di Cloud Firestore (${kind}) dan sudah diterapkan!`, 'emerald');
+            } else {
+                setEmLogoCloudStatus('warn', 'Belum ada logo di Cloud');
+                showToast('Dokumen logo di Cloud masih kosong. Unggah file logo atau klik Simpan ke Cloud.', 'amber');
+            }
+        } catch (err) {
+            setEmLogoCloudStatus('warn', 'Akses Cloud Ditolak');
+            showToast('Gagal membaca Cloud: ' + (err?.code || err?.message || 'Cek koneksi & Firestore Rules'), 'rose');
+        }
     }
 
     function previewEmLogoInput() {
