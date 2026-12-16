@@ -1124,7 +1124,7 @@
     <aside id="desktop-sidebar" class="hidden lg:flex lg:flex-col w-[252px] bg-white/95 backdrop-blur-xl border-r border-slate-200/80 z-30">
         <div class="px-4 py-3.5 border-b border-slate-100/90 flex items-center justify-between gap-2 shrink-0">
             <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-brand-500/25 shrink-0">
+                <div class="em-brand-logo-slot w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-brand-500/25 shrink-0 overflow-hidden">
                     <i class="fa-solid fa-graduation-cap text-base"></i>
                 </div>
                 <div class="min-w-0">
@@ -1164,7 +1164,7 @@
     <!-- MOBILE & TABLET TOP HEADER (SOLID bg-white DI MODE TERANG, #0f172a DI MODE GELAP) -->
     <header id="mobile-top-header" class="lg:hidden sticky top-0 z-30 bg-white border-b border-slate-200/80 px-4 pb-2.5 safe-top-header flex items-center justify-between gap-2 shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
         <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center shadow-sm shrink-0">
+            <div class="em-brand-logo-slot w-9 h-9 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
                 <i class="fa-solid fa-graduation-cap text-sm"></i>
             </div>
             <div class="min-w-0">
@@ -1253,7 +1253,7 @@
         <div id="mobile-drawer-panel" class="w-72 max-w-[84vw] h-full bg-white border-r border-slate-200 shadow-2xl flex flex-col">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between gap-2 safe-top-header">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                    <div class="em-brand-logo-slot w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
                         <i class="fa-solid fa-graduation-cap text-base"></i>
                     </div>
                     <div class="min-w-0">
@@ -1320,7 +1320,7 @@
         <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden fade-in my-auto">
             <div class="px-6 py-5 bg-gradient-to-r from-brand-700 via-indigo-700 to-brand-800 text-white flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center">
+                    <div class="em-brand-logo-slot w-10 h-10 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center overflow-hidden">
                         <i class="fa-solid fa-graduation-cap text-lg"></i>
                     </div>
                     <div>
@@ -1400,7 +1400,7 @@
                     <span>Kembali</span>
                 </button>
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-sm">
+                    <div class="em-brand-logo-slot w-8 h-8 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-sm overflow-hidden">
                         <i class="fa-solid fa-graduation-cap text-sm"></i>
                     </div>
                     <div class="text-left">
@@ -1543,7 +1543,7 @@
                     <span>Kembali</span>
                 </button>
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-sm">
+                    <div class="em-brand-logo-slot w-8 h-8 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-sm overflow-hidden">
                         <i class="fa-solid fa-graduation-cap text-sm"></i>
                     </div>
                     <div class="text-left">
@@ -1632,7 +1632,7 @@
             <!-- Admin Header -->
             <div class="px-5 py-4 bg-gradient-to-r from-slate-900 via-brand-900 to-indigo-900 text-white flex items-center justify-between gap-3 shrink-0">
                 <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+                    <div class="em-brand-logo-slot w-10 h-10 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0 overflow-hidden">
                         <i class="fa-solid fa-shield-halved text-emerald-400 text-lg"></i>
                     </div>
                     <div class="min-w-0">
@@ -1685,6 +1685,27 @@
                 <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
                     <!-- TAB 1: KONTAK & SOSMED -->
                     <div id="em-adm-panel-kontak" class="em-adm-panel space-y-5">
+                        <!-- Logo Global Aplikasi EngMaster Pro -->
+                        <div class="p-4 rounded-2xl border border-brand-200/80 dark:border-brand-800/60 bg-brand-50/40 dark:bg-brand-950/20 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-display font-bold text-sm flex items-center gap-2"><i class="fa-solid fa-image text-brand-600"></i> Logo Aplikasi Global (Header, Halaman Depan, Sidebar, Footer &amp; Favicon)</h4>
+                                <button type="button" onclick="resetEmCustomLogo()" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-bold hover:bg-slate-100">Reset Bawaan</button>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                                <div id="em-cfg-logo-preview" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white border border-white/20 shadow-lg flex items-center justify-center overflow-hidden shrink-0"></div>
+                                <div class="flex-1 w-full space-y-2.5">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <label class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5 shadow-sm">
+                                            <i class="fa-solid fa-upload"></i>
+                                            <span>Upload Gambar Logo</span>
+                                            <input id="em-cfg-logo-file" type="file" accept="image/*" onchange="handleEmLogoFileUpload(event)" class="hidden">
+                                        </label>
+                                        <span class="text-[11px] text-slate-500">Otomatis dikompresi 256&times;256px agar ringan &amp; tersinkron Cloud.</span>
+                                    </div>
+                                    <input id="em-cfg-logo-url" type="text" oninput="previewEmLogoInput()" placeholder="Atau tempel URL / Data URI logo (https://...)" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs">
+                                </div>
+                            </div>
+                        </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
                                 <h4 class="font-display font-bold text-sm flex items-center gap-2"><i class="fa-brands fa-whatsapp text-emerald-500"></i> Kontak Bantuan &amp; WA Admin</h4>
@@ -14600,6 +14621,7 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
     const EM_PENDING_ORDER_KEY = 'engmaster_pending_order_v1';
 
     const DEFAULT_EM_ADMIN_CONFIG = {
+        customLogoUrl: '',
         whatsapp: '6281234567890',
         supportEmail: 'support@engmaster.id',
         social: { tiktok: '', instagram: '', facebook: '', threads: '' },
@@ -14706,6 +14728,7 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                 saveEmAdminConfigLocal(doc.data());
                 if (!getCurrentUser()) renderAuthGate();
                 refreshEmPricingDisplays();
+                syncGlobalEmBrandLogos();
             }
             // Real-time listener agar update Admin langsung tampil di landing & checkout
             fbDb.collection('config').doc('engmaster_admin').onSnapshot((snap) => {
@@ -14713,6 +14736,7 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                     saveEmAdminConfigLocal(snap.data());
                     if (!getCurrentUser()) renderAuthGate();
                     refreshEmPricingDisplays();
+                    syncGlobalEmBrandLogos();
                     checkAndShowEmUpdateNotice();
                 }
             }, () => {});
@@ -14864,7 +14888,7 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                                 <svg class="em-logo-hold-svg" viewBox="0 0 44 44">
                                     <circle class="em-logo-hold-circle" cx="22" cy="22" r="20"></circle>
                                 </svg>
-                                <i class="fa-solid fa-graduation-cap text-[15px] text-white"></i>
+                                <span class="em-brand-logo-slot w-full h-full rounded-full flex items-center justify-center overflow-hidden">${getEmBrandLogoInnerHtml('w-full h-full object-cover', 'text-[15px]')}</span>
                             </div>
                             <div class="leading-tight">
                                 <div class="font-display font-extrabold text-[15px] sm:text-base tracking-tight">EngMaster <span class="text-emerald-300">Pro</span></div>
@@ -15197,8 +15221,11 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                 <!-- EDITORIAL FOOTER -->
                 <footer class="mt-12 pt-8 border-t border-white/15 text-indigo-100/85">
                     <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                        <div class="space-y-1.5">
-                            <div class="font-display font-extrabold text-base text-white">EngMaster <span class="text-emerald-300">Pro</span></div>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2.5">
+                                <div class="em-brand-logo-slot w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 border border-white/20 flex items-center justify-center shadow-md overflow-hidden shrink-0">${getEmBrandLogoInnerHtml('w-full h-full object-cover', 'text-sm')}</div>
+                                <div class="font-display font-extrabold text-base text-white">EngMaster <span class="text-emerald-300">Pro</span></div>
+                            </div>
                             <p class="text-xs text-indigo-200/80 max-w-sm">Solusi persiapan IELTS, TOEFL, dan Grammar 52M berbasis simulasi Real-Test untuk pelajar &amp; profesional Indonesia.</p>
                             <div class="flex flex-wrap items-center gap-3 pt-1 text-xs">
                                 <a href="mailto:${escapeHtmlEm(cfg.supportEmail || 'support@engmaster.id')}" class="hover:text-white transition"><i class="fa-regular fa-envelope mr-1"></i> ${escapeHtmlEm(cfg.supportEmail || 'support@engmaster.id')}</a>
@@ -15959,6 +15986,8 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ''; };
         const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
 
+        setVal('em-cfg-logo-url', c.customLogoUrl || '');
+        renderEmAdminLogoPreview(c.customLogoUrl || '');
         setVal('em-cfg-wa', c.whatsapp);
         setVal('em-cfg-email', c.supportEmail);
         setVal('em-cfg-tiktok', c.social?.tiktok);
@@ -16060,6 +16089,7 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         const payMode = document.querySelector('input[name="em-pay-mode"]:checked')?.value || 'both';
 
         const nextCfg = {
+            customLogoUrl: getVal('em-cfg-logo-url'),
             whatsapp: getVal('em-cfg-wa') || '6281234567890',
             supportEmail: getVal('em-cfg-email') || 'support@engmaster.id',
             social: {
@@ -16110,6 +16140,7 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         }
         if (!getCurrentUser()) renderAuthGate();
         refreshEmPricingDisplays();
+        syncGlobalEmBrandLogos();
         showToast(cloudOk ? 'Pengaturan Admin tersimpan & tersinkron ke Cloud Firestore!' : 'Pengaturan Admin tersimpan di perangkat ini.', cloudOk ? 'emerald' : 'amber');
     }
 
@@ -16998,6 +17029,104 @@ service cloud.firestore {
     // =========================================================================
     // 14E. NOTIFIKASI PEMBARUAN (1X PER UPDATE) & PANDUAN INSTALL HOME SCREEN
     // =========================================================================
+
+    // =========================================================================
+    // 14F. MANAJEMEN LOGO GLOBAL ENGMASTER PRO (UPLOAD, PREVIEW, SYNC & FAVICON)
+    // =========================================================================
+    const DEFAULT_EM_BRAND_SVG = `<svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+            <linearGradient id="emBrandG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4f46e5"/>
+                <stop offset="100%" stop-color="#1e1b4b"/>
+            </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="16" fill="url(#emBrandG)"/>
+        <path d="M16 22C23 19 29 20 32 23C35 20 41 19 48 22V44C41 41 35 42 32 45C29 42 23 41 16 44V22Z" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M32 23V45" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M21 29H27M21 35H26" stroke="#a5b4fc" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M37 29H43M38 35H43" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M32 10L41 14.5L32 19L23 14.5L32 10Z" fill="#34d399"/>
+    </svg>`;
+
+    function getEmBrandLogoInnerHtml(imgClass = 'w-full h-full object-cover', iconClass = 'text-base') {
+        const url = String(emAdminConfig?.customLogoUrl || '').trim();
+        if (url) {
+            return `<img src="${escapeHtmlEm(url)}" alt="EngMaster Pro Logo" class="${imgClass}" onerror="this.outerHTML=DEFAULT_EM_BRAND_SVG">`;
+        }
+        return DEFAULT_EM_BRAND_SVG;
+    }
+
+    function syncGlobalEmBrandLogos() {
+        const url = String(emAdminConfig?.customLogoUrl || '').trim();
+        document.querySelectorAll('.em-brand-logo-slot').forEach(slot => {
+            slot.innerHTML = getEmBrandLogoInnerHtml('w-full h-full object-cover');
+        });
+        // Update browser Favicon secara real-time
+        const fav = document.querySelector('link[rel="icon"]');
+        if (fav) {
+            if (url) {
+                fav.href = url;
+            } else {
+                fav.href = "data:image/svg+xml," + encodeURIComponent(DEFAULT_EM_BRAND_SVG);
+            }
+        }
+    }
+
+    function renderEmAdminLogoPreview(url) {
+        const prev = document.getElementById('em-cfg-logo-preview');
+        if (!prev) return;
+        const clean = String(url || '').trim();
+        prev.innerHTML = clean
+            ? `<img src="${escapeHtmlEm(clean)}" alt="Preview Logo" class="w-full h-full object-cover" onerror="this.outerHTML=DEFAULT_EM_BRAND_SVG">`
+            : DEFAULT_EM_BRAND_SVG;
+    }
+
+    function previewEmLogoInput() {
+        const val = document.getElementById('em-cfg-logo-url')?.value || '';
+        renderEmAdminLogoPreview(val);
+    }
+
+    function resetEmCustomLogo() {
+        const inp = document.getElementById('em-cfg-logo-url');
+        if (inp) inp.value = '';
+        renderEmAdminLogoPreview('');
+        showToast('Logo dikembalikan ke bawaan. Klik Simpan Pengaturan untuk menerapkan.', 'brand');
+    }
+
+    function handleEmLogoFileUpload(event) {
+        const file = event?.target?.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+                const size = 256;
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, size, size);
+                // Center-crop square
+                const minSide = Math.min(img.width, img.height);
+                const sx = (img.width - minSide) / 2;
+                const sy = (img.height - minSide) / 2;
+                ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+                let dataUrl = '';
+                try { dataUrl = canvas.toDataURL('image/webp', 0.88); } catch {}
+                if (!dataUrl || !dataUrl.startsWith('data:image/webp')) {
+                    dataUrl = canvas.toDataURL('image/png');
+                }
+                const inp = document.getElementById('em-cfg-logo-url');
+                if (inp) inp.value = dataUrl;
+                renderEmAdminLogoPreview(dataUrl);
+                showToast('Logo siap digunakan! Klik Simpan Pengaturan untuk menerapkan ke seluruh aplikasi.', 'emerald');
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        event.target.value = '';
+    }
+
     const EM_APP_VERSION = 'v4.2';
     const EM_SEEN_VERSION_KEY = 'engmaster_seen_app_version_v1';
     let emDeferredInstallPrompt = null;
@@ -17110,6 +17239,7 @@ service cloud.firestore {
         initAntiZoomProtection();
         initMainPageMouseSlide();
         updateAppAccessVisibility();
+        syncGlobalEmBrandLogos();
         setTimeout(checkAndShowEmUpdateNotice, 450);
     });
     </script>
