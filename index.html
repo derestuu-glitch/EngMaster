@@ -12,7 +12,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" id="meta-apple-status-bar" content="black-translucent">
     <meta name="msapplication-navbutton-color" id="meta-ms-navbutton" content="#4f46e5">
     <!-- Favicon & Open Graph WhatsApp Share -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='28'%3EE%3C/text%3E%3C/svg%3E">
+    <link rel="icon" id="em-favicon-link" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%231e1b4b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 22C23 19 29 20 32 23C35 20 41 19 48 22V44C41 41 35 42 32 45C29 42 23 41 16 44V22Z' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M32 23V45' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M21 29H27M21 35H26' stroke='%23a5b4fc' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M37 29H43M38 35H43' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M32 10L41 14.5L32 19L23 14.5L32 10Z' fill='%2334d399'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" id="em-apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%231e1b4b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 22C23 19 29 20 32 23C35 20 41 19 48 22V44C41 41 35 42 32 45C29 42 23 41 16 44V22Z' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M32 23V45' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M21 29H27M21 35H26' stroke='%23a5b4fc' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M37 29H43M38 35H43' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M32 10L41 14.5L32 19L23 14.5L32 10Z' fill='%2334d399'/%3E%3C/svg%3E">
+    <link rel="manifest" id="em-web-manifest" href="">
     <meta property="og:title" content="EngMaster Pro — Smart English Mastery">
     <meta property="og:description" content="Mahir Inggris, Tanpa Ribet. 19 Modul TBI & 52M, 1.000+ Kosakata Pintar, Flashcard 3D & Tryout.">
     <meta property="og:type" content="website">
@@ -17113,20 +17115,45 @@ service cloud.firestore {
         return DEFAULT_EM_BRAND_SVG;
     }
 
+    let emManifestBlobUrl = null;
+    function updateEmPwaIconsAndManifest(iconHref) {
+        const finalIcon = iconHref || ("data:image/svg+xml," + encodeURIComponent(DEFAULT_EM_BRAND_SVG));
+        const fav = document.getElementById('em-favicon-link') || document.querySelector('link[rel="icon"]');
+        if (fav) {
+            fav.type = finalIcon.startsWith('data:image/svg') ? 'image/svg+xml' : 'image/png';
+            fav.href = finalIcon;
+        }
+        const appleIcon = document.getElementById('em-apple-touch-icon');
+        if (appleIcon) appleIcon.href = finalIcon;
+
+        // Bangun Web App Manifest dinamis agar ikon Home Screen Android/PC memakai logo aktif
+        try {
+            const manifestObj = {
+                name: 'EngMaster Pro — Smart English Mastery',
+                short_name: 'EngMaster Pro',
+                start_url: window.location.href,
+                display: 'standalone',
+                background_color: '#0b1120',
+                theme_color: '#4f46e5',
+                icons: [
+                    { src: finalIcon, sizes: '192x192', type: finalIcon.startsWith('data:image/svg') ? 'image/svg+xml' : 'image/png', purpose: 'any maskable' },
+                    { src: finalIcon, sizes: '512x512', type: finalIcon.startsWith('data:image/svg') ? 'image/svg+xml' : 'image/png', purpose: 'any maskable' }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            if (emManifestBlobUrl) { try { URL.revokeObjectURL(emManifestBlobUrl); } catch {} }
+            emManifestBlobUrl = URL.createObjectURL(blob);
+            const manEl = document.getElementById('em-web-manifest');
+            if (manEl) manEl.href = emManifestBlobUrl;
+        } catch {}
+    }
+
     function syncGlobalEmBrandLogos() {
         const url = normalizeEmLogoUrl(emAdminConfig?.customLogoUrl || '');
         document.querySelectorAll('.em-brand-logo-slot').forEach(slot => {
             slot.innerHTML = getEmBrandLogoInnerHtml('w-full h-full object-cover');
         });
-        // Update browser Favicon secara real-time
-        const fav = document.querySelector('link[rel="icon"]');
-        if (fav) {
-            if (url) {
-                fav.href = url;
-            } else {
-                fav.href = "data:image/svg+xml," + encodeURIComponent(DEFAULT_EM_BRAND_SVG);
-            }
-        }
+        updateEmPwaIconsAndManifest(url);
     }
 
     function renderEmAdminLogoPreview(url) {
