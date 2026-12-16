@@ -132,12 +132,17 @@
             touch-action: pan-x pan-y;
             overscroll-behavior-y: none;
         }
-        html, body {
+        html {
             height: auto;
             min-height: 100dvh;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
+            overflow-x: clip;
             scroll-behavior: smooth;
+        }
+        body {
+            height: auto;
+            min-height: 100dvh;
+            overflow-x: clip;
+            -webkit-overflow-scrolling: touch;
         }
         h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -150,6 +155,81 @@
             max-width: 100%;
             overflow-x: hidden;
             overflow-x: clip;
+        }
+        /* PC Desktop (>= 1024px): Sidebar kiri diam, sisi kanan (#app-main-area) scroll independen & sangat mulus */
+        @media (min-width: 1024px) {
+            #app-shell:not(.hidden) {
+                height: 100vh !important;
+                height: 100dvh !important;
+                max-height: 100dvh !important;
+                overflow: hidden !important;
+                display: flex !important;
+                flex-direction: row !important;
+            }
+            #desktop-sidebar {
+                position: relative !important;
+                inset: auto !important;
+                width: 264px !important;
+                min-width: 264px !important;
+                height: 100% !important;
+                flex-shrink: 0 !important;
+                overflow: hidden !important;
+            }
+            #app-main-area {
+                flex: 1 1 auto !important;
+                min-width: 0 !important;
+                margin-left: 0 !important;
+                height: 100% !important;
+                min-height: 0 !important;
+                max-height: 100% !important;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+                scroll-behavior: smooth;
+                overscroll-behavior-y: contain;
+                scrollbar-gutter: stable;
+            }
+            #app-main-area::-webkit-scrollbar {
+                width: 8px;
+            }
+            #app-main-area::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            #app-main-area::-webkit-scrollbar-thumb {
+                background: rgba(148, 163, 184, 0.45);
+                border-radius: 9999px;
+                border: 2px solid transparent;
+                background-clip: content-box;
+            }
+            #app-main-area::-webkit-scrollbar-thumb:hover {
+                background: rgba(99, 102, 241, 0.65);
+                border: 2px solid transparent;
+                background-clip: content-box;
+            }
+        }
+        /* Modern PC Nav & Top Command Bar Styling */
+        .pc-nav-pill {
+            position: relative;
+            transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .pc-nav-pill.active {
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            color: #ffffff !important;
+            box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.55);
+        }
+        html.dark .pc-nav-pill:not(.active) {
+            color: #94a3b8;
+        }
+        html.dark .pc-nav-pill:not(.active):hover {
+            background-color: rgba(148, 163, 184, 0.1);
+            color: #f8fafc;
+        }
+        html.dark #desktop-sidebar {
+            background-color: #0f172a !important;
+            border-color: rgba(148, 163, 184, 0.14) !important;
+        }
+        html.dark #desktop-top-header {
+            background-color: rgba(15, 23, 42, 0.82) !important;
+            border-color: rgba(148, 163, 184, 0.14) !important;
         }
         #app-main-area {
             max-width: 100%;
@@ -847,31 +927,36 @@
     <!-- SHELL UTAMA APLIKASI (MUNCUL SETELAH LOGIN) -->
     <div id="app-shell" class="hidden min-h-screen w-full flex-col lg:flex-row bg-slate-50">
 
-    <!-- DESKTOP SIDEBAR (PC & Tablet Landscape 1024px+) -->
-    <aside class="hidden lg:flex lg:flex-col w-64 bg-white border-r border-slate-200 fixed inset-y-0 left-0 z-30 shadow-sm">
-        <div class="p-5 border-b border-slate-100 flex items-center gap-3">
-            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-brand-200 shrink-0">
-                <i class="fa-solid fa-graduation-cap text-lg"></i>
-            </div>
-            <div class="min-w-0">
-                <h1 class="font-display font-extrabold text-base text-slate-900 leading-tight truncate">EngMaster</h1>
-                <p class="text-[10px] font-bold text-brand-600 tracking-wider truncate">SMART ENGLISH MASTERY</p>
+    <!-- DESKTOP SIDEBAR MODERN (PC & Tablet Landscape 1024px+) -->
+    <aside id="desktop-sidebar" class="hidden lg:flex lg:flex-col w-[264px] bg-white/95 backdrop-blur-xl border-r border-slate-200/80 z-30 shadow-[4px_0_24px_-12px_rgba(15,23,42,0.08)]">
+        <div class="px-5 py-4 border-b border-slate-100/90 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-600 via-indigo-600 to-brand-700 text-white flex items-center justify-center shadow-lg shadow-brand-500/30 shrink-0">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="font-display font-extrabold text-[15px] text-slate-900 leading-tight truncate">EngMaster</h1>
+                        <span class="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 text-[9px] font-extrabold tracking-wider">PRO</span>
+                    </div>
+                    <p class="text-[10px] font-semibold text-slate-400 tracking-wide truncate mt-0.5">IELTS &amp; TOEFL Workspace</p>
+                </div>
             </div>
         </div>
-        <nav class="flex-1 p-3.5 space-y-1 overflow-y-auto" id="desktop-nav"></nav>
+        <nav class="flex-1 px-3 py-3 space-y-1 overflow-y-auto" id="desktop-nav"></nav>
 
-        <!-- TIMER HARIAN 15 MENIT (SISTEM 52M) -->
+        <!-- TIMER FOKUS HARIAN 15 MENIT (SLIM MODERN) -->
         <div class="px-3.5 pb-2">
-            <div class="p-3 rounded-2xl bg-gradient-to-br from-slate-900 to-brand-900 text-white shadow-sm">
-                <div class="flex items-center justify-between mb-1.5">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-200"><i class="fa-solid fa-stopwatch mr-1"></i> Target 52M</span>
-                    <span id="sidebar-timer-display" class="font-mono text-sm font-extrabold text-emerald-300">15:00</span>
+            <div class="p-3 rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-brand-900 text-white shadow-md border border-white/10">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-200 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Fokus 52M</span>
+                    <span id="sidebar-timer-display" class="font-mono text-sm font-extrabold text-emerald-300 tracking-tight">15:00</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                    <button id="sidebar-timer-btn" onclick="toggleDailyTimer()" class="flex-1 py-1.5 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-play"></i> Mulai
+                    <button id="sidebar-timer-btn" onclick="toggleDailyTimer()" class="flex-1 py-1.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition flex items-center justify-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-play text-[10px]"></i> Mulai
                     </button>
-                    <button onclick="resetDailyTimer()" class="py-1.5 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs transition" title="Reset Timer 15 Menit">
+                    <button onclick="resetDailyTimer()" class="py-1.5 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs transition" title="Reset Timer 15 Menit">
                         <i class="fa-solid fa-rotate-right"></i>
                     </button>
                 </div>
@@ -879,7 +964,7 @@
         </div>
 
         <!-- ACCOUNT / AUTH WIDGET -->
-        <div id="sidebar-auth-box" class="p-3.5 pt-1.5"></div>
+        <div id="sidebar-auth-box" class="px-3.5 pb-3.5 pt-1"></div>
     </aside>
 
     <!-- MOBILE & TABLET TOP HEADER (SOLID bg-white DI MODE TERANG, #0f172a DI MODE GELAP) -->
@@ -904,16 +989,19 @@
         </div>
     </header>
 
-    <!-- MAIN CONTENT AREA -->
-    <main id="app-main-area" class="flex-1 lg:ml-64 pb-24 lg:pb-10 min-h-screen min-w-0">
-        <!-- DESKTOP TOP BAR (TOMBOL TEMA & LOGO AKUN DI POJOK KANAN ATAS) -->
-        <div id="desktop-top-header" class="hidden lg:flex sticky top-0 z-20 bg-white border-b border-slate-200 px-6 lg:px-8 py-3 items-center justify-between">
-            <div class="flex items-center gap-2 text-xs font-semibold text-slate-500">
-                <span id="desktop-page-label" class="font-display font-bold text-sm text-slate-900">Dashboard</span>
-                <span class="text-slate-300">•</span>
-                <span class="text-[11px] text-slate-400"><i class="fa-solid fa-hand-pointer mr-1"></i>Geser mouse kiri/kanan untuk pindah menu</span>
+    <!-- MAIN CONTENT AREA (SISI KANAN SCROLL INDEPENDEN DI PC) -->
+    <main id="app-main-area" class="flex-1 pb-24 lg:pb-12 min-w-0">
+        <!-- DESKTOP TOP COMMAND BAR (FROSTED GLASS + QUICK WORKSPACE TABS) -->
+        <div id="desktop-top-header" class="hidden lg:flex sticky top-0 z-20 bg-white/85 backdrop-blur-xl border-b border-slate-200/80 px-6 lg:px-8 py-2.5 items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+                    <span id="desktop-page-label" class="font-display font-extrabold text-sm text-slate-900 tracking-tight">Dashboard</span>
+                </div>
+                <span class="text-slate-200">|</span>
+                <div id="desktop-quick-tabs" class="inline-flex items-center gap-1 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/70"></div>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 shrink-0">
                 <div id="desktop-accent-switcher" class="inline-flex items-center p-0.5 rounded-xl bg-slate-100 border border-slate-200 text-[11px] font-bold" title="Pilih Aksen Native Speaker">
                     <button type="button" onclick="setVoiceAccent('en-US')" data-accent-pill="en-US" class="px-2.5 py-1.5 rounded-lg transition">🇺🇸 US</button>
                     <button type="button" onclick="setVoiceAccent('en-GB')" data-accent-pill="en-GB" class="px-2.5 py-1.5 rounded-lg transition">🇬🇧 UK</button>
@@ -924,7 +1012,7 @@
                 <button onclick="openAuthModal('profile')" id="desktop-auth-btn" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-800 flex items-center gap-2 transition"></button>
             </div>
         </div>
-        <div id="app-content" class="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 fade-in"></div>
+        <div id="app-content" class="max-w-[1160px] mx-auto p-4 sm:p-6 lg:px-8 lg:py-7 fade-in"></div>
     </main>
 
     <!-- INDIKATOR DRAG-TO-SLIDE MOUSE -->
@@ -10037,20 +10125,43 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         const activeNav = NAV_ITEMS.find(n => n.id === currentView);
         if (pageLbl && activeNav) pageLbl.textContent = activeNav.label;
         if (dNav) {
-            const primaryItems = NAV_ITEMS.slice(0, 7);
-            const toolItems = NAV_ITEMS.slice(7);
-            const renderBtn = item => `
-                <button onclick="navigateTo('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-[13px] font-semibold transition ${currentView === item.id ? 'bg-brand-600 text-white shadow-sm shadow-brand-200' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}">
-                    <i class="fa-solid ${item.icon} w-4 text-center"></i>
-                    <span class="truncate">${item.label}</span>
-                </button>
-            `;
+            const byId = id => NAV_ITEMS.find(n => n.id === id);
+            const coreGroup = ['dashboard', 'ielts', 'toefl', 'modules'].map(byId).filter(Boolean);
+            const practiceGroup = ['quiz', 'aitutor', 'vocabulary'].map(byId).filter(Boolean);
+            const utilGroup = ['lab', 'translate', 'progress'].map(byId).filter(Boolean);
+            const renderBtn = item => {
+                const isAct = currentView === item.id;
+                const badge = item.id === 'aitutor'
+                    ? `<span class="ml-auto px-1.5 py-0.5 rounded-md text-[9px] font-extrabold ${isAct ? 'bg-white/20 text-white' : 'bg-emerald-500/15 text-emerald-600'}">AI</span>`
+                    : (item.id === 'quiz' ? `<span class="ml-auto px-1.5 py-0.5 rounded-md text-[9px] font-bold ${isAct ? 'bg-white/20 text-white' : 'bg-brand-50 text-brand-600'}">500+</span>` : '');
+                return `
+                    <button type="button" onclick="navigateTo('${item.id}')" class="pc-nav-pill ${isAct ? 'active' : 'text-slate-600 hover:bg-slate-100/90 hover:text-slate-900'} w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold">
+                        <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isAct ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}">
+                            <i class="fa-solid ${item.icon} text-xs"></i>
+                        </span>
+                        <span class="truncate">${item.label}</span>
+                        ${badge}
+                    </button>
+                `;
+            };
             dNav.innerHTML = `
-                <div class="px-3 pt-1 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Menu Utama</div>
-                <div class="space-y-0.5 mb-3">${primaryItems.map(renderBtn).join('')}</div>
-                <div class="px-3 pt-2 pb-1 border-t border-slate-100 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Alat Belajar</div>
-                <div class="space-y-0.5">${toolItems.map(renderBtn).join('')}</div>
+                <div class="px-2.5 pt-1 pb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Workspace Utama</div>
+                <div class="space-y-1 mb-4">${coreGroup.map(renderBtn).join('')}</div>
+                <div class="px-2.5 pt-2.5 pb-1.5 border-t border-slate-100 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Simulasi &amp; AI</div>
+                <div class="space-y-1 mb-4">${practiceGroup.map(renderBtn).join('')}</div>
+                <div class="px-2.5 pt-2.5 pb-1.5 border-t border-slate-100 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Alat &amp; Analitik</div>
+                <div class="space-y-1">${utilGroup.map(renderBtn).join('')}</div>
             `;
+        }
+        const qTabs = document.getElementById('desktop-quick-tabs');
+        if (qTabs) {
+            const quickIds = ['dashboard', 'ielts', 'toefl', 'quiz', 'aitutor'];
+            qTabs.innerHTML = quickIds.map(id => {
+                const it = NAV_ITEMS.find(n => n.id === id);
+                if (!it) return '';
+                const act = currentView === it.id;
+                return `<button type="button" onclick="navigateTo('${it.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5 ${act ? 'bg-white text-brand-700 shadow-sm tab-active-pill' : 'text-slate-500 hover:text-slate-900'}"><i class="fa-solid ${it.icon} text-[10px]"></i><span>${it.short}</span></button>`;
+            }).join('');
         }
         const drawerNav = document.getElementById('drawer-nav');
         if (drawerNav) {
@@ -16455,7 +16566,7 @@ service cloud.firestore {
         }
 
         function getScrollContainer() {
-            return window;
+            return (window.innerWidth >= 1024 && mainArea && mainArea.scrollHeight > mainArea.clientHeight + 2) ? mainArea : window;
         }
         function getScrollPos() {
             const sc = getScrollContainer();
