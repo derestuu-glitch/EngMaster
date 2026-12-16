@@ -485,14 +485,40 @@
             min-height: 100dvh;
         }
         #auth-gate-screen {
-            position: relative !important;
+            position: fixed !important;
+            inset: 0 !important;
             width: 100% !important;
             max-width: 100vw !important;
-            min-height: 100vh !important;
-            min-height: 100dvh !important;
+            height: 100vh !important;
+            height: 100dvh !important;
+            max-height: 100dvh !important;
             display: block !important;
-            overflow-x: clip !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            -webkit-overflow-scrolling: touch !important;
+            touch-action: pan-y !important;
+            scroll-behavior: smooth;
+            overscroll-behavior-y: contain;
+            scrollbar-gutter: stable;
             box-sizing: border-box !important;
+            z-index: 20;
+        }
+        #auth-gate-screen::-webkit-scrollbar {
+            width: 8px;
+        }
+        #auth-gate-screen::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        #auth-gate-screen::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.28);
+            border-radius: 9999px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+        #auth-gate-screen::-webkit-scrollbar-thumb:hover {
+            background: rgba(52, 211, 153, 0.65);
+            border: 2px solid transparent;
+            background-clip: content-box;
         }
         #auth-gate-screen.hidden {
             display: none !important;
@@ -14364,10 +14390,11 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
     }
 
     function scrollAuthGateTo(targetId) {
+        const gate = document.getElementById('auth-gate-screen');
         const el = document.getElementById(targetId);
-        if (el) {
-            const y = el.getBoundingClientRect().top + window.scrollY - 84;
-            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        if (gate && el) {
+            const y = el.getBoundingClientRect().top - gate.getBoundingClientRect().top + gate.scrollTop - 84;
+            gate.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
         }
     }
 
@@ -14625,31 +14652,31 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             </div>
 
             <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16">
-                <!-- STICKY FLOATING PILL NAVBAR -->
-                <header class="sticky top-3 z-30 mb-8 sm:mb-12">
-                    <div class="flex items-center justify-between gap-2 sm:gap-4 px-3.5 sm:px-5 py-2.5 rounded-full bg-slate-900/75 dark:bg-slate-900/85 backdrop-blur-xl border border-white/15 text-white shadow-xl shadow-slate-950/25">
+                <!-- STICKY FLOATING PILL NAVBAR (DIPERBESAR & PROPORSIONAL) -->
+                <header class="sticky top-4 z-30 mb-10 sm:mb-14">
+                    <div class="flex items-center justify-between gap-3 sm:gap-5 px-5 sm:px-7 py-3.5 sm:py-4 rounded-full bg-slate-900/80 dark:bg-slate-900/90 backdrop-blur-xl border border-white/20 text-white shadow-2xl shadow-slate-950/35">
                         <!-- Logo dengan Hidden 3-Second Long Press untuk Dashboard Admin -->
-                        <div class="em-logo-hold-wrap flex items-center gap-2.5 shrink-0 pr-1"
+                        <div class="em-logo-hold-wrap flex items-center gap-3 shrink-0 pr-1"
                              title="EngMaster Pro"
                              onpointerdown="startEmLogoHold(event)"
                              onpointerup="cancelEmLogoHold()"
                              onpointerleave="cancelEmLogoHold()"
                              onpointercancel="cancelEmLogoHold()"
                              oncontextmenu="event.preventDefault()">
-                            <div class="relative w-9 h-9 rounded-full bg-gradient-to-br from-brand-500 to-indigo-600 border border-white/25 flex items-center justify-center shadow-md">
+                            <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-brand-500 to-indigo-600 border border-white/25 flex items-center justify-center shadow-lg shadow-brand-500/30">
                                 <svg class="em-logo-hold-svg" viewBox="0 0 44 44">
                                     <circle class="em-logo-hold-circle" cx="22" cy="22" r="20"></circle>
                                 </svg>
-                                <i class="fa-solid fa-graduation-cap text-sm text-white"></i>
+                                <i class="fa-solid fa-graduation-cap text-base sm:text-lg text-white"></i>
                             </div>
                             <div class="leading-tight">
-                                <div class="font-display font-extrabold text-sm tracking-tight">EngMaster <span class="text-emerald-300">Pro</span></div>
-                                <div class="text-[9px] font-bold uppercase tracking-widest text-indigo-200 hidden sm:block">Smart English Mastery</div>
+                                <div class="font-display font-extrabold text-base sm:text-lg tracking-tight">EngMaster <span class="text-emerald-300">Pro</span></div>
+                                <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-indigo-200 hidden sm:block">Smart English Mastery</div>
                             </div>
                         </div>
 
                         <!-- Nav Links (Desktop) -->
-                        <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-indigo-100/90">
+                        <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-semibold text-indigo-100/95">
                             <button type="button" onclick="scrollAuthGateTo('em-sec-tracks')" class="hover:text-white transition">Jalur Ujian</button>
                             <button type="button" onclick="scrollAuthGateTo('em-sec-features')" class="hover:text-white transition">Fitur</button>
                             <button type="button" onclick="scrollAuthGateTo('em-sec-pricing')" class="hover:text-white transition">Harga</button>
@@ -14657,14 +14684,14 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                         </nav>
 
                         <!-- Actions -->
-                        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                            <button type="button" onclick="toggleAppTheme()" title="${isDark ? 'Mode Terang' : 'Mode Gelap'}" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs transition">
+                        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                            <button type="button" onclick="toggleAppTheme()" title="${isDark ? 'Mode Terang' : 'Mode Gelap'}" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm transition">
                                 <i class="fa-solid ${isDark ? 'fa-sun text-amber-300' : 'fa-moon text-indigo-200'}"></i>
                             </button>
-                            <button type="button" onclick="openEmLoginModal()" class="px-3.5 sm:px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold transition">
+                            <button type="button" onclick="openEmLoginModal()" class="px-4 sm:px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-bold transition">
                                 Masuk
                             </button>
-                            <button type="button" onclick="openEmRegisterPage()" class="px-4 sm:px-5 py-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 text-xs font-extrabold shadow-lg shadow-emerald-500/25 transition">
+                            <button type="button" onclick="openEmRegisterPage()" class="px-5 sm:px-6 py-2.5 rounded-full bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-500/30 transition">
                                 Daftar
                             </button>
                         </div>
