@@ -667,6 +667,26 @@
         }
 
         .perspective-1000 { perspective: 1000px; }
+        @keyframes emViewFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .em-view-fade {
+            animation: emViewFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes emConfettiFall {
+            0% { transform: translate3d(0, -10px, 0) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translate3d(var(--tx, 0px), 110px, 0) rotate(var(--rot, 360deg)) scale(0.7); opacity: 0; }
+        }
+        .em-confetti-dot {
+            position: fixed;
+            z-index: 200;
+            pointer-events: none;
+            width: 8px;
+            height: 8px;
+            border-radius: 3px;
+            animation: emConfettiFall 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
         .transform-style-3d { transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
         .backface-hidden { backface-visibility: hidden; }
         .rotate-y-180 { transform: rotateY(180deg); }
@@ -1092,6 +1112,237 @@
             --tw-gradient-to: rgba(15, 23, 42, 0.95) !important;
             --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
         }
+        /* =====================================================================
+           INVERSI MODE GELAP UNIVERSAL LINTAS BROWSER (CHROME, SAFARI, SAMSUNG, FIREFOX, EDGE)
+           ===================================================================== */
+        /* Transisi Inversi Tema 60fps Tanpa Delay / Tanpa Efek Gelombang Terpisah */
+        html.em-theme-switching *,
+        html.em-theme-switching *::before,
+        html.em-theme-switching *::after {
+            transition: none !important;
+            animation-duration: 0s !important;
+        }
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation-duration: 0.18s;
+            animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+            mix-blend-mode: normal;
+        }
+        html { color-scheme: light; }
+        html.dark { color-scheme: dark; }
+
+        /* Scroll Lock anti-tembus saat Quick Hub (+) atau sheet terbuka di HP (iOS & Android) */
+        html.em-scroll-locked,
+        body.em-scroll-locked,
+        #app-main-area.em-scroll-locked {
+            overflow: hidden !important;
+            overscroll-behavior: none !important;
+            touch-action: none !important;
+        }
+        #quick-hub-sheet {
+            overscroll-behavior: contain;
+            touch-action: none;
+            padding: max(env(safe-area-inset-top, 0px), 12px) 12px max(env(safe-area-inset-bottom, 0px), 12px) 12px;
+        }
+        #quick-hub-panel {
+            max-height: calc(100dvh - max(env(safe-area-inset-top, 0px), 12px) - max(env(safe-area-inset-bottom, 0px), 12px));
+            overscroll-behavior: contain;
+        }
+        #quick-hub-scroll-body {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            touch-action: pan-y;
+        }
+
+        /* Opacity & Pastel Surface Variants yang sering tertinggal di Mode Gelap */
+        html.dark .bg-white\/70,
+        html.dark .bg-white\/75,
+        html.dark .bg-white\/85,
+        html.dark .bg-white\/90,
+        html.dark .bg-white\/95 {
+            background-color: rgba(15, 23, 42, 0.94) !important;
+        }
+        html.dark .bg-slate-50\/40,
+        html.dark .bg-slate-50\/60,
+        html.dark .bg-slate-50\/70,
+        html.dark .bg-slate-50\/80,
+        html.dark .bg-slate-50\/90 {
+            background-color: rgba(30, 41, 59, 0.78) !important;
+        }
+        html.dark .bg-slate-100\/60,
+        html.dark .bg-slate-100\/70,
+        html.dark .bg-slate-100\/80,
+        html.dark .bg-slate-100\/90 {
+            background-color: rgba(30, 41, 59, 0.92) !important;
+        }
+        html.dark .bg-slate-200\/60,
+        html.dark .bg-slate-200\/70,
+        html.dark .bg-slate-200\/80 {
+            background-color: rgba(51, 65, 85, 0.85) !important;
+        }
+        html.dark .bg-indigo-50\/50,
+        html.dark .bg-indigo-50\/70,
+        html.dark .bg-indigo-50\/80,
+        html.dark .bg-brand-50\/70,
+        html.dark .bg-brand-50\/80,
+        html.dark .bg-brand-50\/90 {
+            background-color: rgba(49, 46, 129, 0.36) !important;
+        }
+        html.dark .bg-emerald-50\/80,
+        html.dark .bg-emerald-50\/90 {
+            background-color: rgba(6, 78, 59, 0.38) !important;
+        }
+        html.dark .bg-amber-50\/80,
+        html.dark .bg-amber-50\/90 {
+            background-color: rgba(120, 53, 15, 0.36) !important;
+        }
+        html.dark .bg-rose-50\/80,
+        html.dark .bg-rose-50\/90 {
+            background-color: rgba(136, 19, 55, 0.36) !important;
+        }
+        html.dark .bg-sky-50\/70,
+        html.dark .bg-sky-50\/80 {
+            background-color: rgba(12, 74, 110, 0.36) !important;
+        }
+        html.dark .bg-violet-50\/70,
+        html.dark .bg-purple-50\/70 {
+            background-color: rgba(76, 29, 149, 0.36) !important;
+        }
+
+        /* Border Pastel & Opacity di Mode Gelap */
+        html.dark .border-slate-100\/80,
+        html.dark .border-slate-200\/60,
+        html.dark .border-slate-200\/70,
+        html.dark .border-slate-200\/80,
+        html.dark .border-slate-200\/90 {
+            border-color: rgba(148, 163, 184, 0.2) !important;
+        }
+        html.dark .border-indigo-100,
+        html.dark .border-indigo-200\/70,
+        html.dark .border-indigo-300,
+        html.dark .border-brand-300,
+        html.dark .border-brand-400 {
+            border-color: rgba(129, 140, 248, 0.38) !important;
+        }
+        html.dark .border-emerald-100,
+        html.dark .border-emerald-200\/80,
+        html.dark .border-emerald-400 {
+            border-color: rgba(52, 211, 153, 0.35) !important;
+        }
+        html.dark .border-amber-100,
+        html.dark .border-rose-100,
+        html.dark .border-rose-200\/80,
+        html.dark .border-sky-100 {
+            border-color: rgba(148, 163, 184, 0.28) !important;
+        }
+
+        /* Native Select Option, Autofill & Shadow di Segala Browser (Chrome/Safari/Samsung/Firefox) */
+        html.dark select option {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+        }
+        html.dark input:-webkit-autofill,
+        html.dark input:-webkit-autofill:hover,
+        html.dark input:-webkit-autofill:focus,
+        html.dark textarea:-webkit-autofill,
+        html.dark select:-webkit-autofill {
+            -webkit-text-fill-color: #f1f5f9 !important;
+            -webkit-box-shadow: 0 0 0px 1000px #1e293b inset !important;
+            box-shadow: 0 0 0px 1000px #1e293b inset !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+        html.dark #quick-hub-panel,
+        html.dark #mobile-drawer-panel {
+            background-color: #0f172a !important;
+            border-color: rgba(148, 163, 184, 0.22) !important;
+            color: #f1f5f9 !important;
+        }
+        html.dark .modern-pill-dock {
+            background: rgba(15, 23, 42, 0.92) !important;
+            border-color: rgba(148, 163, 184, 0.22) !important;
+            box-shadow: 0 12px 32px rgba(2, 6, 23, 0.65) !important;
+        }
+        html.dark .dock-icon-btn {
+            color: #94a3b8 !important;
+        }
+        html.dark .dock-icon-btn.is-active {
+            color: #818cf8 !important;
+            background: rgba(99, 102, 241, 0.18) !important;
+        }
+        html.dark .pc-nav-pill.active {
+            background-color: rgba(99, 102, 241, 0.2) !important;
+            color: #c7d2fe !important;
+        }
+        html.dark .hover\:bg-indigo-100:hover,
+        html.dark .hover\:bg-emerald-100:hover {
+            background-color: rgba(51, 65, 85, 0.85) !important;
+        }
+
+        /* Unified Clean Page Header & Segmented Pill Tabs (Simpel, Rapi & Praktis di HP/PC) */
+        .em-page-head {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 1.5rem;
+            padding: 1rem 1.25rem;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+            margin-bottom: 1.15rem;
+        }
+        .em-seg-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.3rem;
+            border-radius: 1rem;
+            background: rgba(241, 245, 249, 0.92);
+            border: 1px solid rgba(226, 232, 240, 0.85);
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .em-seg-bar::-webkit-scrollbar { display: none; }
+        .em-seg-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.48rem 0.9rem;
+            border-radius: 0.72rem;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            color: #475569;
+            transition: all 0.18s ease;
+        }
+        .em-seg-pill:hover {
+            color: #0f172a;
+            background: rgba(255, 255, 255, 0.65);
+        }
+        .em-seg-pill.is-active {
+            background: #ffffff;
+            color: #4f46e5;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        }
+        html.dark .em-page-head {
+            background: rgba(15, 23, 42, 0.92) !important;
+            border-color: rgba(148, 163, 184, 0.2) !important;
+        }
+        html.dark .em-seg-bar {
+            background: rgba(30, 41, 59, 0.9) !important;
+            border-color: rgba(148, 163, 184, 0.2) !important;
+        }
+        html.dark .em-seg-pill {
+            color: #94a3b8 !important;
+        }
+        html.dark .em-seg-pill:hover {
+            color: #f1f5f9 !important;
+            background: rgba(51, 65, 85, 0.7) !important;
+        }
+        html.dark .em-seg-pill.is-active {
+            background: #4f46e5 !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 10px rgba(79, 70, 229, 0.35) !important;
+        }
+
         /* Pastikan tombol aksen terang tetap kontras tinggi di Mode Malam */
         html.dark .text-slate-950 {
             color: #020617 !important;
@@ -1174,7 +1425,10 @@
 
     <!-- MOBILE & TABLET TOP HEADER (SOLID bg-white DI MODE TERANG, #0f172a DI MODE GELAP) -->
     <header id="mobile-top-header" class="lg:hidden sticky top-0 z-30 bg-white border-b border-slate-200/80 px-4 pb-2.5 safe-top-header flex items-center justify-between gap-2 shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
-        <div class="flex items-center gap-2.5 min-w-0">
+        <div class="flex items-center gap-2 min-w-0">
+            <button type="button" id="mobile-back-btn" onclick="goEmBack()" class="hidden w-8 h-8 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 items-center justify-center transition shrink-0 active:scale-95" title="Kembali" aria-label="Kembali">
+                <i class="fa-solid fa-arrow-left text-xs"></i>
+            </button>
             <div class="em-brand-logo-slot w-9 h-9 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
                 <i class="fa-solid fa-graduation-cap text-sm"></i>
             </div>
@@ -1198,9 +1452,12 @@
     <main id="app-main-area" class="flex-1 pb-24 lg:pb-12 min-w-0">
         <!-- DESKTOP TOP BAR (CLEAN & ZERO DUPLICATE TABS) -->
         <div id="desktop-top-header" class="hidden lg:flex sticky top-0 z-20 bg-white/85 backdrop-blur-xl border-b border-slate-200/80 px-5 lg:px-7 py-2.5 items-center justify-between gap-4">
-            <div class="flex items-center gap-3 min-w-0">
+            <div class="flex items-center gap-2.5 min-w-0">
                 <button type="button" id="desktop-sidebar-toggle" onclick="toggleDesktopSidebar()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition shrink-0" title="Buka / Tutup Sidebar">
                     <i class="fa-solid fa-bars-staggered text-xs"></i>
+                </button>
+                <button type="button" id="desktop-back-btn" onclick="goEmBack()" class="hidden w-9 h-9 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 items-center justify-center transition shrink-0 active:scale-95" title="Kembali ke halaman sebelumnya" aria-label="Kembali">
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
                 </button>
                 <div class="min-w-0">
                     <span id="desktop-page-label" class="font-display font-extrabold text-sm text-slate-900 tracking-tight block leading-tight truncate">Dashboard</span>
@@ -1212,6 +1469,9 @@
                     <button type="button" onclick="setVoiceAccent('en-US')" data-accent-pill="en-US" class="px-2.5 py-1.5 rounded-lg transition">🇺🇸 US</button>
                     <button type="button" onclick="setVoiceAccent('en-GB')" data-accent-pill="en-GB" class="px-2.5 py-1.5 rounded-lg transition">🇬🇧 UK</button>
                 </div>
+                <button type="button" onclick="toggleEmSfx()" id="desktop-sfx-btn" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-indigo-600 flex items-center justify-center transition" title="Efek Suara Interaktif Aktif / Nonaktif">
+                    <i class="fa-solid fa-volume-high text-xs"></i>
+                </button>
                 <button onclick="toggleAppTheme()" id="desktop-theme-btn" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition" title="Ganti Mode Gelap / Terang">
                     <i class="fa-solid fa-moon text-sm"></i>
                 </button>
@@ -1231,32 +1491,41 @@
 
     <!-- MOBILE & TABLET SLIDE-OVER DRAWER (AKSES SEMUA 10 MENU DI HP & TABLET) -->
     <!-- MODERN QUICK-ACTION HUB SHEET (ZERO REDUNDANSI: HANYA FITUR PELENGKAP DOCK) -->
-    <div id="quick-hub-sheet" onclick="if(event.target===this) closeQuickHub()" class="lg:hidden fixed inset-0 z-50 hidden bg-slate-950/45 backdrop-blur-sm flex items-end justify-center px-3 pb-6">
-        <div id="quick-hub-panel" class="w-full max-w-md bg-white rounded-[2rem] border border-slate-200/80 shadow-2xl p-5 fade-in max-h-[82vh] overflow-y-auto">
-            <div class="w-10 h-1.5 rounded-full bg-slate-200 mx-auto mb-4"></div>
-            <div class="flex items-center justify-between mb-3.5">
-                <div>
-                    <h3 class="font-display font-extrabold text-base text-slate-900 leading-tight">Alat &amp; Jalur Belajar</h3>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Pilih fitur lanjutan EngMaster Pro</p>
-                </div>
-                <button type="button" onclick="closeQuickHub()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" aria-label="Tutup">
-                    <i class="fa-solid fa-xmark text-sm"></i>
-                </button>
-            </div>
-            <button type="button" onclick="closeQuickHub(); navigateTo('aitutor')" class="w-full p-3.5 mb-3 rounded-2xl bg-gradient-to-r from-indigo-950 via-brand-700 to-indigo-700 text-white text-left shadow-md active:scale-[0.98] transition flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-wand-magic-sparkles text-sm text-emerald-300"></i></div>
-                    <div class="min-w-0">
-                        <div class="font-display font-extrabold text-xs">AI Tutor Mandiri</div>
-                        <div class="text-[10px] text-indigo-100 truncate">Evaluator Writing, 12 Contoh Esai &amp; Speaking</div>
+    <div id="quick-hub-sheet" onclick="if(event.target===this) closeQuickHub()" class="lg:hidden fixed inset-0 z-[95] hidden bg-slate-950/60 backdrop-blur-sm flex items-end justify-center">
+        <div id="quick-hub-panel" class="w-full max-w-md bg-white dark:bg-slate-900 rounded-[1.75rem] border border-slate-200/80 dark:border-slate-700/80 shadow-2xl fade-in flex flex-col overflow-hidden">
+            <div class="shrink-0 px-5 pt-3.5 pb-3 border-b border-slate-100 dark:border-slate-800">
+                <div class="w-10 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 mx-auto mb-3"></div>
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-display font-extrabold text-base text-slate-900 dark:text-white leading-tight">Alat &amp; Jalur Belajar</h3>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Semua menu dikelompokkan dalam 4 tahap alur</p>
                     </div>
+                    <button type="button" onclick="closeQuickHub()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-600 dark:text-slate-300 flex items-center justify-center transition shrink-0" aria-label="Tutup">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
                 </div>
-                <i class="fa-solid fa-chevron-right text-xs text-indigo-200 shrink-0"></i>
-            </button>
-            <div id="quick-hub-grid" class="grid grid-cols-3 gap-2 mb-3.5"></div>
-            <button type="button" onclick="toggleQuickAccent(); renderQuickHubState();" id="mobile-accent-btn" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition">
-                <i class="fa-solid fa-volume-high text-brand-600"></i><span>Ganti Aksen Audio Native (US / UK)</span>
-            </button>
+            </div>
+            <div id="quick-hub-scroll-body" class="flex-1 min-h-0 overflow-y-auto px-4 pt-3.5 pb-5 space-y-3.5">
+                <button type="button" onclick="closeQuickHub(); navigateTo('aitutor')" class="w-full p-3.5 rounded-2xl bg-gradient-to-r from-indigo-950 via-brand-700 to-indigo-700 text-white text-left shadow-md active:scale-[0.98] transition flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0"><i class="fa-solid fa-wand-magic-sparkles text-sm text-emerald-300"></i></div>
+                        <div class="min-w-0">
+                            <div class="font-display font-extrabold text-xs">AI Tutor Mandiri</div>
+                            <div class="text-[10px] text-indigo-100 truncate">Evaluator Writing, 12 Contoh Esai &amp; Speaking</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-indigo-200 shrink-0"></i>
+                </button>
+                <div id="quick-hub-grid" class="space-y-3"></div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="toggleQuickAccent(); renderQuickHubState();" id="mobile-accent-btn" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-globe text-brand-600"></i><span>Aksen US / UK</span>
+                    </button>
+                    <button type="button" onclick="toggleEmSfx()" id="mobile-sfx-btn" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-music text-emerald-600"></i><span>Efek Suara: ON</span>
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1593,50 +1862,6 @@
         </div>
     </div>
 
-
-    <!-- ==================== NOTIFIKASI PEMBARUAN APLIKASI (SEKALI PER VERSI) ==================== -->
-    <div id="em-update-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden fade-in">
-            <div class="px-6 py-5 bg-gradient-to-r from-brand-700 via-indigo-700 to-emerald-700 text-white flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-sparkles text-lg text-emerald-300"></i>
-                    </div>
-                    <div>
-                        <span id="em-upd-version-badge" class="inline-block px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/30 text-emerald-200 text-[10px] font-extrabold tracking-wider uppercase mb-1">Pembaruan Baru</span>
-                        <h3 class="font-display font-extrabold text-base leading-tight">Aplikasi EngMaster Pro Diperbarui</h3>
-                    </div>
-                </div>
-                <button type="button" onclick="dismissEmUpdateModal()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0 transition" aria-label="Tutup">
-                    <i class="fa-solid fa-xmark text-xs"></i>
-                </button>
-            </div>
-            <div class="p-6 space-y-4">
-                <p id="em-upd-message" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Versi terbaru <strong>EngMaster Pro</strong> sudah tersedia dengan peningkatan tampilan, kelancaran scroll, mode malam presisi, dan sistem autentikasi terbaru.
-                </p>
-                <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
-                    <i class="fa-solid fa-rotate text-amber-600 dark:text-amber-400 mt-0.5 shrink-0"></i>
-                    <span><strong>Disarankan:</strong> Silakan <strong>Refresh halaman</strong> atau <strong>Keluar &amp; Masuk Ulang</strong> agar seluruh pembaruan termuat sempurna tanpa cache lama.</span>
-                </div>
-                <div class="space-y-2 pt-1">
-                    <button type="button" onclick="applyEmUpdateRefresh()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-display font-extrabold text-xs sm:text-sm shadow-lg shadow-brand-500/25 transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-arrows-rotate"></i>
-                        <span>Refresh Halaman Sekarang</span>
-                    </button>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="applyEmUpdateRelogin()" class="py-2.5 px-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 border border-emerald-200 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition">
-                            Keluar &amp; Masuk Ulang
-                        </button>
-                        <button type="button" onclick="dismissEmUpdateModal()" class="py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold transition">
-                            Nanti Saja
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- ==================== 4-TAB ADMIN DASHBOARD MODAL ==================== -->
     <div id="em-admin-dashboard-modal" class="em-admin-modal-wrap hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
         <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-5xl w-full h-[94vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden fade-in">
@@ -1786,16 +2011,6 @@
                                 <h4 class="font-display font-bold text-sm flex items-center gap-2"><i class="fa-solid fa-lock text-amber-500"></i> Sandi Dashboard Admin (Opsional)</h4>
                                 <input id="em-cfg-admin-pin" type="password" placeholder="Kosongkan untuk akses langsung tahan logo 3 detik" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
                             </div>
-                        </div>
-
-                        <!-- Notifikasi Pembaruan Aplikasi (Sekali Tampil per Versi) -->
-                        <div class="p-4 rounded-2xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20 space-y-2.5">
-                            <h4 class="font-display font-bold text-sm flex items-center gap-2"><i class="fa-solid fa-bell text-emerald-600"></i> Notifikasi Pembaruan Aplikasi (1x Tampil per Update)</h4>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                <input id="em-cfg-app-version" type="text" placeholder="Versi (cth: v4.3)" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono font-bold">
-                                <input id="em-cfg-app-upd-msg" type="text" placeholder="Ringkasan pembaruan untuk peserta..." class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs">
-                            </div>
-                            <p class="text-[11px] text-slate-500">Ubah kode versi di atas lalu simpan untuk memunculkan notifikasi update sekali saja saat pengguna membuka aplikasi pertama kali.</p>
                         </div>
                     </div>
 
@@ -9329,12 +9544,26 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                 let rate = prefs.rate + preset.baseRateOffset;
                 let pitch = preset.basePitch;
 
+                // Variasi ekspresif antar pembicara (dialog Listening) & kontur intonasi alami antar kalimat
+                const lowerSeg = seg.text.toLowerCase();
+                if (/^(woman|female|girl|speaker b|student b|b)\s*:/.test(lowerSeg)) {
+                    pitch += 0.11;
+                    rate += 0.02;
+                } else if (/^(man|male|boy|professor|speaker a|student a|a)\s*:/.test(lowerSeg)) {
+                    pitch -= 0.09;
+                    rate -= 0.02;
+                } else if (segments.length > 1) {
+                    const wave = [0, 0.03, -0.02, 0.04, -0.01][idx % 5];
+                    pitch += wave;
+                    rate += (idx % 2 === 0 ? 0.01 : -0.015);
+                }
+
                 if (seg.kind === 'word') {
                     rate = Math.max(0.75, rate - 0.05);
-                    pitch = Math.min(1.12, pitch + 0.01);
+                    pitch = Math.min(1.14, pitch + 0.02);
                 } else if (seg.kind === 'question') {
-                    pitch += preset.qPitch;
-                    rate += 0.01;
+                    pitch += preset.qPitch + 0.03;
+                    rate += 0.015;
                 } else if (seg.kind === 'exclaim') {
                     pitch += preset.exPitch;
                     rate += preset.exRate;
@@ -10410,6 +10639,14 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         { id: 'progress', label: 'Progres', short: 'Progres', icon: 'fa-chart-line' }
     ];
 
+    const LEARNING_FLOW_GROUPS = [
+        { step: 1, key: 'start', title: 'Beranda & Target', ids: ['dashboard', 'progress'] },
+        { step: 2, key: 'learn', title: 'Materi & Kosakata', ids: ['modules', 'vocabulary', 'lab', 'translate'] },
+        { step: 3, key: 'exam', title: 'Strategi Ujian', ids: ['ielts', 'toefl'] },
+        { step: 4, key: 'test', title: 'Simulasi & Evaluasi', ids: ['quiz', 'aitutor'] }
+    ];
+
+
     function renderNav() {
         const dNav = document.getElementById('desktop-nav');
         const mNav = document.getElementById('mobile-nav');
@@ -10418,8 +10655,6 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         if (pageLbl && activeNav) pageLbl.textContent = activeNav.label;
         if (dNav) {
             const byId = id => NAV_ITEMS.find(n => n.id === id);
-            const mainGroup = ['dashboard', 'ielts', 'toefl', 'modules', 'quiz', 'aitutor'].map(byId).filter(Boolean);
-            const toolGroup = ['vocabulary', 'lab', 'translate', 'progress'].map(byId).filter(Boolean);
             const renderBtn = item => {
                 const isAct = currentView === item.id;
                 const badge = item.id === 'aitutor'
@@ -10433,12 +10668,15 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                     </button>
                 `;
             };
-            dNav.innerHTML = `
-                <div class="px-3 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">Belajar &amp; Ujian</div>
-                <div class="space-y-0.5 mb-4">${mainGroup.map(renderBtn).join('')}</div>
-                <div class="px-3 pt-2.5 pb-1.5 border-t border-slate-100 text-[10px] font-bold uppercase tracking-widest text-slate-400">Alat Bantu</div>
-                <div class="space-y-0.5">${toolGroup.map(renderBtn).join('')}</div>
-            `;
+            dNav.innerHTML = LEARNING_FLOW_GROUPS.map((grp, idx) => `
+                <div class="${idx > 0 ? 'mt-3 pt-2.5 border-t border-slate-100' : ''}">
+                    <div class="px-3 pb-1.5 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                        <span class="w-4 h-4 rounded-md bg-indigo-50 text-indigo-600 inline-flex items-center justify-center text-[9px] font-black">${grp.step}</span>
+                        <span class="truncate">${grp.title}</span>
+                    </div>
+                    <div class="space-y-0.5">${grp.ids.map(byId).filter(Boolean).map(renderBtn).join('')}</div>
+                </div>
+            `).join('');
         }
         const drawerNav = document.getElementById('drawer-nav');
         if (drawerNav) {
@@ -10508,30 +10746,97 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
     function renderQuickHubGrid() {
         const grid = document.getElementById('quick-hub-grid');
         if (!grid) return;
-        const hubItems = [
-            { id: 'ielts', label: 'IELTS Hub', icon: 'fa-earth-europe', clr: 'text-indigo-600 bg-indigo-50' },
-            { id: 'toefl', label: 'TOEFL Hub', icon: 'fa-flag-usa', clr: 'text-sky-600 bg-sky-50' },
-            { id: 'vocabulary', label: 'Vocabulary', icon: 'fa-spell-check', clr: 'text-amber-600 bg-amber-50' },
-            { id: 'lab', label: 'Lab Interaktif', icon: 'fa-flask', clr: 'text-rose-600 bg-rose-50' },
-            { id: 'translate', label: 'Translate', icon: 'fa-language', clr: 'text-emerald-600 bg-emerald-50' },
-            { id: 'progress', label: 'Progres', icon: 'fa-chart-line', clr: 'text-brand-600 bg-brand-50' }
-        ];
-        grid.innerHTML = hubItems.map(it => `
-            <button type="button" onclick="closeQuickHub(); navigateTo('${it.id}')" class="p-3 rounded-2xl border ${currentView === it.id ? 'border-brand-400 bg-brand-50/70' : 'border-slate-100 bg-slate-50/70 hover:bg-slate-100'} flex flex-col items-center justify-center gap-1.5 transition active:scale-[0.97]">
-                <div class="w-9 h-9 rounded-xl ${it.clr} flex items-center justify-center"><i class="fa-solid ${it.icon} text-sm"></i></div>
-                <span class="text-[11px] font-bold text-slate-700 truncate max-w-full">${it.label}</span>
-            </button>
+        const byId = id => NAV_ITEMS.find(n => n.id === id);
+        const clrMap = {
+            dashboard: 'text-indigo-600 bg-indigo-50',
+            progress: 'text-brand-600 bg-brand-50',
+            modules: 'text-violet-600 bg-violet-50',
+            vocabulary: 'text-amber-600 bg-amber-50',
+            lab: 'text-rose-600 bg-rose-50',
+            translate: 'text-emerald-600 bg-emerald-50',
+            ielts: 'text-indigo-600 bg-indigo-50',
+            toefl: 'text-sky-600 bg-sky-50',
+            quiz: 'text-emerald-600 bg-emerald-50',
+            aitutor: 'text-purple-600 bg-purple-50'
+        };
+        grid.className = 'space-y-3';
+        grid.innerHTML = LEARNING_FLOW_GROUPS.map(grp => `
+            <div>
+                <div class="flex items-center gap-1.5 mb-1.5 px-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                    <span class="w-4 h-4 rounded-md bg-indigo-50 text-indigo-600 inline-flex items-center justify-center text-[9px] font-black">${grp.step}</span>
+                    <span>${grp.title}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    ${grp.ids.map(byId).filter(Boolean).map(it => `
+                        <button type="button" onclick="closeQuickHub(); navigateTo('${it.id}')" class="p-2.5 rounded-2xl border ${currentView === it.id ? 'border-brand-400 bg-brand-50/70' : 'border-slate-100 bg-slate-50/70 hover:bg-slate-100'} flex items-center gap-2.5 transition active:scale-[0.98] text-left">
+                            <div class="w-8 h-8 rounded-xl ${clrMap[it.id] || 'text-indigo-600 bg-indigo-50'} flex items-center justify-center shrink-0"><i class="fa-solid ${it.icon} text-xs"></i></div>
+                            <span class="text-xs font-bold text-slate-700 truncate">${it.label}</span>
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
         `).join('');
     }
+    let emSavedWindowScrollY = 0;
+    let emSavedMainScrollTop = 0;
+    let emQuickHubTouchBound = false;
+
+    function lockEmBackgroundScroll() {
+        emSavedWindowScrollY = window.scrollY || window.pageYOffset || 0;
+        const mainArea = document.getElementById('app-main-area');
+        emSavedMainScrollTop = mainArea ? mainArea.scrollTop : 0;
+        document.documentElement.classList.add('em-scroll-locked');
+        document.body.classList.add('em-scroll-locked');
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${emSavedWindowScrollY}px`;
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+        if (mainArea) mainArea.classList.add('em-scroll-locked');
+    }
+
+    function unlockEmBackgroundScroll() {
+        document.documentElement.classList.remove('em-scroll-locked');
+        document.body.classList.remove('em-scroll-locked');
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        const mainArea = document.getElementById('app-main-area');
+        if (mainArea) {
+            mainArea.classList.remove('em-scroll-locked');
+            mainArea.scrollTop = emSavedMainScrollTop;
+        }
+        window.scrollTo(0, emSavedWindowScrollY);
+    }
+
     function openQuickHub() {
         renderQuickHubGrid();
         const sheet = document.getElementById('quick-hub-sheet');
-        if (sheet) sheet.classList.remove('hidden');
+        if (sheet) {
+            sheet.classList.remove('hidden');
+            if (!emQuickHubTouchBound) {
+                emQuickHubTouchBound = true;
+                sheet.addEventListener('touchmove', (e) => {
+                    if (!e.target.closest('#quick-hub-scroll-body')) {
+                        e.preventDefault();
+                    }
+                }, { passive: false });
+            }
+            const scrollBody = document.getElementById('quick-hub-scroll-body');
+            if (scrollBody) scrollBody.scrollTop = 0;
+        }
+        lockEmBackgroundScroll();
+        if (typeof playEmSfx === 'function') playEmSfx('open');
         document.getElementById('dock-center-fab-btn')?.classList.add('is-open');
     }
+
     function closeQuickHub() {
         const sheet = document.getElementById('quick-hub-sheet');
+        const wasOpen = sheet && !sheet.classList.contains('hidden');
         if (sheet) sheet.classList.add('hidden');
+        if (wasOpen) unlockEmBackgroundScroll();
         document.getElementById('dock-center-fab-btn')?.classList.remove('is-open');
     }
     function toggleQuickHub() {
@@ -10544,20 +10849,64 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         renderQuickHubGrid();
     }
 
-    function navigateTo(view, modId = null, slideDir = null) {
+    var emBackStack = [{ view: 'dashboard', modId: null }];
+
+    function syncEmBackButtons() {
+        const showBack = emBackStack.length > 1 || currentView !== 'dashboard' || activeModuleId !== null;
+        ['mobile-back-btn', 'desktop-back-btn'].forEach(id => {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            if (showBack) {
+                btn.classList.remove('hidden');
+                btn.classList.add('inline-flex');
+            } else {
+                btn.classList.add('hidden');
+                btn.classList.remove('inline-flex');
+            }
+        });
+    }
+
+    function goEmBack() {
+        if (typeof playEmSfx === 'function') playEmSfx('back');
+        if (emBackStack.length > 1) {
+            emBackStack.pop();
+            const prev = emBackStack[emBackStack.length - 1];
+            navigateTo(prev.view, prev.modId, 'prev', true);
+            return;
+        }
+        if (activeModuleId !== null) {
+            navigateTo('modules', null, 'prev', true);
+            return;
+        }
+        if (currentView !== 'dashboard') {
+            navigateTo('dashboard', null, 'prev', true);
+        }
+    }
+
+    function navigateTo(view, modId = null, slideDir = null, isBackNav = false) {
         if (quizState && quizState.timerInterval && view !== 'quiz') {
             clearInterval(quizState.timerInterval);
             quizState.timerInterval = null;
         }
+        const resolvedMod = modId !== null ? resolveModuleId(modId) : null;
+        if (!isBackNav) {
+            const top = emBackStack[emBackStack.length - 1];
+            if (!top || top.view !== view || top.modId !== resolvedMod) {
+                emBackStack.push({ view, modId: resolvedMod });
+                if (emBackStack.length > 30) emBackStack.shift();
+            }
+            if (typeof playEmSfx === 'function') playEmSfx('tap');
+        }
         currentView = view;
-        activeModuleId = modId !== null ? resolveModuleId(modId) : null;
+        activeModuleId = resolvedMod;
         renderNav();
+        syncEmBackButtons();
         renderCurrentView();
         const contentEl = document.getElementById('app-content');
-        if (contentEl && slideDir) {
-            contentEl.classList.remove('fade-in', 'slide-in-left', 'slide-in-right');
+        if (contentEl) {
+            contentEl.classList.remove('fade-in', 'em-view-fade', 'slide-in-left', 'slide-in-right');
             void contentEl.offsetWidth;
-            contentEl.classList.add(slideDir === 'next' ? 'slide-in-right' : 'slide-in-left');
+            contentEl.classList.add(slideDir ? (slideDir === 'next' ? 'slide-in-right' : 'slide-in-left') : 'em-view-fade');
         }
         const mainScrollEl = document.getElementById('app-main-area');
         if (mainScrollEl && typeof mainScrollEl.scrollTo === 'function') mainScrollEl.scrollTo({ top: 0, behavior: 'smooth' });
@@ -10597,6 +10946,14 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         const ringCircumference = 251.2;
         const ringOffset = (ringCircumference - (ringCircumference * gaugeVal / 100)).toFixed(1);
 
+        const habit = getEmDailyHabit();
+        const habitGoal = habit.goal || 5;
+        const habitDone = Math.min(habitGoal, habit.todayCount || 0);
+        const habitMet = habitDone >= habitGoal;
+        const nextMod = getNextRecommendedEmModule();
+        const wotd = getDashboardWotd(allVocab);
+        const wotdMastered = wotd && state.masteredVocab.includes(wotd.id);
+
         const skillBars = [
             { label: 'MODUL GRAMMAR', status: modPct >= 60 ? 'Progres kuat' : 'Sedang berjalan', pct: modPct, sub: `${stats.completedCount}/${MODULES.length} bab`, barCls: 'bg-indigo-600' },
             { label: 'KOSAKATA AKADEMIK', status: vocPct >= 40 ? 'Terjaga baik' : 'Perlu ditambah', pct: vocPct, sub: `${state.masteredVocab.length} kata`, barCls: 'bg-emerald-500' },
@@ -10604,7 +10961,7 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         ];
 
         container.innerHTML = `
-            <!-- MODERN VISUAL BENTO HERO (SVG READINESS GAUGE + ARCHITECTURAL MESH) -->
+            <!-- MODERN VISUAL BENTO HERO (SVG READINESS GAUGE + STREAK + QUICK SPRINT) -->
             <div class="relative overflow-hidden rounded-[2rem] bg-slate-950 text-white p-6 sm:p-7 shadow-xl border border-white/10 mb-5">
                 <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-25" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
                     <defs>
@@ -10622,24 +10979,38 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
 
                 <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                     <div class="max-w-xl">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-indigo-200 mb-3">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                            <span>Target Aktif: ${escapeHtml(plan.target)}</span>
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-indigo-200">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span>${escapeHtml(getEmStudyGoal().examTarget || plan.target)}</span>
+                            </div>
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-[11px] font-bold text-amber-200">
+                                <i class="fa-solid fa-fire text-amber-400 text-[10px]"></i>
+                                <span>Streak ${habit.streak || 1} Hari</span>
+                            </div>
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${habitMet ? 'bg-emerald-500/25 border-emerald-400/40 text-emerald-200' : 'bg-white/10 border-white/15 text-slate-200'} border text-[11px] font-bold">
+                                <i class="fa-solid ${habitMet ? 'fa-circle-check text-emerald-300' : 'fa-bullseye text-indigo-300'} text-[10px]"></i>
+                                <span>Harian ${habitDone}/${habitGoal} Soal</span>
+                            </div>
                         </div>
                         <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
                             Halo, ${escapeHtml(firstName)}
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
-                            Latihan terukur dengan 500 soal standar ujian asli IELTS, TOEFL iBT 2026 &amp; TOEFL ITP, lengkap dengan evaluasi AI Tutor.
+                            ${nextMod ? `Lanjutkan <strong class="text-white">${escapeHtml(nextMod.title)}</strong> atau selesaikan 5 soal kilat hari ini.` : 'Semua modul selesai! Pertajam skor Anda dengan simulasi Real Test & AI Tutor.'}
                         </p>
                         <div class="flex flex-wrap items-center gap-2.5 mt-4">
-                            <button type="button" onclick="quizMenuTab='real'; navigateTo('quiz')" class="keep-light-btn px-4 py-2.5 rounded-full bg-white text-slate-950 hover:bg-indigo-50 text-xs font-extrabold shadow-sm transition inline-flex items-center gap-2">
-                                <i class="fa-solid fa-play text-[10px] text-indigo-600"></i>
-                                <span>Mulai Real Test</span>
+                            <button type="button" onclick="openEmQuickSprint()" class="px-4 py-2.5 rounded-full bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 text-xs font-extrabold shadow-lg shadow-emerald-500/25 transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-bolt text-[11px]"></i>
+                                <span>Latihan Kilat 5 Soal</span>
                             </button>
-                            <button type="button" onclick="navigateTo('aitutor')" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition inline-flex items-center gap-2">
-                                <i class="fa-solid fa-wand-magic-sparkles text-emerald-300 text-[11px]"></i>
-                                <span>AI Tutor</span>
+                            <button type="button" onclick="continueLastEmModule()" class="keep-light-btn px-4 py-2.5 rounded-full bg-white text-slate-950 hover:bg-indigo-50 text-xs font-extrabold shadow-sm transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-book-open text-[10px] text-indigo-600"></i>
+                                <span>Lanjut Belajar</span>
+                            </button>
+                            <button type="button" onclick="quizMenuTab='real'; navigateTo('quiz')" class="px-3.5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-play text-emerald-300 text-[10px]"></i>
+                                <span>Real Test</span>
                             </button>
                         </div>
                     </div>
@@ -10704,6 +11075,37 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                     <p class="text-[11px] text-slate-500 mt-1">Sec 1 (50) • Sec 2 Structure (40) • Sec 3 Reading (50)</p>
                 </button>
             </div>
+
+            <!-- PETA TARGET BELAJAR, ESTIMASI WAKTU & TRACKING CHECKPOINT -->
+            ${renderEmStudyGoalRoadmapHtml(stats, allVocab)}
+
+            ${wotd ? `
+            <!-- KATA HARI INI (INTERAKTIF 1-KLIK AUDIO & HAFAL) -->
+            <div class="bg-white rounded-3xl border border-slate-200/90 px-5 py-4 shadow-sm mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                    <button type="button" data-word="${escapeHtml(wotd.word)}" onclick="speakText(this.dataset.word || '', 'en-US')" class="w-11 h-11 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 transition" title="Dengarkan pengucapan">
+                        <i class="fa-solid fa-volume-high text-sm"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-extrabold uppercase tracking-wider">Kata Hari Ini</span>
+                            <span class="font-display font-extrabold text-sm sm:text-base text-slate-900">${escapeHtml(wotd.word)}</span>
+                            <span class="text-[11px] font-semibold text-slate-400">(${escapeHtml(wotd.pos || 'Academic')})</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-0.5 truncate">${escapeHtml(wotd.meaning || '')}</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="toggleDashboardWotdMastered('${escapeHtml(String(wotd.id))}')" class="px-3.5 py-2 rounded-full text-[11px] font-extrabold transition inline-flex items-center gap-1.5 ${wotdMastered ? 'bg-emerald-600 text-white' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700'}">
+                        <i class="fa-solid ${wotdMastered ? 'fa-check' : 'fa-bookmark'} text-[10px]"></i>
+                        <span>${wotdMastered ? 'Sudah Hafal' : 'Tandai Hafal'}</span>
+                    </button>
+                    <button type="button" onclick="cycleDashboardWotd()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" title="Kata lainnya">
+                        <i class="fa-solid fa-shuffle text-xs"></i>
+                    </button>
+                </div>
+            </div>
+            ` : ''}
 
             <!-- RINGKASAN PROGRES BAR MODERN + ADAPTIVE STUDY PLAN -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
@@ -10779,23 +11181,26 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             { id: 'ebooks', label: `E-Book Drive (${ieltsBooks.length})`, icon: 'fa-google-drive' }
         ];
         container.innerHTML = `
-            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
-                <div>
-                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold">IELTS OFFICIAL • BRITISH COUNCIL • IDP</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Valid ${SYSTEM_VALIDATION_META.version}</span>
+            <div class="em-page-head flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-earth-europe text-lg"></i>
                     </div>
-                    <h2 class="font-display text-2xl font-extrabold text-slate-900">IELTS Hub (Academic &amp; General)</h2>
+                    <div class="min-w-0">
+                        <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 leading-tight truncate">IELTS Hub</h2>
+                        <p class="text-xs text-slate-500 mt-0.5 truncate">Band 0–9 • Strategi 4 Skills &amp; E-Book Resmi</p>
+                    </div>
                 </div>
-                <div class="flex gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200">
-                    <button onclick="ieltsTrack='academic'; renderCurrentView();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${ieltsTrack==='academic'?'bg-brand-600 text-white shadow-sm':'text-slate-600'}">Academic</button>
-                    <button onclick="ieltsTrack='general'; renderCurrentView();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${ieltsTrack==='general'?'bg-emerald-600 text-white shadow-sm':'text-slate-600'}">General Training</button>
+                <div class="inline-flex gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200 self-start sm:self-center shrink-0">
+                    <button onclick="playEmSfx('tap'); ieltsTrack='academic'; renderCurrentView();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${ieltsTrack==='academic'?'bg-brand-600 text-white shadow-sm':'text-slate-600'}">Academic</button>
+                    <button onclick="playEmSfx('tap'); ieltsTrack='general'; renderCurrentView();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${ieltsTrack==='general'?'bg-emerald-600 text-white shadow-sm':'text-slate-600'}">General</button>
                 </div>
             </div>
 
-            <!-- 3 Sub-Tab Bersih -->
-            <div class="flex flex-wrap gap-2 mb-5">
-                ${subTabs.map(t => `<button onclick="ieltsSubTab='${t.id}'; renderCurrentView();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${ieltsSubTab===t.id?'bg-slate-900 text-white shadow-sm':'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}"><i class="${t.id==='ebooks'?'fa-brands':'fa-solid'} ${t.icon} mr-1.5"></i>${t.label}</button>`).join('')}
+            <div class="mb-5">
+                <div class="em-seg-bar">
+                    ${subTabs.map(t => `<button type="button" onclick="playEmSfx('tap'); ieltsSubTab='${t.id}'; renderCurrentView();" class="em-seg-pill ${ieltsSubTab===t.id?'is-active':''}"><i class="${t.id==='ebooks'?'fa-brands':'fa-solid'} ${t.icon} text-[11px]"></i><span>${t.label}</span></button>`).join('')}
+                </div>
             </div>
 
             ${ieltsSubTab === 'overview' ? `
@@ -10884,22 +11289,26 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             { id: 'ebooks', label: `E-Book Drive (${toeflBooks.length})`, icon: 'fa-google-drive' }
         ];
         container.innerHTML = `
-            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
-                <div>
-                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                        <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-extrabold">ETS TOEFL OFFICIAL • FORMAT 2026</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">iBT 2026 ≠ ITP</span>
+            <div class="em-page-head flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-flag-usa text-lg"></i>
                     </div>
-                    <h2 class="font-display text-2xl font-extrabold text-slate-900">TOEFL Hub (iBT 2026 &amp; ITP)</h2>
+                    <div class="min-w-0">
+                        <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 leading-tight truncate">TOEFL Hub</h2>
+                        <p class="text-xs text-slate-500 mt-0.5 truncate">Format iBT 2026 (CEFR 1–6) &amp; ITP Level 1</p>
+                    </div>
                 </div>
-                <div class="flex gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200">
-                    <button onclick="toeflTrack='ibt2026'; renderCurrentView();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${toeflTrack==='ibt2026'?'bg-sky-600 text-white shadow-sm':'text-slate-600'}">TOEFL iBT 2026</button>
-                    <button onclick="toeflTrack='itp'; renderCurrentView();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${toeflTrack==='itp'?'bg-brand-600 text-white shadow-sm':'text-slate-600'}">TOEFL ITP</button>
+                <div class="inline-flex gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200 self-start sm:self-center shrink-0">
+                    <button onclick="playEmSfx('tap'); toeflTrack='ibt2026'; renderCurrentView();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${toeflTrack==='ibt2026'?'bg-sky-600 text-white shadow-sm':'text-slate-600'}">iBT 2026</button>
+                    <button onclick="playEmSfx('tap'); toeflTrack='itp'; renderCurrentView();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${toeflTrack==='itp'?'bg-brand-600 text-white shadow-sm':'text-slate-600'}">TOEFL ITP</button>
                 </div>
             </div>
 
-            <div class="flex flex-wrap gap-2 mb-5">
-                ${subTabs.map(t => `<button onclick="toeflSubTab='${t.id}'; renderCurrentView();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${toeflSubTab===t.id?'bg-slate-900 text-white shadow-sm':'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}"><i class="${t.id==='ebooks'?'fa-brands':'fa-solid'} ${t.icon} mr-1.5"></i>${t.label}</button>`).join('')}
+            <div class="mb-5">
+                <div class="em-seg-bar">
+                    ${subTabs.map(t => `<button type="button" onclick="playEmSfx('tap'); toeflSubTab='${t.id}'; renderCurrentView();" class="em-seg-pill ${toeflSubTab===t.id?'is-active':''}"><i class="${t.id==='ebooks'?'fa-brands':'fa-solid'} ${t.icon} text-[11px]"></i><span>${t.label}</span></button>`).join('')}
+                </div>
             </div>
 
             ${toeflSubTab === 'format' ? `
@@ -11216,15 +11625,22 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             { id: 'drive', label: 'Pustaka Drive & Validasi', icon: 'fa-folder-open' }
         ];
         container.innerHTML = `
-            <div class="mb-5">
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold"><i class="fa-solid fa-microchip mr-1"></i> LOCAL ANALYTICAL ENGINE • TANPA API KEY</span>
+            <div class="em-page-head flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 leading-tight truncate">AI Tutor Mandiri</h2>
+                        <p class="text-xs text-slate-500 mt-0.5 truncate">Evaluasi Writing, Speaking Coach &amp; 12 Model Esai Band 8.5+</p>
+                    </div>
                 </div>
-                <h2 class="font-display text-2xl font-extrabold text-slate-900">AI Tutor &amp; Personal Evaluation</h2>
-                <p class="text-sm text-slate-500 mt-1">Dapatkan penilaian Band/Skor, koreksi grammar otomatis, penjelasan kesalahan, contoh jawaban lebih baik, dan rencana belajar adaptif.</p>
+                <span class="self-start sm:self-center px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold shrink-0">Aktif Tanpa API Key</span>
             </div>
-            <div class="flex flex-wrap gap-2 mb-5">
-                ${tabs.map(t => `<button onclick="aiTutorTab='${t.id}'; renderCurrentView();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${aiTutorTab === t.id ? 'bg-brand-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}"><i class="fa-solid ${t.icon} mr-1.5"></i>${t.label}</button>`).join('')}
+            <div class="mb-5">
+                <div class="em-seg-bar">
+                    ${tabs.map(t => `<button type="button" onclick="playEmSfx('tap'); aiTutorTab='${t.id}'; renderCurrentView();" class="em-seg-pill ${aiTutorTab === t.id ? 'is-active' : ''}"><i class="fa-solid ${t.icon} text-[11px]"></i><span>${t.label}</span></button>`).join('')}
+                </div>
             </div>
             <div id="aitutor-body"></div>
         `;
@@ -11833,21 +12249,23 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             : GRAMMAR_STAGES.filter(s => String(s.stage) === String(modStageFilter));
 
         container.innerHTML = `
-            <div class="mb-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
-                <div>
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-[11px] font-bold mb-2">
-                        <i class="fa-solid fa-route"></i> Jalur Belajar Bertahap • Step 1 → Step ${orderedModules.length}
-                    </span>
-                    <h2 class="font-display text-2xl font-extrabold text-slate-900">Grammar &amp; Materi Terpadu (${orderedModules.length} Modul)</h2>
-                    <p class="text-sm text-slate-500 mt-1">Seluruh materi dari ebook IELTS, TOEFL, TBI, dan Sistem 52M telah dianalisis &amp; disatukan per topik menjadi 4 tahap belajar berurutan—jelas harus mulai dari mana hingga mahir.</p>
+            <div class="em-page-head flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-book-open text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 leading-tight truncate">Grammar &amp; Materi (${orderedModules.length} Bab)</h2>
+                        <p class="text-xs text-slate-500 mt-0.5 truncate">Jalur bertahap Step 1 → ${orderedModules.length} untuk IELTS, TOEFL &amp; TBI</p>
+                    </div>
                 </div>
-                <div class="bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-sm shrink-0 min-w-[220px]">
-                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                        <span class="text-slate-600">Progres Jalur Belajar</span>
-                        <span class="text-brand-700">${completedCount}/${orderedModules.length} Step (${totalPct}%)</span>
+                <div class="min-w-[200px] sm:min-w-[220px] shrink-0">
+                    <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                        <span class="text-slate-500">Selesai ${completedCount}/${orderedModules.length} Bab</span>
+                        <span class="text-brand-700 font-extrabold">${totalPct}%</span>
                     </div>
                     <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-emerald-500 via-brand-600 to-violet-600 transition-all" style="width:${totalPct}%"></div>
+                        <div class="h-full bg-gradient-to-r from-emerald-500 via-brand-600 to-violet-600 transition-all" style="width:${Math.max(4, totalPct)}%"></div>
                     </div>
                 </div>
             </div>
@@ -12297,12 +12715,17 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         const pct = Math.round((state.masteredVocab.length / allVocab.length) * 100);
 
         container.innerHTML = `
-            <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
-                <div>
-                    <h2 class="font-display text-2xl font-extrabold text-slate-900">Vocabulary Bank (${allVocab.length.toLocaleString('id-ID')} Kosakata)</h2>
-                    <p class="text-sm text-slate-500 mt-1">Klik <strong>Sinonim, Antonim, Word Family, atau V1–V3–V-ing</strong> mana pun untuk membuka Pop-up Detail Kosakata Menyeluruh!</p>
+            <div class="em-page-head flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-spell-check text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 leading-tight truncate">Vocabulary Bank (${allVocab.length.toLocaleString('id-ID')} Kata)</h2>
+                        <p class="text-xs text-slate-500 mt-0.5 truncate">Tap kata, sinonim, atau bentuk V1–V3 untuk detail lengkap &amp; audio</p>
+                    </div>
                 </div>
-                <div class="flex flex-wrap gap-2">
+                <div class="flex flex-wrap gap-1.5 shrink-0">
                     <button onclick="vocabDetailedMode=!vocabDetailedMode; renderCurrentView();" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${vocabDetailedMode ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-200'}">
                         <i class="fa-solid ${vocabDetailedMode ? 'fa-table-list' : 'fa-compress'} mr-1"></i> Mode: ${vocabDetailedMode ? 'Lengkap' : 'Ringkas'}
                     </button>
@@ -13301,13 +13724,25 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         ];
 
         container.innerHTML = `
-            <div class="mb-4">
-                <h2 class="font-display text-2xl font-extrabold text-slate-900">Mock Test &amp; Bank Soal (${QUESTIONS.length.toLocaleString('id-ID')} Soal)</h2>
-                <p class="text-sm text-slate-500 mt-1">Pilih Simulasi Ujian Nyata (IELTS, TOEFL iBT 2026, TOEFL ITP) dengan waktu &amp; jumlah soal resmi, atau latihan per skill sesuai ujian &amp; level.</p>
+            <div class="em-page-head flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-pen-to-square text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 leading-tight truncate">Mock Test &amp; Bank Soal</h2>
+                        <p class="text-xs text-slate-500 mt-0.5 truncate">${QUESTIONS.length.toLocaleString('id-ID')} soal resmi IELTS, TOEFL iBT 2026 &amp; ITP</p>
+                    </div>
+                </div>
+                <button type="button" onclick="openEmQuickSprint()" class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition inline-flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-bolt text-[11px]"></i><span>Latihan Kilat 5 Soal</span>
+                </button>
             </div>
 
-            <div class="flex flex-wrap gap-2 mb-5">
-                ${tabs.map(t => `<button onclick="quizMenuTab='${t.id}'; renderCurrentView();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${quizMenuTab===t.id?'bg-brand-600 text-white shadow-sm':'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}"><i class="fa-solid ${t.icon} mr-1.5"></i>${t.label}</button>`).join('')}
+            <div class="mb-5">
+                <div class="em-seg-bar">
+                    ${tabs.map(t => `<button type="button" onclick="playEmSfx('tap'); quizMenuTab='${t.id}'; renderCurrentView();" class="em-seg-pill ${quizMenuTab===t.id?'is-active':''}"><i class="fa-solid ${t.icon} text-[11px]"></i><span>${t.label}</span></button>`).join('')}
+                </div>
             </div>
 
             ${quizMenuTab === 'real' ? (() => {
@@ -14007,12 +14442,19 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             { id: 'converter', label: 'Konverter Pola Cepat', icon: 'fa-arrows-rotate' }
         ];
         container.innerHTML = `
-            <div class="mb-5">
-                <h2 class="font-display text-2xl font-extrabold text-slate-900">Lab Interaktif</h2>
-                <p class="text-sm text-slate-500 mt-1">Latih urutan kata sifat DISUMUR TUWAN, hafalan Flashcard 3D ber-audio, dan pola Active–Passive / Question Tags.</p>
+            <div class="em-page-head flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-flask text-lg"></i>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 leading-tight truncate">Lab Interaktif</h2>
+                    <p class="text-xs text-slate-500 mt-0.5 truncate">Flashcard 3D ber-audio, DISUMUR TUWAN &amp; Konverter Pola</p>
+                </div>
             </div>
-            <div class="flex flex-wrap gap-2 mb-6">
-                ${tabs.map(t => `<button onclick="labState.tab='${t.id}'; renderCurrentView();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${labState.tab === t.id ? 'bg-brand-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}"><i class="fa-solid ${t.icon} mr-1.5"></i>${t.label}</button>`).join('')}
+            <div class="mb-5">
+                <div class="em-seg-bar">
+                    ${tabs.map(t => `<button type="button" onclick="playEmSfx('tap'); labState.tab='${t.id}'; renderCurrentView();" class="em-seg-pill ${labState.tab === t.id ? 'is-active' : ''}"><i class="fa-solid ${t.icon} text-[11px]"></i><span>${t.label}</span></button>`).join('')}
+                </div>
             </div>
             <div id="lab-body"></div>
         `;
@@ -14134,7 +14576,7 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                 </div>
 
                 <!-- Kartu 3D -->
-                <div class="perspective-1000 mb-5 cursor-pointer" onclick="labState.fcFlipped=!labState.fcFlipped; renderCurrentView();">
+                <div class="perspective-1000 mb-5 cursor-pointer" onclick="playEmSfx('flip'); labState.fcFlipped=!labState.fcFlipped; renderCurrentView();">
                     <div class="relative w-full min-h-[340px] sm:min-h-[360px] transform-style-3d ${labState.fcFlipped ? 'rotate-y-180' : ''}">
                         <!-- Front -->
                         <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-brand-200 p-6 sm:p-8 shadow-md flex flex-col items-center justify-center text-center">
@@ -14253,9 +14695,14 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         const englishForAnalysis = isEnToId ? translateState.inputText : translateState.resultText;
 
         container.innerHTML = `
-            <div class="mb-5">
-                <h2 class="font-display text-2xl font-extrabold text-slate-900">Translate & Analisis Kalimat</h2>
-                <p class="text-sm text-slate-500 mt-1">Terjemahkan Inggris ↔ Indonesia, dengarkan pelafalan, dan lihat pemecahan urutan jenis katanya.</p>
+            <div class="em-page-head flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-language text-lg"></i>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 leading-tight truncate">Translate &amp; Analisis Kalimat</h2>
+                    <p class="text-xs text-slate-500 mt-0.5 truncate">Terjemahan EN ↔ ID, pelafalan audio &amp; bedah kelas kata</p>
+                </div>
             </div>
 
             <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm mb-6">
@@ -14390,12 +14837,17 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         const allVocab = getAllVocabulary();
 
         container.innerHTML = `
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                <div>
-                    <h2 class="font-display text-2xl font-extrabold text-slate-900">Catatan &amp; Progres Saya</h2>
-                    <p class="text-sm text-slate-500 mt-1">Pantau perkembangan belajar, riwayat tryout, simpan catatan pribadi, serta backup/restore JSON.</p>
+            <div class="em-page-head flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-chart-line text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 leading-tight truncate">Catatan &amp; Progres</h2>
+                        <p class="text-xs text-slate-500 mt-0.5 truncate">Statistik belajar, riwayat tryout, catatan &amp; backup data</p>
+                    </div>
                 </div>
-                <div class="flex flex-wrap gap-2">
+                <div class="flex flex-wrap gap-1.5 shrink-0">
                     <button onclick="exportBackupJSON()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
                         <i class="fa-solid fa-download mr-1"></i> Backup JSON
                     </button>
@@ -14513,14 +14965,23 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             document.body.style.backgroundColor = bodyBg;
         }
 
-        // 2. Di halaman depan hapus <meta name="theme-color"> agar status bar HP transparan/menyatu alami (tidak berwarna ungu)
-        document.querySelectorAll('meta[name="theme-color"]').forEach(el => el.remove());
+        // 2. Perbarui <meta name="theme-color"> secara in-place tanpa thrashing DOM (hapus hanya di halaman depan)
+        const existingThemes = document.querySelectorAll('meta[name="theme-color"]');
         if (barColor) {
-            const newThemeMeta = document.createElement('meta');
-            newThemeMeta.setAttribute('name', 'theme-color');
-            newThemeMeta.setAttribute('id', 'meta-theme-color');
-            newThemeMeta.setAttribute('content', barColor);
-            document.head.appendChild(newThemeMeta);
+            if (existingThemes.length === 1) {
+                if (existingThemes[0].getAttribute('content') !== barColor) {
+                    existingThemes[0].setAttribute('content', barColor);
+                }
+            } else {
+                existingThemes.forEach(el => el.remove());
+                const newThemeMeta = document.createElement('meta');
+                newThemeMeta.setAttribute('name', 'theme-color');
+                newThemeMeta.setAttribute('id', 'meta-theme-color');
+                newThemeMeta.setAttribute('content', barColor);
+                document.head.appendChild(newThemeMeta);
+            }
+        } else if (existingThemes.length) {
+            existingThemes.forEach(el => el.remove());
         }
 
         // 3. Perbarui meta color-scheme, apple-mobile-web-app-status-bar-style, & msapplication-navbutton-color
@@ -14566,16 +15027,40 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         }
     }
 
+    function applyThemeDomAtomic(next) {
+        const root = document.documentElement;
+        root.classList.add('em-theme-switching');
+        syncStatusBarTheme(next);
+        // Paksa 1 frame reflow agar seluruh elemen berubah serentak tanpa belang/delay
+        void root.offsetHeight;
+        requestAnimationFrame(() => {
+            root.classList.remove('em-theme-switching');
+        });
+    }
+
     function setAppTheme(theme, silent = false) {
         const next = theme === 'dark' ? 'dark' : 'light';
         try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch {}
-        syncStatusBarTheme(next);
-        if (!getCurrentUser()) {
-            renderAuthGate();
-        } else {
+        if (!silent && typeof playEmSfx === 'function') playEmSfx('tap');
+
+        const runSwap = () => {
+            applyThemeDomAtomic(next);
             const modalOpen = !document.getElementById('auth-modal')?.classList.contains('hidden');
-            if (modalOpen) renderAuthModal();
+            if (modalOpen && getCurrentUser()) renderAuthModal();
+        };
+
+        // Gunakan GPU View Transitions API bila tersedia untuk cross-fade 180ms super mulus 60fps
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (typeof document.startViewTransition === 'function' && !prefersReduced) {
+            try {
+                document.startViewTransition(runSwap);
+            } catch {
+                runSwap();
+            }
+        } else {
+            runSwap();
         }
+
         if (!silent) {
             showToast(next === 'dark' ? 'Mode Gelap diaktifkan' : 'Mode Terang diaktifkan', 'brand');
         }
@@ -14775,6 +15260,8 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             if (!getCurrentUser()) renderAuthGate();
             refreshEmPricingDisplays();
             syncGlobalEmBrandLogos();
+        syncEmSfxButtons();
+        syncEmBackButtons();
 
             // 2. Real-time listener khusus Logo Branding (prioritas utama di semua perangkat)
             fbDb.collection('config').doc('engmaster_branding').onSnapshot((snap) => {
@@ -14800,7 +15287,6 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                     if (!getCurrentUser()) renderAuthGate();
                     refreshEmPricingDisplays();
                     syncGlobalEmBrandLogos();
-                    checkAndShowEmUpdateNotice();
                 }
             }, () => {});
         } catch (err) {
@@ -15021,53 +15507,10 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
                         </div>
                     </div>
 
-                    <!-- Visual Showcase Card -->
+                    <!-- Interactive Mini-Demo Card (Coba 3 Soal Real-Test Langsung) -->
                     <div class="lg:col-span-5">
-                        <div class="rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 p-5 sm:p-6 text-white shadow-2xl space-y-4">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Readiness Preview</div>
-                                    <div class="font-display font-extrabold text-lg">Target Band 7.5+ / 600+</div>
-                                </div>
-                                <div class="w-12 h-12 rounded-2xl bg-emerald-400/20 border border-emerald-300/30 flex items-center justify-center font-display font-extrabold text-emerald-300">
-                                    8.0
-                                </div>
-                            </div>
-                            <div class="space-y-2.5">
-                                <div class="p-3 rounded-2xl bg-slate-950/35 border border-white/10 flex items-center justify-between">
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-8 h-8 rounded-xl bg-indigo-500/30 text-indigo-200 flex items-center justify-center text-xs"><i class="fa-solid fa-headphones"></i></span>
-                                        <div>
-                                            <div class="text-xs font-bold">Listening &amp; Reading</div>
-                                            <div class="text-[11px] text-indigo-200/80">Audio TTS Native &amp; Passage Akademik</div>
-                                        </div>
-                                    </div>
-                                    <span class="text-[11px] font-extrabold text-emerald-300">Real-Test</span>
-                                </div>
-                                <div class="p-3 rounded-2xl bg-slate-950/35 border border-white/10 flex items-center justify-between">
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-8 h-8 rounded-xl bg-emerald-500/30 text-emerald-200 flex items-center justify-center text-xs"><i class="fa-solid fa-pen-nib"></i></span>
-                                        <div>
-                                            <div class="text-xs font-bold">AI Tutor Writing &amp; Speaking</div>
-                                            <div class="text-[11px] text-indigo-200/80">12 Model Esai Band 8.5+ &amp; Evaluasi</div>
-                                        </div>
-                                    </div>
-                                    <span class="text-[11px] font-extrabold text-amber-300">Mandiri</span>
-                                </div>
-                                <div class="p-3 rounded-2xl bg-slate-950/35 border border-white/10 flex items-center justify-between">
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-8 h-8 rounded-xl bg-amber-500/30 text-amber-200 flex items-center justify-center text-xs"><i class="fa-solid fa-layer-group"></i></span>
-                                        <div>
-                                            <div class="text-xs font-bold">Flashcard 3D &amp; Kamus Pintar</div>
-                                            <div class="text-[11px] text-indigo-200/80">1.000+ Kosakata Akademik &amp; Idiom</div>
-                                        </div>
-                                    </div>
-                                    <span class="text-[11px] font-extrabold text-indigo-200">Interaktif</span>
-                                </div>
-                            </div>
-                            <button type="button" onclick="openEmRegisterPage()" class="em-hero-cta-soft w-full py-3 rounded-2xl bg-white text-brand-700 hover:bg-indigo-50 font-display font-extrabold text-xs transition">
-                                Lihat Paket All-Access (${priceActive}) &rarr;
-                            </button>
+                        <div id="em-landing-demo-card" class="rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 p-5 sm:p-6 text-white shadow-2xl space-y-4">
+                            ${renderEmLandingDemoInnerHtml(priceActive)}
                         </div>
                     </div>
                 </section>
@@ -16106,8 +16549,6 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
         setVal('em-cfg-ejs-pubkey', c.emailjsPublicKey);
         setVal('em-cfg-turnstile', c.turnstileSiteKey);
         setVal('em-cfg-admin-pin', c.adminPin);
-        setVal('em-cfg-app-version', c.latestAppVersion || EM_APP_VERSION);
-        setVal('em-cfg-app-upd-msg', c.updateMessage || '');
 
         document.querySelectorAll('input[name="em-pay-mode"]').forEach(r => { r.checked = r.value === (c.paymentMode || 'both'); });
         setChk('em-cfg-ch-qris', c.channels?.qris !== false);
@@ -16210,8 +16651,6 @@ zealous|Adjective|Academic Ebook U1–11|sangat bersemangat/fanatik (C1)|passion
             emailjsPublicKey: getVal('em-cfg-ejs-pubkey'),
             turnstileSiteKey: getVal('em-cfg-turnstile'),
             adminPin: getVal('em-cfg-admin-pin'),
-            latestAppVersion: getVal('em-cfg-app-version') || EM_APP_VERSION,
-            updateMessage: getVal('em-cfg-app-upd-msg'),
             paymentMode: payMode,
             channels: { qris: getChk('em-cfg-ch-qris'), va: getChk('em-cfg-ch-va') },
             priceNormal: Math.max(0, Number(getVal('em-cfg-price-normal')) || 249000),
@@ -17370,8 +17809,6 @@ service cloud.firestore {
         event.target.value = '';
     }
 
-    const EM_APP_VERSION = 'v4.2';
-    const EM_SEEN_VERSION_KEY = 'engmaster_seen_app_version_v1';
     let emDeferredInstallPrompt = null;
 
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -17404,55 +17841,6 @@ service cloud.firestore {
         });
     }
 
-    function getActiveEmAppVersion() {
-        return String(emAdminConfig?.latestAppVersion || EM_APP_VERSION).trim() || EM_APP_VERSION;
-    }
-
-    function checkAndShowEmUpdateNotice() {
-        const activeVer = getActiveEmAppVersion();
-        let seenVer = '';
-        try { seenVer = localStorage.getItem(EM_SEEN_VERSION_KEY) || ''; } catch {}
-        if (seenVer === activeVer) return;
-
-        const m = document.getElementById('em-update-modal');
-        if (!m) return;
-        const badge = document.getElementById('em-upd-version-badge');
-        const msgEl = document.getElementById('em-upd-message');
-        if (badge) badge.textContent = `Pembaruan Baru · ${activeVer}`;
-        if (msgEl && emAdminConfig?.updateMessage) {
-            msgEl.textContent = emAdminConfig.updateMessage;
-        }
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-    }
-
-    function markEmUpdateSeen() {
-        try { localStorage.setItem(EM_SEEN_VERSION_KEY, getActiveEmAppVersion()); } catch {}
-    }
-
-    function dismissEmUpdateModal() {
-        markEmUpdateSeen();
-        const m = document.getElementById('em-update-modal');
-        if (!m) return;
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-    }
-
-    function applyEmUpdateRefresh() {
-        markEmUpdateSeen();
-        try { window.location.reload(); } catch { dismissEmUpdateModal(); }
-    }
-
-    async function applyEmUpdateRelogin() {
-        markEmUpdateSeen();
-        const m = document.getElementById('em-update-modal');
-        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
-        if (getCurrentUser()) {
-            await logoutUser();
-        }
-        openEmLoginModal();
-        showToast('Silakan masuk ulang untuk memuat sesi terbaru.', 'emerald');
-    }
 
     const DESKTOP_SIDEBAR_KEY = 'engmaster_desktop_sidebar_collapsed_v1';
     function applyDesktopSidebarState(collapsed) {
@@ -17475,6 +17863,790 @@ service cloud.firestore {
         try { localStorage.setItem(DESKTOP_SIDEBAR_KEY, next ? '1' : '0'); } catch {}
     }
 
+    // =========================================================================
+    // INTERACTIVE UX ENGINE: STREAK, QUICK 5-SOAL SPRINT, WOTD, LANDING DEMO & CONFETTI
+    // =========================================================================
+    var EM_HABIT_KEY = 'engmaster_daily_habit_v1';
+    var emWotdOffset = 0;
+
+    function getTodayDateKeyEm() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getEmDailyHabit() {
+        const today = getTodayDateKeyEm();
+        try {
+            const raw = localStorage.getItem(EM_HABIT_KEY);
+            const data = raw ? JSON.parse(raw) : null;
+            if (!data || !data.lastDate) {
+                return { streak: 1, lastDate: today, todayCount: 0, goal: 5 };
+            }
+            if (data.lastDate === today) {
+                return { streak: Math.max(1, data.streak || 1), lastDate: today, todayCount: data.todayCount || 0, goal: data.goal || 5 };
+            }
+            const prev = new Date(data.lastDate + 'T00:00:00');
+            const cur = new Date(today + 'T00:00:00');
+            const diffDays = Math.round((cur - prev) / 86400000);
+            const nextStreak = diffDays === 1 ? (data.streak || 1) + 1 : 1;
+            const fresh = { streak: nextStreak, lastDate: today, todayCount: 0, goal: data.goal || 5 };
+            localStorage.setItem(EM_HABIT_KEY, JSON.stringify(fresh));
+            return fresh;
+        } catch {
+            return { streak: 1, lastDate: today, todayCount: 0, goal: 5 };
+        }
+    }
+
+    function recordEmDailyPractice(delta = 1) {
+        const habit = getEmDailyHabit();
+        const prevCount = habit.todayCount || 0;
+        habit.todayCount = prevCount + delta;
+        try { localStorage.setItem(EM_HABIT_KEY, JSON.stringify(habit)); } catch {}
+        if (prevCount < habit.goal && habit.todayCount >= habit.goal) {
+            triggerEmConfetti();
+            showToast('Target harian 5 soal tercapai! Pertahankan streak Anda!', 'emerald');
+        }
+    }
+
+    function triggerEmConfetti() {
+        if (typeof playEmSfx === 'function') playEmSfx('celebrate');
+        const colors = ['#34d399', '#818cf8', '#fbbf24', '#f472b6', '#38bdf8', '#ffffff'];
+        const cx = window.innerWidth / 2;
+        const cy = Math.min(220, window.innerHeight * 0.28);
+        for (let i = 0; i < 26; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'em-confetti-dot';
+            dot.style.left = `${cx + (Math.random() - 0.5) * 220}px`;
+            dot.style.top = `${cy + (Math.random() - 0.5) * 40}px`;
+            dot.style.backgroundColor = colors[i % colors.length];
+            dot.style.setProperty('--tx', `${(Math.random() - 0.5) * 180}px`);
+            dot.style.setProperty('--rot', `${(Math.random() - 0.5) * 720}deg`);
+            document.body.appendChild(dot);
+            setTimeout(() => dot.remove(), 1150);
+        }
+    }
+
+    function getNextRecommendedEmModule() {
+        if (!Array.isArray(MODULES) || !MODULES.length) return null;
+        const nextUnfinished = MODULES.find(m => !(state.completedModules || []).includes(m.id));
+        return nextUnfinished || MODULES[0];
+    }
+
+    function continueLastEmModule() {
+        const nextMod = getNextRecommendedEmModule();
+        if (nextMod) {
+            navigateTo('modules', nextMod.id);
+        } else {
+            navigateTo('modules');
+        }
+    }
+
+    function getDashboardWotd(allVocab) {
+        if (!Array.isArray(allVocab) || !allVocab.length) return null;
+        const daySeed = Math.floor(Date.now() / 86400000);
+        const idx = (daySeed + emWotdOffset) % allVocab.length;
+        return allVocab[idx];
+    }
+
+    function cycleDashboardWotd() {
+        if (typeof playEmSfx === 'function') playEmSfx('flip');
+        emWotdOffset += 1;
+        if (currentView === 'dashboard') {
+            const c = document.getElementById('app-content');
+            if (c) renderDashboard(c);
+        }
+    }
+
+    function toggleDashboardWotdMastered(id) {
+        if (typeof playEmSfx === 'function') playEmSfx('master');
+        if (typeof toggleVocabMastered === 'function') {
+            const numId = isNaN(Number(id)) ? id : Number(id);
+            toggleVocabMastered(numId);
+        } else {
+            const idx = state.masteredVocab.indexOf(id);
+            if (idx >= 0) state.masteredVocab.splice(idx, 1);
+            else state.masteredVocab.push(id);
+            if (typeof saveState === 'function') saveState();
+        }
+        if (currentView === 'dashboard') {
+            const c = document.getElementById('app-content');
+            if (c) renderDashboard(c);
+        }
+    }
+
+    // --- QUICK 5-QUESTION SPRINT MODAL ---
+    let emSprintState = { items: [], idx: 0, score: 0, answered: null };
+
+    function openEmQuickSprint() {
+        if (!Array.isArray(QUESTIONS) || !QUESTIONS.length) {
+            navigateTo('quiz');
+            return;
+        }
+        const pool = [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 5).map(item => {
+            const tagged = (item.options || []).map((txt, i) => ({ txt, isCorrect: i === item.ans }));
+            tagged.sort(() => Math.random() - 0.5);
+            return {
+                q: item.q,
+                cat: item.cat || 'Practice',
+                exp: item.exp || 'Pelajari kembali pola kalimat dan kolokasi akademik pada soal ini.',
+                options: tagged.map(t => t.txt),
+                ans: tagged.findIndex(t => t.isCorrect)
+            };
+        });
+        emSprintState = { items: pool, idx: 0, score: 0, answered: null };
+        renderEmQuickSprintModal();
+    }
+
+    function closeEmQuickSprint() {
+        const el = document.getElementById('em-quick-sprint-modal');
+        if (el) el.remove();
+        if (currentView === 'dashboard') {
+            const c = document.getElementById('app-content');
+            if (c) renderDashboard(c);
+        }
+    }
+
+    function answerEmQuickSprint(optIdx) {
+        if (emSprintState.answered !== null) return;
+        const cur = emSprintState.items[emSprintState.idx];
+        emSprintState.answered = optIdx;
+        if (optIdx === cur.ans) { emSprintState.score += 1; playEmSfx('correct'); } else { playEmSfx('wrong'); }
+        recordEmDailyPractice(1);
+        renderEmQuickSprintModal();
+    }
+
+    function nextEmQuickSprint() {
+        emSprintState.idx += 1;
+        emSprintState.answered = null;
+        if (emSprintState.idx >= emSprintState.items.length) {
+            triggerEmConfetti();
+        }
+        renderEmQuickSprintModal();
+    }
+
+    function renderEmQuickSprintModal() {
+        let modal = document.getElementById('em-quick-sprint-modal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'em-quick-sprint-modal';
+            modal.className = 'fixed inset-0 z-[130] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4';
+            document.body.appendChild(modal);
+        }
+        const total = emSprintState.items.length;
+        const finished = emSprintState.idx >= total;
+
+        if (finished) {
+            const pct = Math.round((emSprintState.score / total) * 100);
+            modal.innerHTML = `
+                <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 p-6 shadow-2xl text-center space-y-4 em-view-fade">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Latihan Kilat Selesai</div>
+                        <h3 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mt-1">Skor Anda ${emSprintState.score}/${total} (${pct}%)</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Progres target harian &amp; streak Anda sudah otomatis diperbarui.</p>
+                    </div>
+                    <div class="flex items-center gap-2.5 pt-2">
+                        <button type="button" onclick="openEmQuickSprint()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">Main 5 Soal Lagi</button>
+                        <button type="button" onclick="closeEmQuickSprint()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-xs font-bold transition">Tutup</button>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        const cur = emSprintState.items[emSprintState.idx];
+        const progressPct = Math.round(((emSprintState.idx + (emSprintState.answered !== null ? 1 : 0)) / total) * 100);
+        const letters = ['A', 'B', 'C', 'D'];
+
+        modal.innerHTML = `
+            <div class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 p-5 sm:p-6 shadow-2xl space-y-4 em-view-fade">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold">LATIHAN KILAT ${emSprintState.idx + 1}/${total}</span>
+                        <span class="text-[11px] font-bold text-slate-400">${escapeHtml(cur.cat)}</span>
+                    </div>
+                    <button type="button" onclick="closeEmQuickSprint()" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 flex items-center justify-center transition" aria-label="Tutup">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300" style="width:${Math.max(12, progressPct)}%"></div>
+                </div>
+                <p class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed">
+                    ${escapeHtml(cur.q).replace(/\*\*(.+?)\*\*/g, '<strong class="text-indigo-600 dark:text-indigo-400">$1</strong>')}
+                </p>
+                <div class="space-y-2">
+                    ${cur.options.map((opt, idx) => {
+                        let cls = 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 bg-slate-50/70 dark:bg-slate-800/70 text-slate-800 dark:text-slate-100';
+                        if (emSprintState.answered !== null) {
+                            if (idx === cur.ans) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200';
+                            else if (idx === emSprintState.answered) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-900/40 text-rose-900 dark:text-rose-200';
+                            else cls = 'border-slate-200/60 dark:border-slate-800 opacity-55 text-slate-500';
+                        }
+                        return `
+                            <button type="button" onclick="answerEmQuickSprint(${idx})" ${emSprintState.answered !== null ? 'disabled' : ''} class="w-full text-left px-4 py-3 rounded-2xl border ${cls} text-xs sm:text-sm font-semibold transition flex items-center gap-3">
+                                <span class="w-6 h-6 rounded-lg bg-white/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-700 text-[11px] font-extrabold flex items-center justify-center shrink-0">${letters[idx] || idx + 1}</span>
+                                <span class="flex-1">${escapeHtml(opt)}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+                ${emSprintState.answered !== null ? `
+                    <div class="p-3.5 rounded-2xl ${emSprintState.answered === cur.ans ? 'bg-emerald-50 dark:bg-emerald-900/30 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' : 'bg-amber-50 dark:bg-amber-900/30 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200'} border text-xs leading-relaxed">
+                        <strong>${emSprintState.answered === cur.ans ? 'Tepat!' : 'Pembahasan:'}</strong> ${escapeHtml(cur.exp)}
+                    </div>
+                    <button type="button" onclick="nextEmQuickSprint()" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-extrabold text-xs transition">
+                        ${emSprintState.idx + 1 < total ? 'Soal Berikutnya →' : 'Lihat Hasil Sprint →'}
+                    </button>
+                ` : ''}
+            </div>
+        `;
+    }
+
+    // --- LANDING PAGE INTERACTIVE MINI-DEMO (3 SOAL REAL-TEST) ---
+    var EM_LANDING_DEMO_QS = [
+        {
+            tag: 'IELTS Academic',
+            q: 'Because foreign exchange rates _______, exporters cannot always predict their exact revenue.',
+            options: ['fluctuate', 'precede', 'comprehend', 'authorise'],
+            ans: 0,
+            exp: "'Fluctuate' berarti naik-turun secara tidak tetap—kolokasi paling tepat untuk nilai tukar mata uang."
+        },
+        {
+            tag: 'TOEFL Structure',
+            q: 'Not only _______ the research grant, but she also published two international papers.',
+            options: ['she won', 'did she win', 'she did win', 'won she'],
+            ans: 1,
+            exp: "Setelah kata negatif 'Not only' di awal kalimat, gunakan inversi (Auxiliary + Subject + Verb): 'did she win'."
+        },
+        {
+            tag: 'Academic Vocab',
+            q: 'If a company fails to _______ health and safety regulations, it may face heavy fines.',
+            options: ['comply with', 'dispose of', 'derive from', 'consist of'],
+            ans: 0,
+            exp: "'Comply with regulations' adalah ungkapan formal standar untuk mematuhi peraturan."
+        }
+    ];
+    var emLandingDemoIdx = 0;
+    var emLandingDemoPicked = null;
+    var emLandingDemoScore = 0;
+
+    function renderEmLandingDemoInnerHtml(priceActiveText) {
+        const priceLabel = priceActiveText || formatRupiahEm(Number(emAdminConfig.priceActive) || 99000);
+        const total = EM_LANDING_DEMO_QS.length;
+        if (emLandingDemoIdx >= total) {
+            return `
+                <div class="text-center py-3 space-y-3">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-400/20 border border-emerald-300/40 flex items-center justify-center text-emerald-300 text-xl">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Demo Selesai</div>
+                        <div class="font-display font-extrabold text-xl mt-0.5">Skor Anda ${emLandingDemoScore}/${total}</div>
+                        <p class="text-xs text-indigo-100/85 mt-1">Buka akses penuh ke 500+ soal IELTS/TOEFL, 20 modul, dan AI Tutor mandiri.</p>
+                    </div>
+                    <div class="flex flex-col gap-2 pt-1">
+                        <button type="button" onclick="openEmRegisterPage()" class="em-hero-cta-soft w-full py-3 rounded-2xl bg-white text-brand-700 hover:bg-indigo-50 font-display font-extrabold text-xs transition">
+                            Daftar All-Access (${priceLabel}) &rarr;
+                        </button>
+                        <button type="button" onclick="resetEmLandingDemo()" class="w-full py-2 rounded-xl bg-white/10 hover:bg-white/15 text-indigo-100 text-[11px] font-bold transition">
+                            Coba Ulang Demo
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        const cur = EM_LANDING_DEMO_QS[emLandingDemoIdx];
+        const letters = ['A', 'B', 'C', 'D'];
+        return `
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">Coba Gratis • ${cur.tag}</div>
+                    <div class="font-display font-extrabold text-sm sm:text-base">Mini Tes Interaktif (${emLandingDemoIdx + 1}/${total})</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-extrabold text-emerald-200 shrink-0">Skor ${emLandingDemoScore}/${total}</span>
+            </div>
+            <p class="text-xs sm:text-[13px] text-white/95 leading-relaxed bg-slate-950/35 border border-white/10 rounded-2xl p-3.5">
+                ${escapeHtmlEm(cur.q)}
+            </p>
+            <div class="grid grid-cols-1 gap-2">
+                ${cur.options.map((opt, idx) => {
+                    let cls = 'bg-slate-950/35 hover:bg-white/15 border-white/15 text-white';
+                    if (emLandingDemoPicked !== null) {
+                        if (idx === cur.ans) cls = 'bg-emerald-500/30 border-emerald-400 text-emerald-100';
+                        else if (idx === emLandingDemoPicked) cls = 'bg-rose-500/30 border-rose-400 text-rose-100';
+                        else cls = 'bg-slate-950/20 border-white/10 text-white/50';
+                    }
+                    return `
+                        <button type="button" onclick="pickEmLandingDemo(${idx})" ${emLandingDemoPicked !== null ? 'disabled' : ''} class="w-full text-left px-3.5 py-2.5 rounded-xl border ${cls} text-xs font-semibold transition flex items-center gap-2.5">
+                            <span class="w-5 h-5 rounded-md bg-white/15 text-[10px] font-extrabold flex items-center justify-center shrink-0">${letters[idx]}</span>
+                            <span>${escapeHtmlEm(opt)}</span>
+                        </button>
+                    `;
+                }).join('')}
+            </div>
+            ${emLandingDemoPicked !== null ? `
+                <div class="p-3 rounded-2xl bg-slate-950/50 border border-white/15 text-[11px] text-indigo-100 leading-relaxed">
+                    <strong class="${emLandingDemoPicked === cur.ans ? 'text-emerald-300' : 'text-amber-300'}">${emLandingDemoPicked === cur.ans ? 'Benar!' : 'Pembahasan:'}</strong> ${escapeHtmlEm(cur.exp)}
+                </div>
+                <button type="button" onclick="nextEmLandingDemo()" class="em-hero-cta-soft w-full py-2.5 rounded-2xl bg-white text-brand-700 hover:bg-indigo-50 font-display font-extrabold text-xs transition">
+                    ${emLandingDemoIdx + 1 < total ? 'Soal Berikutnya →' : 'Lihat Hasil Demo →'}
+                </button>
+            ` : `
+                <button type="button" onclick="openEmRegisterPage()" class="em-hero-cta-soft w-full py-2.5 rounded-2xl bg-white text-brand-700 hover:bg-indigo-50 font-display font-extrabold text-xs transition">
+                    Lihat Paket All-Access (${priceLabel}) &rarr;
+                </button>
+            `}
+        `;
+    }
+
+    function refreshEmLandingDemoCard() {
+        const card = document.getElementById('em-landing-demo-card');
+        if (card) card.innerHTML = renderEmLandingDemoInnerHtml();
+    }
+    function pickEmLandingDemo(idx) {
+        if (emLandingDemoPicked !== null) return;
+        emLandingDemoPicked = idx;
+        if (idx === EM_LANDING_DEMO_QS[emLandingDemoIdx].ans) { emLandingDemoScore += 1; playEmSfx('correct'); } else { playEmSfx('wrong'); }
+        refreshEmLandingDemoCard();
+    }
+    function nextEmLandingDemo() {
+        emLandingDemoIdx += 1;
+        emLandingDemoPicked = null;
+        if (emLandingDemoIdx >= EM_LANDING_DEMO_QS.length) triggerEmConfetti();
+        refreshEmLandingDemoCard();
+    }
+    function resetEmLandingDemo() {
+        emLandingDemoIdx = 0;
+        emLandingDemoPicked = null;
+        emLandingDemoScore = 0;
+        refreshEmLandingDemoCard();
+    }
+
+    // =========================================================================
+    // STUDY GOAL PLANNER, DURATION TRACKING & MILESTONE CHECKPOINTS
+    // =========================================================================
+    var EM_STUDY_GOAL_KEY = 'engmaster_study_goal_v1';
+
+    function getEmStudyGoal() {
+        const today = getTodayDateKeyEm();
+        const defaults = {
+            examTarget: 'IELTS Academic (Band 7.0+)',
+            durationDays: 30,
+            startDate: today
+        };
+        try {
+            const raw = localStorage.getItem(EM_STUDY_GOAL_KEY);
+            if (!raw) {
+                localStorage.setItem(EM_STUDY_GOAL_KEY, JSON.stringify(defaults));
+                return defaults;
+            }
+            const parsed = JSON.parse(raw);
+            return {
+                examTarget: parsed.examTarget || defaults.examTarget,
+                durationDays: Math.max(7, Math.min(180, Number(parsed.durationDays) || 30)),
+                startDate: parsed.startDate || today
+            };
+        } catch {
+            return defaults;
+        }
+    }
+
+    function saveEmStudyGoal(nextGoal) {
+        try { localStorage.setItem(EM_STUDY_GOAL_KEY, JSON.stringify(nextGoal)); } catch {}
+    }
+
+    function formatIdDateShort(dateObj) {
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        return `${dateObj.getDate()} ${months[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+    }
+
+    function computeEmStudyGoalTracking(stats, allVocab) {
+        const goal = getEmStudyGoal();
+        const start = new Date(goal.startDate + 'T00:00:00');
+        const now = new Date(getTodayDateKeyEm() + 'T00:00:00');
+        const elapsed = Math.max(1, Math.floor((now - start) / 86400000) + 1);
+        const dayNow = Math.min(goal.durationDays, elapsed);
+        const daysLeft = Math.max(0, goal.durationDays - dayNow);
+        const targetEnd = new Date(start.getTime() + (goal.durationDays - 1) * 86400000);
+
+        const totalMods = MODULES.length || 20;
+        const targetQuestionsTotal = 150;
+        const timePct = Math.min(100, Math.round((dayNow / goal.durationDays) * 100));
+
+        const expectedModsToday = Math.min(totalMods, Math.max(1, Math.ceil((dayNow / goal.durationDays) * totalMods)));
+        const expectedQsToday = Math.min(targetQuestionsTotal, Math.max(5, Math.round((dayNow / goal.durationDays) * targetQuestionsTotal)));
+
+        const actualMods = stats.completedCount || 0;
+        const actualQs = stats.totalAns || 0;
+        const actualVocab = (state.masteredVocab || []).length;
+        const actualPct = Math.min(100, Math.round(((actualMods / totalMods) * 0.6 + (Math.min(targetQuestionsTotal, actualQs) / targetQuestionsTotal) * 0.4) * 100));
+
+        const modsPerWeek = Math.max(1, Math.ceil((totalMods / goal.durationDays) * 7));
+        const qsPerDay = Math.max(3, Math.ceil(targetQuestionsTotal / goal.durationDays));
+
+        let paceStatus = 'on_track';
+        let paceLabel = 'Tepat Jadwal';
+        let paceCls = 'bg-indigo-50 text-indigo-700 border-indigo-200';
+        if (actualPct >= timePct + 10) {
+            paceStatus = 'ahead';
+            paceLabel = 'Lebih Cepat dari Target';
+            paceCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        } else if (actualPct + 12 < timePct && dayNow > 1) {
+            paceStatus = 'behind';
+            paceLabel = 'Perlu Kejar Target';
+            paceCls = 'bg-amber-50 text-amber-700 border-amber-200';
+        }
+
+        const q1 = Math.max(1, Math.round(goal.durationDays * 0.25));
+        const q2 = Math.max(q1 + 1, Math.round(goal.durationDays * 0.50));
+        const q3 = Math.max(q2 + 1, Math.round(goal.durationDays * 0.75));
+        const examView = goal.examTarget.toLowerCase().includes('toefl') ? 'toefl' : 'ielts';
+
+        const milestones = [
+            {
+                step: 1,
+                days: `Hari 1–${q1}`,
+                title: 'Fondasi Grammar',
+                targetText: '5 Modul + 20 Kosakata',
+                done: actualMods >= 5,
+                active: dayNow <= q1,
+                view: 'modules'
+            },
+            {
+                step: 2,
+                days: `Hari ${q1 + 1}–${q2}`,
+                title: 'Struktur & Kosakata',
+                targetText: '11 Modul + 50 Kosakata',
+                done: actualMods >= 11,
+                active: dayNow > q1 && dayNow <= q2,
+                view: 'vocabulary'
+            },
+            {
+                step: 3,
+                days: `Hari ${q2 + 1}–${q3}`,
+                title: 'Strategi Jalur Ujian',
+                targetText: '16 Modul + 80 Soal',
+                done: actualMods >= 16 && actualQs >= 80,
+                active: dayNow > q2 && dayNow <= q3,
+                view: examView
+            },
+            {
+                step: 4,
+                days: `Hari ${q3 + 1}–${goal.durationDays}`,
+                title: 'Simulasi & AI Tutor',
+                targetText: '20 Modul + 150 Soal',
+                done: actualMods >= totalMods && actualQs >= targetQuestionsTotal,
+                active: dayNow > q3,
+                view: 'quiz'
+            }
+        ];
+
+        return {
+            goal, dayNow, daysLeft, targetEndStr: formatIdDateShort(targetEnd),
+            timePct, actualPct, expectedModsToday, expectedQsToday,
+            actualMods, actualQs, actualVocab, totalMods, modsPerWeek, qsPerDay,
+            paceStatus, paceLabel, paceCls, milestones
+        };
+    }
+
+    function renderEmStudyGoalRoadmapHtml(stats, allVocab) {
+        const t = computeEmStudyGoalTracking(stats, allVocab);
+        const activePhase = t.milestones.find(m => m.active) || t.milestones[0];
+        return `
+            <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-sm mb-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold uppercase tracking-wider">Peta Target &amp; Waktu</span>
+                            <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-extrabold ${t.paceCls}">${t.paceLabel}</span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-900 mt-1">
+                            ${escapeHtml(t.goal.examTarget)} • ${t.goal.durationDays} Hari
+                        </h3>
+                        <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+                            Hari ke-<strong>${t.dayNow}</strong> dari ${t.goal.durationDays} (sisa <strong>${t.daysLeft} hari</strong> • target selesai <strong>${t.targetEndStr}</strong>) — ritme ideal: <strong>${t.modsPerWeek} modul/minggu</strong> &amp; <strong>${t.qsPerDay} soal/hari</strong>.
+                        </p>
+                    </div>
+                    <button type="button" onclick="openEmGoalConfigModal()" class="self-start sm:self-center px-3.5 py-2 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200/80 text-[11px] font-extrabold transition inline-flex items-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-sliders text-[10px]"></i>
+                        <span>Atur Target &amp; Durasi</span>
+                    </button>
+                </div>
+
+                <!-- DUAL TRACKER: WAKTU VS PROGRES AKTUAL + CHECKPOINT HARI INI -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 mb-4">
+                    <div class="md:col-span-7 p-4 rounded-2xl bg-slate-50/90 border border-slate-200/70 space-y-3">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                                <span class="text-slate-600">Waktu Berjalan (Hari ${t.dayNow}/${t.goal.durationDays})</span>
+                                <span class="text-slate-800 font-extrabold">${t.timePct}%</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-slate-200/80 overflow-hidden">
+                                <div class="h-full rounded-full bg-slate-500 transition-all duration-500" style="width:${Math.max(4, t.timePct)}%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                                <span class="text-indigo-700">Progres Belajar Anda Menuju Target Akhir</span>
+                                <span class="text-indigo-700 font-extrabold">${t.actualPct}%</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-indigo-100 overflow-hidden">
+                                <div class="h-full rounded-full bg-gradient-to-r from-indigo-600 to-emerald-500 transition-all duration-500" style="width:${Math.max(4, t.actualPct)}%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-5 p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200/70 flex flex-col justify-between gap-2">
+                        <div>
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">Patokan Hari ke-${t.dayNow}</div>
+                            <div class="text-xs text-slate-700 mt-1 leading-relaxed">
+                                Seharusnya sudah sampai: <strong>${t.expectedModsToday} modul</strong> &amp; <strong>${t.expectedQsToday} soal</strong>.
+                                <br>Posisi Anda sekarang: <strong class="text-indigo-700">${t.actualMods} modul</strong> &amp; <strong class="text-emerald-700">${t.actualQs} soal</strong>.
+                            </div>
+                        </div>
+                        <button type="button" onclick="navigateTo('${activePhase.view}')" class="self-start px-3 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold transition inline-flex items-center gap-1.5">
+                            <span>Buka ${activePhase.title}</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 TAHAP MILESTONE WAKTU (BISA DIKLIK LANGSUNG) -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+                    ${t.milestones.map(m => `
+                        <button type="button" onclick="navigateTo('${m.view}')" class="text-left p-3 rounded-2xl border transition ${m.done ? 'bg-emerald-50/80 border-emerald-200 hover:border-emerald-400' : (m.active ? 'bg-indigo-50/70 border-indigo-300 ring-1 ring-indigo-300/60 hover:border-indigo-500' : 'bg-slate-50/70 border-slate-200/80 hover:border-slate-300')}">
+                            <div class="flex items-center justify-between gap-1 mb-1">
+                                <span class="text-[10px] font-extrabold ${m.done ? 'text-emerald-700' : (m.active ? 'text-indigo-700' : 'text-slate-500')}">${m.days}</span>
+                                <span class="text-[10px] font-extrabold ${m.done ? 'text-emerald-600' : (m.active ? 'text-indigo-600' : 'text-slate-400')}">
+                                    ${m.done ? '<i class="fa-solid fa-circle-check"></i>' : (m.active ? 'Aktif' : 'Tahap ' + m.step)}
+                                </span>
+                            </div>
+                            <div class="font-display font-extrabold text-xs text-slate-900 truncate">${m.title}</div>
+                            <div class="text-[10px] text-slate-500 mt-0.5 truncate">${m.targetText}</div>
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    function openEmGoalConfigModal() {
+        const cur = getEmStudyGoal();
+        let modal = document.getElementById('em-goal-config-modal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'em-goal-config-modal';
+            modal.className = 'fixed inset-0 z-[130] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4';
+            document.body.appendChild(modal);
+        }
+        const examOpts = [
+            'IELTS Academic (Band 7.0+)',
+            'IELTS General (Band 6.5+)',
+            'TOEFL iBT 2026 (Skor 5.0+)',
+            'TOEFL ITP (Skor 550+)',
+            'General English Mastery (B2–C1)'
+        ];
+        const durOpts = [
+            { days: 14, label: '14 Hari', desc: 'Intensif' },
+            { days: 30, label: '30 Hari', desc: 'Rekomendasi' },
+            { days: 60, label: '60 Hari', desc: 'Stabil' },
+            { days: 90, label: '90 Hari', desc: 'Santai' }
+        ];
+        modal.innerHTML = `
+            <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 p-6 shadow-2xl space-y-4 em-view-fade">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Perencana Target Belajar</div>
+                        <h3 class="font-display font-extrabold text-lg text-slate-900 dark:text-white">Atur Target &amp; Durasi</h3>
+                    </div>
+                    <button type="button" onclick="closeEmGoalConfigModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Target Akhir Ujian</label>
+                        <select id="em-goal-exam-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100">
+                            ${examOpts.map(opt => `<option value="${escapeHtml(opt)}" ${cur.examTarget === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`).join('')}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Target Waktu Pencapaian (Berapa Lama)</label>
+                        <div class="grid grid-cols-2 gap-2 mb-2">
+                            ${durOpts.map(d => `
+                                <button type="button" onclick="document.getElementById('em-goal-days-input').value=${d.days}" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 bg-slate-50 dark:bg-slate-800 text-left transition">
+                                    <div class="font-display font-extrabold text-xs text-slate-900 dark:text-white">${d.label}</div>
+                                    <div class="text-[10px] text-slate-500">${d.desc}</div>
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="number" id="em-goal-days-input" min="7" max="180" value="${cur.durationDays}" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-900 dark:text-white" placeholder="Jumlah hari (7–180)">
+                            <span class="text-xs font-bold text-slate-500 shrink-0">Hari</span>
+                        </div>
+                    </div>
+
+                    <label class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer pt-1">
+                        <input type="checkbox" id="em-goal-reset-start" class="rounded border-slate-300 text-indigo-600">
+                        <span>Mulai hitungan Hari ke-1 dari hari ini</span>
+                    </label>
+                </div>
+
+                <div class="flex items-center gap-2 pt-2">
+                    <button type="button" onclick="saveEmGoalConfigFromModal()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-extrabold text-xs transition">Simpan Target Belajar</button>
+                    <button type="button" onclick="closeEmGoalConfigModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition">Batal</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function closeEmGoalConfigModal() {
+        const el = document.getElementById('em-goal-config-modal');
+        if (el) el.remove();
+    }
+
+    function saveEmGoalConfigFromModal() {
+        const cur = getEmStudyGoal();
+        const examTarget = document.getElementById('em-goal-exam-select')?.value || cur.examTarget;
+        const daysRaw = Number(document.getElementById('em-goal-days-input')?.value) || 30;
+        const durationDays = Math.max(7, Math.min(180, Math.round(daysRaw)));
+        const resetStart = !!document.getElementById('em-goal-reset-start')?.checked;
+        saveEmStudyGoal({
+            examTarget,
+            durationDays,
+            startDate: resetStart ? getTodayDateKeyEm() : cur.startDate
+        });
+        if (typeof state !== 'undefined' && state) {
+            state.targetExam = examTarget;
+            if (typeof saveState === 'function') saveState();
+        }
+        closeEmGoalConfigModal();
+        showToast(`Target belajar diperbarui: ${examTarget} dalam ${durationDays} hari!`, 'emerald');
+        if (currentView === 'dashboard') {
+            const c = document.getElementById('app-content');
+            if (c) renderDashboard(c);
+        }
+    }
+
+    // =========================================================================
+    // EXPRESSIVE INTERACTIVE SOUND EFFECTS ENGINE (WEB AUDIO API — VARIED & ZERO-ASSET)
+    // =========================================================================
+    var EM_SFX_KEY = 'engmaster_sfx_enabled_v1';
+    var emAudioCtx = null;
+    var emSfxVariantCounter = 0;
+
+    function isEmSfxEnabled() {
+        try {
+            const v = localStorage.getItem(EM_SFX_KEY);
+            return v === null ? true : v === '1';
+        } catch { return true; }
+    }
+
+    function syncEmSfxButtons() {
+        const on = isEmSfxEnabled();
+        const dBtn = document.getElementById('desktop-sfx-btn');
+        if (dBtn) {
+            dBtn.innerHTML = on
+                ? '<i class="fa-solid fa-volume-high text-xs"></i>'
+                : '<i class="fa-solid fa-volume-xmark text-xs text-slate-400"></i>';
+            dBtn.title = on ? 'Efek Suara Interaktif: Aktif (Klik untuk senyap)' : 'Efek Suara Interaktif: Senyap (Klik untuk aktifkan)';
+        }
+        const mBtn = document.getElementById('mobile-sfx-btn');
+        if (mBtn) {
+            mBtn.innerHTML = on
+                ? '<i class="fa-solid fa-music text-emerald-600"></i><span>Efek Suara: ON</span>'
+                : '<i class="fa-solid fa-volume-xmark text-slate-400"></i><span>Efek Suara: OFF</span>';
+        }
+    }
+
+    function toggleEmSfx() {
+        const next = !isEmSfxEnabled();
+        try { localStorage.setItem(EM_SFX_KEY, next ? '1' : '0'); } catch {}
+        syncEmSfxButtons();
+        if (next) {
+            playEmSfx('master');
+            showToast('Efek suara ekspresif diaktifkan!', 'emerald');
+        } else {
+            showToast('Efek suara dimatikan.', 'brand');
+        }
+    }
+
+    function getEmAudioCtx() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!emAudioCtx) emAudioCtx = new AC();
+        if (emAudioCtx.state === 'suspended') {
+            try { emAudioCtx.resume(); } catch {}
+        }
+        return emAudioCtx;
+    }
+
+    function playEmTone(ctx, freq, startOffset, duration, type = 'sine', peakGain = 0.09, endFreq = null) {
+        const now = ctx.currentTime + startOffset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq && endFreq !== freq) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+        }
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(peakGain, now + Math.min(0.018, duration * 0.25));
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+    }
+
+    function playEmSfx(kind = 'tap') {
+        if (!isEmSfxEnabled()) return;
+        try {
+            const ctx = getEmAudioCtx();
+            if (!ctx) return;
+            emSfxVariantCounter = (emSfxVariantCounter + 1) % 3;
+
+            if (kind === 'tap') {
+                const pitches = [460, 510, 560];
+                const base = pitches[emSfxVariantCounter];
+                playEmTone(ctx, base, 0, 0.055, 'sine', 0.045, base * 1.28);
+            } else if (kind === 'back') {
+                playEmTone(ctx, 520, 0, 0.075, 'sine', 0.05, 340);
+            } else if (kind === 'open') {
+                playEmTone(ctx, 360, 0, 0.07, 'sine', 0.05, 580);
+                playEmTone(ctx, 620, 0.045, 0.08, 'triangle', 0.04, 780);
+            } else if (kind === 'flip') {
+                playEmTone(ctx, 300, 0, 0.06, 'triangle', 0.05, 720);
+            } else if (kind === 'correct') {
+                // 3 variasi melodi ceria agar tidak monoton
+                const chords = [
+                    [523.25, 659.25, 783.99],
+                    [587.33, 739.99, 880.00],
+                    [493.88, 659.25, 987.77]
+                ];
+                const notes = chords[emSfxVariantCounter];
+                notes.forEach((f, i) => playEmTone(ctx, f, i * 0.065, 0.19, i === 2 ? 'triangle' : 'sine', 0.085));
+            } else if (kind === 'wrong') {
+                // Nada turun lembut & ekspresif (tidak memekakkan telinga)
+                playEmTone(ctx, 310, 0, 0.11, 'triangle', 0.075, 275);
+                playEmTone(ctx, 245, 0.095, 0.16, 'triangle', 0.07, 210);
+            } else if (kind === 'master') {
+                playEmTone(ctx, 659.25, 0, 0.11, 'sine', 0.075);
+                playEmTone(ctx, 987.77, 0.08, 0.24, 'triangle', 0.085);
+            } else if (kind === 'celebrate') {
+                const fanfare = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+                fanfare.forEach((f, i) => {
+                    playEmTone(ctx, f, i * 0.07, 0.28, i >= 3 ? 'triangle' : 'sine', 0.085);
+                });
+            }
+        } catch {}
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         applyTailwindConfig();
         loadUsersRegistry();
@@ -17484,7 +18656,6 @@ service cloud.firestore {
         updateAppAccessVisibility();
         syncGlobalEmBrandLogos();
         syncEmAdminConfigFromCloud();
-        setTimeout(checkAndShowEmUpdateNotice, 450);
     });
     </script>
 </body>
